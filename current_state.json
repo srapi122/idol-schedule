@@ -1,9 +1,49 @@
 {
-  "syncedAt": "2026/12/10 15:05:23",
-  "lastAction": "イベント削除: アオハルブレイブ 2027年 年賀状",
-  "totalGroups": 12,
-  "totalEvents": 81,
+  "syncedAt": "2026/12/10 15:34:25",
+  "lastAction": "誤検出イベント・過去イベントの自動健全化パージ",
+  "totalGroups": 17,
+  "totalEvents": 80,
   "groups": [
+    {
+      "id": "grp-kasumi",
+      "name": "かすみ草とステラ",
+      "twitter": "kasumi_staff",
+      "rank": "S",
+      "color": "#ff2a85",
+      "memo": "吉川実早 推し / 青春エモ系"
+    },
+    {
+      "id": "grp-fruits",
+      "name": "FRUITS ZIPPER",
+      "twitter": "FRUITS_ZIPPER",
+      "rank": "A",
+      "color": "#00e5ff",
+      "memo": "櫻井優衣 推し / NEW KAWAII"
+    },
+    {
+      "id": "grp-takaneko",
+      "name": "高嶺のなでしこ",
+      "twitter": "takaneko_official",
+      "rank": "A",
+      "color": "#a855f7",
+      "memo": "松本ももな 推し / 可愛くてごめん"
+    },
+    {
+      "id": "grp-appare",
+      "name": "Appare!",
+      "twitter": "official_appare",
+      "rank": "B",
+      "color": "#ffb703",
+      "memo": "対バンフェスで盛り上がりたい時"
+    },
+    {
+      "id": "grp-devi",
+      "name": "Devil ANTHEM.",
+      "twitter": "devilanthem",
+      "rank": "B",
+      "color": "#10b981",
+      "memo": "楽曲派ロックサウンド"
+    },
     {
       "id": "grp-1792288011098",
       "name": "KATACOTO*BANK",
@@ -221,51 +261,6 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-livegym84",
-      "title": "ライブジム 第84弾",
-      "date": "2026-12-10",
-      "venue": "渋谷GRIT",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/livegym84",
-      "site": "TicketDive",
-      "performers": [
-        "ネコプラpixx.",
-        "SUPER JYAPON",
-        "アイテムはてるてるのみ",
-        "オカシリゾート",
-        "LOVE 9 LOVE",
-        "FLORERISA",
-        "MATE × MATE！",
-        "Cherie!",
-        "プライマリタイズ",
-        "笑う門には福来たる",
-        "君と青",
-        "@youuuuu!!!",
-        "Bright Charm",
-        "ぶっとび！パンデミック",
-        "ArcanaCharm"
-      ],
-      "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        },
-        {
-          "groupId": "grp-1792289674377",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -2475,7 +2470,7 @@
         "なないろパンダちゃん。",
         "My Starry Diary",
         "大スッキ♡新党！",
-        "めろでぃーぷれいす",
+        "めろ��ぃーぷれいす",
         "ネクスタリア",
         "らぶららら",
         "MOMENT COLLECTION",
