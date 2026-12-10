@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/10 16:08:43",
-  "lastAction": "タイテ反映: すこフェス東京 (Muse)",
+  "syncedAt": "2026/12/10 16:19:56",
+  "lastAction": "誤検出イベント・過去イベントの自動健全化パージ",
   "totalGroups": 12,
-  "totalEvents": 81,
+  "totalEvents": 80,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -259,33 +259,6 @@
           "liveEnd": "18:35",
           "tokutenStart": "19:00",
           "tokutenEnd": "20:10"
-        }
-      ]
-    },
-    {
-      "id": "td-livegym84",
-      "title": "ライブジム 第84弾",
-      "date": "2026-12-10",
-      "venue": "渋谷GRIT",
-      "openTime": "16:30",
-      "startTime": "16:45",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/livegym84",
-      "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289628663",
-          "liveStart": "19:50",
-          "liveEnd": "20:10",
-          "tokutenStart": "21:30",
-          "tokutenEnd": "22:30"
-        },
-        {
-          "groupId": "grp-1792289674377",
-          "liveStart": "17:00",
-          "liveEnd": "17:15",
-          "tokutenStart": "17:20",
-          "tokutenEnd": "18:10"
         }
       ]
     },
@@ -2404,7 +2377,7 @@
         "シュピネス",
         "プリンセスは眠らないっ！",
         "RebooooT",
-        "気まぐれモンスター",
+        "気まぐれ���ンスター",
         "キミと青春をもっと",
         "ぷれしゃす♡ぱーてぃー",
         "Lumiétoile"
