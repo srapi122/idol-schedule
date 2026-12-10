@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 15:42:00",
-  "lastAction": "イベント削除: アオハルブレイブ 2027年 年賀状",
+  "syncedAt": "2026/12/10 15:44:32",
+  "lastAction": "タイテ反映: ライブジム 第84弾 (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -267,8 +267,8 @@
       "title": "ライブジム 第84弾",
       "date": "2026-12-10",
       "venue": "渋谷GRIT",
-      "openTime": "12:00",
-      "startTime": "12:30",
+      "openTime": "16:30",
+      "startTime": "16:45",
       "status": "considering",
       "url": "https://ticketdive.com/event/livegym84",
       "site": "TicketDive",
@@ -293,17 +293,17 @@
       "schedules": [
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
+          "liveStart": "19:50",
+          "liveEnd": "20:10",
           "tokutenStart": "",
           "tokutenEnd": ""
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:00",
+          "liveEnd": "17:15",
+          "tokutenStart": "17:20",
+          "tokutenEnd": "18:10"
         }
       ]
     },
