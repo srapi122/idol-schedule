@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 16:07:00",
-  "lastAction": "タイテ反映: Tune JACK vol.10 (Muse)",
+  "syncedAt": "2026/12/10 16:08:43",
+  "lastAction": "タイテ反映: すこフェス東京 (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -510,8 +510,8 @@
       "title": "すこフェス東京",
       "date": "2026-12-12",
       "venue": "渋谷Star lounge",
-      "openTime": "12:00",
-      "startTime": "12:30",
+      "openTime": "15:40",
+      "startTime": "15:55",
       "status": "considering",
       "url": "https://ticketdive.com/event/sukofes_1212tokyo",
       "site": "TicketDive",
@@ -526,22 +526,22 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:15",
+          "liveEnd": "16:35",
+          "tokutenStart": "17:35",
+          "tokutenEnd": "18:35"
         },
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
+          "liveStart": "16:55",
+          "liveEnd": "17:15",
           "tokutenStart": "",
           "tokutenEnd": ""
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
+          "liveStart": "15:55",
+          "liveEnd": "16:15",
           "tokutenStart": "",
           "tokutenEnd": ""
         }
