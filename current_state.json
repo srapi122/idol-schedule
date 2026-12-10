@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/10 15:00:28",
-  "lastAction": "イベント更新",
+  "syncedAt": "2026/12/10 15:05:23",
+  "lastAction": "イベント削除: アオハルブレイブ 2027年 年賀状",
   "totalGroups": 12,
-  "totalEvents": 82,
+  "totalEvents": 81,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -369,30 +369,6 @@
       ]
     },
     {
-      "id": "lp-aobure2027",
-      "title": "アオハルブレイブ 2027年 年賀状",
-      "date": "2026-12-11",
-      "venue": "のイベントを検索",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://livepocket.jp/e/aobure2027",
-      "site": "LivePocket",
-      "performers": [
-        "アオハルブレイブ"
-      ],
-      "notes": "LivePocket連携 (アオハルブレイブ)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
       "id": "td-HU7KyTxfOdaeyH",
       "title": "ライブジム 第85弾",
       "date": "2026-12-11",
@@ -459,6 +435,65 @@
           "tokutenStart": "19:05",
           "tokutenEnd": "20:05"
         }
+      ],
+      "performers": [
+        "iCONiQ",
+        "アオノシグナル",
+        "KAIJU ON THE STAGE",
+        "COLOR of COLOR",
+        "君と青",
+        "グットクルー",
+        "幻色シアター",
+        "Cortile",
+        "しろくまいんど",
+        "Spiralia",
+        "大スッキ♡新党！",
+        "強がりセンセーション",
+        "ネロ",
+        "はぐっと！",
+        "BUNGEE GUM.",
+        "Fancy Film*",
+        "MAKE ONE",
+        "MATE×MATE!",
+        "MORE*",
+        "UNION×CARAT",
+        "Re:IDOL",
+        "LiVREAL",
+        "笑う門には福来たる",
+        "わんだふるぱれーど！",
+        "AOSTARIA",
+        "UNDO",
+        "エイアイカ",
+        "スプスラッシュ",
+        "Chuu♡Cute",
+        "昼夜逆転",
+        "IWI!",
+        "アイドルキャリア",
+        "Aurora",
+        "&CUTE",
+        "イイトコドリ",
+        "オカシリゾート",
+        "Kiss Bee",
+        "Kitty_z",
+        "KimiTrial",
+        "CAL&RES",
+        "玉響storage",
+        "NORMiL",
+        "フィルフェリーチェ",
+        "My_Stage",
+        "MEOWMEW",
+        "ミライズ",
+        "MOMENT COLLECTION",
+        "UNION FLEUR",
+        "LIE LILIE",
+        "LAST PiECE",
+        "ラビットビット",
+        "LOVE 9 LOVE",
+        "らぶららら",
+        "wonder channel",
+        "As a Cutie Pomeranian",
+        "MiX BeRRY",
+        "&amp;CUTE"
       ]
     },
     {
@@ -666,6 +701,9 @@
           "tokutenStart": "13:50",
           "tokutenEnd": "15:00"
         }
+      ],
+      "performers": [
+        "グットクルー"
       ]
     },
     {
