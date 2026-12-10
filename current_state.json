@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 16:06:10",
-  "lastAction": "タイテ反映: IDOLetter (Muse)",
+  "syncedAt": "2026/12/10 16:07:00",
+  "lastAction": "タイテ反映: Tune JACK vol.10 (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -586,17 +586,17 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:00",
+          "liveEnd": "17:25",
+          "tokutenStart": "17:30",
+          "tokutenEnd": "18:30"
         },
         {
           "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:25",
+          "liveEnd": "17:50",
+          "tokutenStart": "17:55",
+          "tokutenEnd": "18:55"
         }
       ]
     },
