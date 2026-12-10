@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/10 15:41:02",
-  "lastAction": "推しグループ更新",
+  "syncedAt": "2026/12/10 15:41:46",
+  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
   "totalGroups": 12,
-  "totalEvents": 80,
+  "totalEvents": 82,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -263,6 +263,51 @@
       ]
     },
     {
+      "id": "td-livegym84",
+      "title": "ライブジム 第84弾",
+      "date": "2026-12-10",
+      "venue": "渋谷GRIT",
+      "openTime": "12:00",
+      "startTime": "12:30",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/livegym84",
+      "site": "TicketDive",
+      "performers": [
+        "ネコプラpixx.",
+        "SUPER JYAPON",
+        "アイテムはてるてるのみ",
+        "オカシリゾート",
+        "LOVE 9 LOVE",
+        "FLORERISA",
+        "MATE × MATE！",
+        "Cherie!",
+        "プライマリタイズ",
+        "笑う門には福来たる",
+        "君と青",
+        "@youuuuu!!!",
+        "Bright Charm",
+        "ぶっとび！パンデミック",
+        "ArcanaCharm"
+      ],
+      "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-kyunpani-RtMT2",
       "title": "きゅんぱに！単独無銭定期公演 「Road to Maybe Train Ⅱ」",
       "date": "2026-12-11",
@@ -358,6 +403,30 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "lp-aobure2027",
+      "title": "アオハルブレイブ 2027年 年賀状",
+      "date": "2026-12-11",
+      "venue": "のイベントを検索",
+      "openTime": "12:00",
+      "startTime": "12:30",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/aobure2027",
+      "site": "LivePocket",
+      "performers": [
+        "アオハルブレイブ"
+      ],
+      "notes": "LivePocket連携 (アオハルブレイブ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289697131",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -665,7 +734,7 @@
       "id": "td-HYPE_GIGAMAX_1213",
       "title": "HYPE IDOL！× ギガ盛りMAX",
       "date": "2026-12-13",
-      "venue": "代々木公園野外ステージ / 代々木公園特設ステージ",
+      "venue": "代々木公園���外ステージ / 代々木公園特設ステージ",
       "openTime": "9:40",
       "startTime": "10:00",
       "status": "considering",
@@ -2434,7 +2503,8 @@
         "ネクスタリア",
         "らぶららら",
         "MOMENT COLLECTION",
-        "めろばぐ"
+        "めろばぐ",
+        "めろでぃーぷれいす"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
