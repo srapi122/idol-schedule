@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 16:05:54",
-  "lastAction": "タイテ反映: ポッケからきゅんっふぇす！ (Muse)",
+  "syncedAt": "2026/12/10 16:06:10",
+  "lastAction": "タイテ反映: IDOLetter (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -825,8 +825,8 @@
       "title": "IDOLetter（アイドレター）",
       "date": "2026-12-13",
       "venue": "GOTANDA G3",
-      "openTime": "12:00",
-      "startTime": "12:30",
+      "openTime": "09:40",
+      "startTime": "09:50",
       "status": "considering",
       "url": "https://ticketdive.com/event/IDOLetter_1213",
       "site": "TicketDive",
@@ -847,10 +847,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "12:55",
+          "liveEnd": "13:15",
+          "tokutenStart": "13:20",
+          "tokutenEnd": "14:20"
         }
       ]
     },
