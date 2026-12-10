@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 16:03:28",
-  "lastAction": "タイテ反映: すこフェス Day17 (Muse)",
+  "syncedAt": "2026/12/10 16:03:34",
+  "lastAction": "開場開演修正: すこフェス Day17 (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -483,8 +483,8 @@
       "title": "すこフェス Day17",
       "date": "2026-12-12",
       "venue": "渋谷スターラウンジ",
-      "openTime": "12:00",
-      "startTime": "12:30",
+      "openTime": "09:55",
+      "startTime": "10:10",
       "status": "considering",
       "url": "https://ticketdive.com/event/X63iJwEt9CH8oz",
       "site": "TicketDive",
