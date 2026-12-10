@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026/12/10 14:56:37",
+  "syncedAt": "2026/12/10 14:59:09",
   "lastAction": "イベント更新",
   "totalGroups": 12,
   "totalEvents": 82,
@@ -718,20 +718,16 @@
       "venue": "渋谷DESEO mini with VILLAGE VANGUARD",
       "openTime": "12:25",
       "startTime": "12:45",
-      "status": "considering",
+      "status": "going",
       "url": "https://ticketdive.com/event/GooTK202612",
-      "site": "TicketDive",
-      "performers": [
-        "グットクルー"
-      ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "12:45",
+          "liveEnd": "13:45",
+          "tokutenStart": "13:50",
+          "tokutenEnd": "15:00"
         }
       ]
     },
@@ -739,7 +735,7 @@
       "id": "td-HYPE_GIGAMAX_1213",
       "title": "HYPE IDOL！× ギガ盛りMAX",
       "date": "2026-12-13",
-      "venue": "代々木公園野外ステージ / 代々木公園特設ステージ",
+      "venue": "代々��公園野外ステージ / 代々木公園特設ステージ",
       "openTime": "9:40",
       "startTime": "10:00",
       "status": "considering",
