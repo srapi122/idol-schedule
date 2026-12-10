@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026/12/10 15:40:02",
+  "syncedAt": "2026/12/10 15:40:05",
   "lastAction": "推しグループ更新",
-  "totalGroups": 14,
+  "totalGroups": 12,
   "totalEvents": 80,
   "groups": [
     {
@@ -91,22 +91,6 @@
       "rank": "B",
       "color": "#10b981",
       "memo": ""
-    },
-    {
-      "id": "grp-appare",
-      "name": "Appare!",
-      "twitter": "official_appare",
-      "rank": "B",
-      "color": "#ffb703",
-      "memo": "対バンフェスで盛り上がりたい時"
-    },
-    {
-      "id": "grp-devi",
-      "name": "Devil ANTHEM.",
-      "twitter": "devilanthem",
-      "rank": "B",
-      "color": "#10b981",
-      "memo": "楽曲派ロックサウンド"
     },
     {
       "id": "grp-1796882175546",
@@ -1542,7 +1526,7 @@
     },
     {
       "id": "td-lc1219",
-      "title": "『真冬の！プレ���ント大作戦っ♡ -Lollipop♡CHU東名阪ツアー-』",
+      "title": "『真冬の！プレゼント大作戦っ♡ -Lollipop♡CHU東名阪ツアー-』",
       "date": "2026-12-19",
       "venue": "GRIT at shibuya",
       "openTime": "13:00",
