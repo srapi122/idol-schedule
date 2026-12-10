@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 15:44:32",
-  "lastAction": "タイテ反映: ライブジム 第84弾 (Muse)",
+  "syncedAt": "2026/12/10 15:48:11",
+  "lastAction": "タイテ反映: ライブジム 第84弾 てるてる特典会追加 (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -295,8 +295,8 @@
           "groupId": "grp-1792289628663",
           "liveStart": "19:50",
           "liveEnd": "20:10",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "tokutenStart": "21:30",
+          "tokutenEnd": "22:30"
         },
         {
           "groupId": "grp-1792289674377",
