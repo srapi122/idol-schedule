@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026/12/10 15:40:05",
+  "syncedAt": "2026/12/10 15:40:58",
   "lastAction": "推しグループ更新",
-  "totalGroups": 12,
+  "totalGroups": 15,
   "totalEvents": 80,
   "groups": [
     {
@@ -99,6 +99,30 @@
       "rank": "A",
       "color": "#a855f7",
       "memo": ""
+    },
+    {
+      "id": "grp-takaneko",
+      "name": "高嶺のなでしこ",
+      "twitter": "takaneko_official",
+      "rank": "A",
+      "color": "#a855f7",
+      "memo": "松本ももな 推し / 可愛くてごめん"
+    },
+    {
+      "id": "grp-appare",
+      "name": "Appare!",
+      "twitter": "official_appare",
+      "rank": "B",
+      "color": "#ffb703",
+      "memo": "対バンフェスで盛り上がりたい時"
+    },
+    {
+      "id": "grp-devi",
+      "name": "Devil ANTHEM.",
+      "twitter": "devilanthem",
+      "rank": "B",
+      "color": "#10b981",
+      "memo": "楽曲派ロックサウンド"
     }
   ],
   "events": [
@@ -707,7 +731,7 @@
         "Bibbidi Chu",
         "ビビラビ",
         "HYOS1N",
-        "ぶっとび！パンデミック",
+        "��っとび！パンデミック",
         "プライマリタイズ",
         "ブルーなままで",
         "FLORERISA",
