@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/10 15:41:46",
-  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
+  "syncedAt": "2026/12/10 15:42:00",
+  "lastAction": "イベント削除: アオハルブレイブ 2027年 年賀状",
   "totalGroups": 12,
-  "totalEvents": 82,
+  "totalEvents": 81,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -411,30 +411,6 @@
       ]
     },
     {
-      "id": "lp-aobure2027",
-      "title": "アオハルブレイブ 2027年 年賀状",
-      "date": "2026-12-11",
-      "venue": "のイベントを検索",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://livepocket.jp/e/aobure2027",
-      "site": "LivePocket",
-      "performers": [
-        "アオハルブレイブ"
-      ],
-      "notes": "LivePocket連携 (アオハルブレイブ)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
       "id": "td-IDOLSTORM_1212_13",
       "title": "IDOL STORM",
       "date": "2026-12-12",
@@ -734,7 +710,7 @@
       "id": "td-HYPE_GIGAMAX_1213",
       "title": "HYPE IDOL！× ギガ盛りMAX",
       "date": "2026-12-13",
-      "venue": "代々木公園���外ステージ / 代々木公園特設ステージ",
+      "venue": "代々木公園野外ステージ / 代々木公園特設ステージ",
       "openTime": "9:40",
       "startTime": "10:00",
       "status": "considering",
@@ -756,7 +732,7 @@
         "KAIJU ON THE STAGE",
         "Kitty_z",
         "君と青",
-        "きゅんﾀﾋに一生を!?",
+        "���ゅんﾀﾋに一生を!?",
         "このアイドルはフィクションです。",
         "SAI²Rium",
         "シャルロット",
@@ -1634,7 +1610,7 @@
       "site": "PayLove",
       "performers": [
         "Lilite Tune",
-        "ふぇありーているず！",
+        "ふ���ありーているず！",
         "Panic Monster !n Wonderland",
         "IVYJCT",
         "Maison*lily",
