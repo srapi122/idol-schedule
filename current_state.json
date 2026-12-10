@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 15:48:11",
-  "lastAction": "タイテ反映: ライブジム 第84弾 てるてる特典会追加 (Muse)",
+  "syncedAt": "2026/12/10 15:50:07",
+  "lastAction": "イベント更新",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -271,24 +271,6 @@
       "startTime": "16:45",
       "status": "considering",
       "url": "https://ticketdive.com/event/livegym84",
-      "site": "TicketDive",
-      "performers": [
-        "ネコプラpixx.",
-        "SUPER JYAPON",
-        "アイテムはてるてるのみ",
-        "オカシリゾート",
-        "LOVE 9 LOVE",
-        "FLORERISA",
-        "MATE × MATE！",
-        "Cherie!",
-        "プライマリタイズ",
-        "笑う門には福来たる",
-        "君と青",
-        "@youuuuu!!!",
-        "Bright Charm",
-        "ぶっとび！パンデミック",
-        "ArcanaCharm"
-      ],
       "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
         {
@@ -745,7 +727,7 @@
         "『TryVII』",
         "Honey Devil",
         "パピプペポは難しい",
-        "遥か",
+        "���か",
         "彼方。",
         "HERO CHARM",
         "P1QUE",
@@ -2482,7 +2464,7 @@
         "めろばぐ",
         "めろでぃーぷれいす"
       ],
-      "notes": "TicketDive連携 (ネクスタリア)",
+      "notes": "TicketDive連携 (��クスタリア)",
       "schedules": [
         {
           "groupId": "grp-1792289727807",
