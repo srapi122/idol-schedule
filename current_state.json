@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 15:56:04",
-  "lastAction": "タイテ一括反映: 12/10-13分 11件 (Muse)",
+  "syncedAt": "2026/12/10 16:03:28",
+  "lastAction": "タイテ反映: すこフェス Day17 (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -498,10 +498,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "10:30",
+          "liveEnd": "10:50",
+          "tokutenStart": "11:35",
+          "tokutenEnd": "12:35"
         }
       ]
     },
