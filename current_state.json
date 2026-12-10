@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026/12/10 15:40:00",
+  "syncedAt": "2026/12/10 15:40:02",
   "lastAction": "推しグループ更新",
-  "totalGroups": 16,
+  "totalGroups": 14,
   "totalEvents": 80,
   "groups": [
     {
@@ -91,22 +91,6 @@
       "rank": "B",
       "color": "#10b981",
       "memo": ""
-    },
-    {
-      "id": "grp-fruits",
-      "name": "FRUITS ZIPPER",
-      "twitter": "FRUITS_ZIPPER",
-      "rank": "A",
-      "color": "#00e5ff",
-      "memo": "櫻井優衣 推し / NEW KAWAII"
-    },
-    {
-      "id": "grp-takaneko",
-      "name": "高嶺のなでしこ",
-      "twitter": "takaneko_official",
-      "rank": "A",
-      "color": "#a855f7",
-      "memo": "松本ももな 推し / 可愛くてごめん"
     },
     {
       "id": "grp-appare",
@@ -1558,7 +1542,7 @@
     },
     {
       "id": "td-lc1219",
-      "title": "『真冬の！プレゼント大作戦っ♡ -Lollipop♡CHU東名阪ツアー-』",
+      "title": "『真冬の！プレ���ント大作戦っ♡ -Lollipop♡CHU東名阪ツアー-』",
       "date": "2026-12-19",
       "venue": "GRIT at shibuya",
       "openTime": "13:00",
