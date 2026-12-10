@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/10 16:35:14",
-  "lastAction": "イベント削除: 夢野かなちゃん生誕Tシャツ販売",
+  "syncedAt": "2026/12/10 16:35:56",
+  "lastAction": "イベント削除: 日向ことり���誕祭2027 クラウドファンディング",
   "totalGroups": 12,
-  "totalEvents": 79,
+  "totalEvents": 78,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -2744,30 +2744,6 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-a1RaTYLnKGSgtLkHjwvm",
-      "title": "日向ことり���誕祭2027 クラウドファンディング",
-      "date": "2027-01-04",
-      "venue": "日暮里ネコシアター",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/a1RaTYLnKGSgtLkHjwvm",
-      "site": "TicketDive",
-      "performers": [
-        "アオノシグナル"
-      ],
-      "notes": "TicketDive連携 (アオノシグナル)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289423712",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
