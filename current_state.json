@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/10 16:03:34",
-  "lastAction": "開場開演修正: すこフェス Day17 (Muse)",
+  "syncedAt": "2026/12/10 16:05:54",
+  "lastAction": "タイテ反映: ポッケからきゅんっふぇす！ (Muse)",
   "totalGroups": 12,
   "totalEvents": 81,
   "groups": [
@@ -813,10 +813,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:55",
+          "liveEnd": "21:15",
+          "tokutenStart": "21:40",
+          "tokutenEnd": "22:40"
         }
       ]
     },
