@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/13 19:40:42",
-  "lastAction": "誤検出イベント・過去イベントの自動健全化パージ",
+  "syncedAt": "2026/12/13 19:44:20",
+  "lastAction": "タイテ反映: すこフェス東京特典会+認証・マージ確認 (Muse)",
   "totalGroups": 12,
   "totalEvents": 73,
   "groups": [
@@ -238,22 +238,22 @@
           "groupId": "grp-1792289326921",
           "liveStart": "16:15",
           "liveEnd": "16:35",
-          "tokutenStart": "17:35",
-          "tokutenEnd": "18:35"
+          "tokutenStart": "17:25",
+          "tokutenEnd": "18:25"
         },
         {
           "groupId": "grp-1792289628663",
           "liveStart": "16:55",
           "liveEnd": "17:15",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "tokutenStart": "18:00",
+          "tokutenEnd": "19:00"
         },
         {
           "groupId": "grp-1792289674377",
           "liveStart": "15:55",
           "liveEnd": "16:15",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "tokutenStart": "17:40",
+          "tokutenEnd": "18:40"
         }
       ]
     },
