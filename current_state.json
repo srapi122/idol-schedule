@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/10 16:35:56",
-  "lastAction": "イベント削除: 日向ことり���誕祭2027 クラウドファンディング",
+  "syncedAt": "2026/12/13 19:40:42",
+  "lastAction": "誤検出イベント・過去イベントの自動健全化パージ",
   "totalGroups": 12,
-  "totalEvents": 78,
+  "totalEvents": 73,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -102,269 +102,6 @@
     }
   ],
   "events": [
-    {
-      "id": "td-livegym83",
-      "title": "ライブジム 第83弾",
-      "date": "2026-12-09",
-      "venue": "渋谷DESEO",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/livegym83",
-      "site": "TicketDive",
-      "performers": [
-        "MATE × MATE！",
-        "Aproof",
-        "UPローチ",
-        "君と青",
-        "BANKURUWASE!!",
-        "恋に落ちる確率は限りなく低いが0じゃない",
-        "ラビットビット",
-        "SUPER JYAPON",
-        "ネコプラpixx.",
-        "アイテムはてるてるのみ",
-        "&CUTE",
-        "キミトサクハナ",
-        "はぐっと！",
-        "プライマリタイズ",
-        "アオノシグナル",
-        "KATA☆CHU",
-        "KATACOTO＊BANK",
-        "&amp;CUTE"
-      ],
-      "notes": "TicketDive連携 (KATACOTO*BANK, アオノシグナル, アイテムはてるてるのみ, SUPER JYAPON)",
-      "schedules": [
-        {
-          "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        },
-        {
-          "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        },
-        {
-          "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        },
-        {
-          "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-idolcapsule_mini_vol3",
-      "title": "IDOL CAPSULE mini vol.3",
-      "date": "2026-12-09",
-      "venue": "SHIBUYA VIDENT",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/idolcapsule_mini_vol3",
-      "site": "TicketDive",
-      "performers": [
-        "Lily wonder",
-        "ぶっとび！パンデミック",
-        "有頂天メリー！",
-        "Misty Syrena",
-        "SEKAMONO",
-        "Falench.",
-        "このアイドルはフィクションです。",
-        "ギガLOVEアップビート",
-        "あ！恋見つけちゃいました...♡",
-        "あいすなっつ",
-        "I&#x27;Rink",
-        "Sophià la Mode",
-        "CoTei",
-        "星合いのライラック",
-        "リルアムール"
-      ],
-      "notes": "TicketDive連携 (Falench.)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-kyunkyun3man1210",
-      "title": "KATACOTO＊BANK×星合いのライラック×ミスティア！〜きゅん♡きゅん 3マンLIVE〜",
-      "date": "2026-12-10",
-      "venue": "SPACE UENO",
-      "openTime": "19:15",
-      "startTime": "19:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/kyunkyun3man1210",
-      "site": "TicketDive",
-      "performers": [
-        "KATACOTO＊BANK",
-        "星合いのライラック",
-        "ミスティア！"
-      ],
-      "notes": "TicketDive連携 (KATACOTO*BANK)",
-      "schedules": [
-        {
-          "groupId": "grp-1792288011098",
-          "liveStart": "20:25",
-          "liveEnd": "20:50",
-          "tokutenStart": "21:00",
-          "tokutenEnd": "22:00"
-        }
-      ]
-    },
-    {
-      "id": "td-TwlightHeroine",
-      "title": "Twilight Heroine",
-      "date": "2026-12-10",
-      "venue": "渋谷VIDENT",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/TwlightHeroine",
-      "site": "TicketDive",
-      "performers": [
-        "ハレとハレ！",
-        "iCON!",
-        "トウトイナ",
-        "DREAMING MONSTER",
-        "ネクスタリア",
-        "ハニースパイスRe.",
-        "Bibbidi Chu",
-        "ぶっとび！パンデミック",
-        "プラマイハート",
-        "YOTAKA",
-        "eN"
-      ],
-      "notes": "TicketDive連携 (ネクスタリア)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289727807",
-          "liveStart": "18:05",
-          "liveEnd": "18:35",
-          "tokutenStart": "19:00",
-          "tokutenEnd": "20:10"
-        }
-      ]
-    },
-    {
-      "id": "td-kyunpani-RtMT2",
-      "title": "きゅんぱに！単独無銭定期公演 「Road to Maybe Train Ⅱ」",
-      "date": "2026-12-11",
-      "venue": "赤坂BUZZLIVE",
-      "openTime": "19:00",
-      "startTime": "19:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/kyunpani-RtMT2",
-      "site": "TicketDive",
-      "performers": [
-        "きゅんぱに！"
-      ],
-      "notes": "TicketDive連携 (きゅんぱに！)",
-      "schedules": [
-        {
-          "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-261211_BBmini",
-      "title": "バズバズリサイタルmini",
-      "date": "2026-12-11",
-      "venue": "DESEO mini with VILLAGE VANGUARD",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/261211_BBmini",
-      "site": "TicketDive",
-      "performers": [
-        "Aurora",
-        "NORMiL",
-        "玉響storage",
-        "アオノシグナル",
-        "パピプペポは難しい",
-        "MORE*",
-        "EcruRare",
-        "白地図プロローグ",
-        "My Starry Diary",
-        "LOVE PANIC!",
-        "KACHIDOKI",
-        "TubeRose",
-        "アイドルキャリア",
-        "BANKURUWASE!!"
-      ],
-      "notes": "TicketDive連携 (アオノシグナル)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289423712",
-          "liveStart": "19:40",
-          "liveEnd": "20:00",
-          "tokutenStart": "21:05",
-          "tokutenEnd": "21:55"
-        }
-      ]
-    },
-    {
-      "id": "td-HU7KyTxfOdaeyH",
-      "title": "ライブジム 第85弾",
-      "date": "2026-12-11",
-      "venue": "渋谷VIDENT",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/HU7KyTxfOdaeyH",
-      "site": "TicketDive",
-      "performers": [
-        "君とのシナリオ",
-        "iRiNE",
-        "トウトイナ。",
-        "遥か",
-        "彼方。",
-        "Blueberry Girls",
-        "センチメンタル喫茶",
-        "Falench.",
-        "LOOPARADE",
-        "ラフティア",
-        "REMIC",
-        "Loulouchouchou",
-        "月とソーダ",
-        "このアイドルはフィクションです",
-        "PiRiRi",
-        "PHiZZ",
-        "-黎明リフレイン-",
-        "vVibe",
-        "Anluce♡Sugar"
-      ],
-      "notes": "TicketDive連携 (Falench.)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "18:45",
-          "liveEnd": "19:05",
-          "tokutenStart": "19:15",
-          "tokutenEnd": "20:15"
-        }
-      ]
-    },
     {
       "id": "td-IDOLSTORM_1212_13",
       "title": "IDOL STORM",
@@ -1911,6 +1648,30 @@
       ]
     },
     {
+      "id": "lp-kanahapibar",
+      "title": "夢野かなちゃん生誕Tシャツ販売",
+      "date": "2026-12-20",
+      "venue": "の指定場所にてLivePocketのQRコードをご提示ください。",
+      "openTime": "12:00",
+      "startTime": "12:30",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/kanahapibar",
+      "site": "LivePocket",
+      "performers": [
+        "アイテムはてるてるのみ"
+      ],
+      "notes": "LivePocket連携 (アイテムはてるてるのみ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-habateke_circuit",
       "title": "HABATAKE!! IDOL! circuit",
       "date": "2026-12-20",
@@ -2353,7 +2114,7 @@
         "シュピネス",
         "プリンセスは眠らないっ！",
         "RebooooT",
-        "気まぐれ���ンスター",
+        "気まぐれモンスター",
         "キミと青春をもっと",
         "ぷれしゃす♡ぱーてぃー",
         "Lumiétoile"
@@ -2744,6 +2505,30 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-a1RaTYLnKGSgtLkHjwvm",
+      "title": "日向ことり���誕祭2027 クラウドファンディング",
+      "date": "2027-01-04",
+      "venue": "日暮里ネコシアター",
+      "openTime": "12:00",
+      "startTime": "12:30",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/a1RaTYLnKGSgtLkHjwvm",
+      "site": "TicketDive",
+      "performers": [
+        "アオノシグナル"
+      ],
+      "notes": "TicketDive連携 (アオノシグナル)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289423712",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
