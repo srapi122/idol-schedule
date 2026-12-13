@@ -244,6 +244,153 @@ function extractAllPerformers(html) {
   return [...list];
 }
 
+// Helper: Expand an inclusive YYYY-MM-DD range (capped to maxDays so month-long crowdfunding/sales don't spam cards)
+function expandIsoDateRange(startIso, endIso, maxDays = 7) {
+  if (!startIso || !/^\d{4}-\d{2}-\d{2}$/.test(startIso)) return [];
+  if (!endIso || !/^\d{4}-\d{2}-\d{2}$/.test(endIso) || endIso <= startIso) return [startIso];
+
+  const [sy, sm, sd] = startIso.split('-').map(Number);
+  const [ey, em, ed] = endIso.split('-').map(Number);
+  const startMs = Date.UTC(sy, sm - 1, sd);
+  const endMs = Date.UTC(ey, em - 1, ed);
+  const diffDays = Math.round((endMs - startMs) / 86400000);
+  if (diffDays <= 0 || diffDays + 1 > maxDays) return [startIso];
+
+  const dates = [];
+  for (let i = 0; i <= diffDays; i++) {
+    dates.push(new Date(startMs + i * 86400000).toISOString().slice(0, 10));
+  }
+  return dates;
+}
+
+// Helper: Extract 1 or more YYYY-MM-DD dates from a single event-date segment (ranges like 〜/- or lists like ・/,)
+function extractDatesFromDateSegment(segment, defaultYear = Number(getTodayJST().slice(0, 4)), maxDays = 7) {
+  if (!segment || typeof segment !== 'string') return [];
+  const norm = segment
+    .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/[〜～~–—ー]/g, '〜');
+
+  const toIso = (y, m, d) => {
+    const yy = Number(y);
+    const mm = Number(m);
+    const dd = Number(d);
+    if (!yy || mm < 1 || mm > 12 || dd < 1 || dd > 31) return '';
+    return `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+  };
+
+  // 1. Explicit date range: e.g. 2026/12/20(土)〜2026/12/21(日), 2026/12/20〜12/21, 2026/12/20〜21, 12/20-21, 2026/12/31〜1/1
+  const rangeRegex = /(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?\s*(?:〜|-)\s*(?:(202\d)[年/.-])?(?:(\d{1,2})[月/.-])?(\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?/;
+  const rm = norm.match(rangeRegex);
+  if (rm) {
+    const startYear = rm[1] ? Number(rm[1]) : defaultYear;
+    const startMonth = Number(rm[2]);
+    const startDay = Number(rm[3]);
+    let endYear = rm[4] ? Number(rm[4]) : startYear;
+    const endMonth = rm[5] ? Number(rm[5]) : startMonth;
+    const endDay = Number(rm[6]);
+    if (!rm[4] && endMonth < startMonth) endYear += 1;
+
+    const startIso = toIso(startYear, startMonth, startDay);
+    const endIso = toIso(endYear, endMonth, endDay);
+    const expanded = expandIsoDateRange(startIso, endIso, maxDays);
+    if (expanded.length > 0) return expanded;
+  }
+
+  // 2. Anchor date + listed additional dates separated by ・ / , / 、 / & / ＆ (e.g. 12/20(土)・21(日), 2026/12/20・12/21)
+  const anchorRegex = /(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?/;
+  const am = norm.match(anchorRegex);
+  if (!am) return [];
+
+  let curYear = am[1] ? Number(am[1]) : defaultYear;
+  let curMonth = Number(am[2]);
+  const firstIso = toIso(curYear, curMonth, am[3]);
+  if (!firstIso) return [];
+
+  const results = new Set([firstIso]);
+  let rest = norm.slice(am.index + am[0].length);
+  const nextItemRegex = /^\s*[・,、&＆\/／]\s*(?:(202\d)[年/.-])?(?:(\d{1,2})[月/.-])?(\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?/;
+
+  while (results.size < maxDays) {
+    const nm = rest.match(nextItemRegex);
+    if (!nm) break;
+    let y = nm[1] ? Number(nm[1]) : curYear;
+    const m = nm[2] ? Number(nm[2]) : curMonth;
+    const d = Number(nm[3]);
+    if (!nm[1] && m < curMonth) y += 1;
+    const iso = toIso(y, m, d);
+    if (!iso) break;
+    curYear = y;
+    curMonth = m;
+    results.add(iso);
+    rest = rest.slice(nm[0].length);
+  }
+
+  return [...results].sort();
+}
+
+// Helper: Extract event dates from JSON-LD Event startDate / endDate (with overnight <06:00 guard)
+function extractJsonLdEventDates(html) {
+  const jsonLdMatches = html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi);
+  for (const m of jsonLdMatches) {
+    try {
+      const parsed = JSON.parse(m[1]);
+      const queue = Array.isArray(parsed) ? [...parsed] : [parsed];
+      while (queue.length > 0) {
+        const node = queue.shift();
+        if (!node || typeof node !== 'object') continue;
+        if (Array.isArray(node['@graph'])) queue.push(...node['@graph']);
+
+        const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+        if (!types.includes('Event') || typeof node.startDate !== 'string') continue;
+
+        const sm = node.startDate.match(/(\d{4}-\d{2}-\d{2})/);
+        if (!sm) continue;
+        const startIso = sm[1];
+        if (typeof node.endDate !== 'string') return [startIso];
+
+        const em = node.endDate.match(/(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2}))?/);
+        if (!em) return [startIso];
+        const endIso = em[1];
+
+        // Overnight club/all-night event ending before 06:00 on next day counts as single day
+        if (em[2] !== undefined) {
+          const [sy, sMo, sd] = startIso.split('-').map(Number);
+          const [ey, eMo, ed] = endIso.split('-').map(Number);
+          const diffDays = Math.round((Date.UTC(ey, eMo - 1, ed) - Date.UTC(sy, sMo - 1, sd)) / 86400000);
+          if (diffDays === 1 && Number(em[2]) < 6) {
+            return [startIso];
+          }
+        }
+
+        const expanded = expandIsoDateRange(startIso, endIso, 7);
+        if (expanded.length > 0) return expanded;
+      }
+    } catch (e) {}
+  }
+  return [];
+}
+
+// Helper: Expand a parsed event into per-day copies when it spans multiple dates
+function buildDailyEventCopies(baseEvent, dates) {
+  const uniqueDates = [...new Set((Array.isArray(dates) && dates.length > 0 ? dates : [baseEvent.date]).filter(Boolean))].sort();
+  if (uniqueDates.length <= 1) {
+    return [{
+      ...baseEvent,
+      date: uniqueDates[0] || baseEvent.date,
+      dates: uniqueDates
+    }];
+  }
+
+  const hasExplicitDayTitle = /day\s*\d|日目/i.test(baseEvent.title || '');
+  return uniqueDates.map((isoDate, idx) => ({
+    ...baseEvent,
+    id: idx === 0 ? baseEvent.id : `${baseEvent.id}-${isoDate}`,
+    title: hasExplicitDayTitle ? baseEvent.title : `${baseEvent.title} (Day${idx + 1})`,
+    date: isoDate,
+    dates: uniqueDates
+  }));
+}
+
 // Helper: HTML parser for Ticket sites (TIGET / TicketDive / LivePocket / General)
 function parseTicketHtml(html, ticketUrl) {
   let title = '';
@@ -272,17 +419,51 @@ function parseTicketHtml(html, ticketUrl) {
     }
   }
 
-  // Check og:description first for structured TicketDive info (【場所】... 【日付】...)
+  // Multi-day & single-day event date extraction (explicit event date fields only — ignores sales periods!)
+  const jsonLdDates = extractJsonLdEventDates(html);
+  let ogDescDates = [];
+  let lineDates = [];
+
+  // Check og:description first for structured TicketDive/LivePocket info
   const ogDescMatch = html.match(/<meta\s+(?:property=["']og:description["']|name=["']description["'])\s+content=["']([^"']+)["']/i);
   if (ogDescMatch) {
     const desc = ogDescMatch[1].replace(/&amp;/g, '&').replace(/&#x27;/g, "'");
+    const tdDateSection = desc.match(/(?:【日付】|【日程】|【開催日】|日付[：:]|日程[：:])\s*([^【\n\r<]{4,60})/);
+    if (tdDateSection) {
+      ogDescDates = extractDatesFromDateSegment(tdDateSection[1]);
+    }
+    if (ogDescDates.length === 0) {
+      const lpDateSection = desc.match(/\|([^|：:\n\r]{4,60})：/);
+      if (lpDateSection) {
+        ogDescDates = extractDatesFromDateSegment(lpDateSection[1]);
+      }
+    }
     const dMatch = desc.match(/(202[4-9])[年/.-](\d{1,2})[月/.-](\d{1,2})/);
     if (dMatch) {
       date = `${dMatch[1]}-${String(dMatch[2]).padStart(2, '0')}-${String(dMatch[3]).padStart(2, '0')}`;
+      if (ogDescDates.length === 0) ogDescDates = [date];
     }
     const vMatch = desc.match(/(?:【場所】|【会場】|場所[：:]|会場[：:])\s*([^【\n\r<]{2,50})/);
     if (vMatch) {
       venue = vMatch[1].replace(/（.*$/, '').replace(/\(.*$/, '').trim();
+    }
+  }
+
+  const cleanHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+
+  // Explicit 日程/開催日 lines in HTML body (ignoring sales/lottery/application periods)
+  const dateLineMatches = cleanHtml.replace(/<[^>]+>/g, '\n').split('\n');
+  for (const rawLine of dateLineMatches) {
+    const line = rawLine.trim();
+    if (!line || line.length > 100) continue;
+    if (/販売|受付|抽選|申込|先行|一般発売|締切|入金|クラウドファンディング|カンパ/.test(line)) continue;
+    const labelMatch = line.match(/(?:^|【)(?:日程|開催日|開催日時|公演日|DATE)[】\s:：]*([^\n\r]{4,60})/i);
+    if (labelMatch) {
+      const found = extractDatesFromDateSegment(labelMatch[1]);
+      if (found.length > lineDates.length) {
+        lineDates = found;
+        if (lineDates.length > 1) break;
+      }
     }
   }
 
@@ -294,9 +475,20 @@ function parseTicketHtml(html, ticketUrl) {
     }
   }
 
+  // Prefer multi-day match: JSON-LD > og:description > explicit date line > single date
+  let dates = [];
+  if (jsonLdDates.length > 1) dates = jsonLdDates;
+  else if (ogDescDates.length > 1) dates = ogDescDates;
+  else if (lineDates.length > 1) dates = lineDates;
+  else if (jsonLdDates.length > 0) dates = jsonLdDates;
+  else if (ogDescDates.length > 0) dates = ogDescDates;
+  else if (lineDates.length > 0) dates = lineDates;
+  else dates = [date || getTodayJST()];
+
+  date = dates[0] || date || getTodayJST();
+
   // Venue extraction fallback (safe from <script>)
   if (!venue) {
-    const cleanHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
     const venueMatch = cleanHtml.match(/(?:会場|場所|VENUE)[\s:：】]*([^\n\r<]{2,40})/i);
     if (venueMatch) {
       venue = venueMatch[1].replace(/（.*$/, '').replace(/\(.*$/, '').replace(/【.*$/, '').replace(/\[.*$/, '').trim();
@@ -304,7 +496,6 @@ function parseTicketHtml(html, ticketUrl) {
   }
 
   // Open / Start times: OPEN19:15 / START19:30 or OPEN 19:15 / START 19:30
-  const cleanHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
   const openMatch = cleanHtml.match(/(?:OPEN|開場)[\s:：]*(\d{1,2}:\d{2})/i);
   const startMatch = cleanHtml.match(/(?:START|開演)[\s:：]*(\d{1,2}:\d{2})/i);
   if (openMatch) openTime = openMatch[1];
@@ -315,7 +506,8 @@ function parseTicketHtml(html, ticketUrl) {
 
   return {
     title: title || 'チケットサイト連携ライブ',
-    date: date || getTodayJST(),
+    date,
+    dates,
     venue: venue || '都内ライブハウス',
     openTime: openTime || '',
     startTime: startTime || '',
@@ -364,6 +556,7 @@ async function searchTiget(keyword) {
       candidates.push({
         eventId,
         rawTitle,
+        rawDate,
         isoDate: isoDate || rawDate,
         rawArea
       });
@@ -413,7 +606,14 @@ async function searchTiget(keyword) {
       const openMatch = cleanBody.match(/(?:OPEN|開場)[\s:：]*(\d{1,2}:\d{2})/i);
       const startMatch = cleanBody.match(/(?:START|開演)[\s:：]*(\d{1,2}:\d{2})/i);
 
-      events.push({
+      let tigetDates = extractDatesFromDateSegment(p.rawDate || '');
+      if (tigetDates.length <= 1) {
+        const jsonLdDates = extractJsonLdEventDates(p.html || '');
+        if (jsonLdDates.length > 1) tigetDates = jsonLdDates;
+      }
+      if (tigetDates.length === 0 && p.isoDate) tigetDates = [p.isoDate];
+
+      events.push(...buildDailyEventCopies({
         id: `tiget-${p.eventId}`,
         ticketId: p.eventId,
         site: 'TIGET',
@@ -425,7 +625,7 @@ async function searchTiget(keyword) {
         performers: performers,
         openTime: openMatch ? openMatch[1] : '',
         startTime: startMatch ? startMatch[1] : ''
-      });
+      }, tigetDates));
     }
 
     return events;
@@ -473,7 +673,7 @@ async function searchTicketDive(keyword) {
       if (!isIdolActuallyPerforming(p.html, keyword)) continue;
 
       const parsed = parseTicketHtml(p.html, p.eventUrl);
-      events.push({
+      events.push(...buildDailyEventCopies({
         id: `td-${p.eventHref.replace('/event/', '')}`,
         site: 'TicketDive',
         title: parsed.title,
@@ -484,7 +684,7 @@ async function searchTicketDive(keyword) {
         performers: parsed.performers.length > 0 ? parsed.performers : [keyword.trim()],
         openTime: parsed.openTime,
         startTime: parsed.startTime
-      });
+      }, parsed.dates));
     }
 
     return events;
@@ -605,7 +805,7 @@ async function searchLivePocket(keyword) {
       const parsed = parseTicketHtml(page.html, page.url);
       const eventId = page.url.split('/e/')[1] || `lp-${Date.now()}`;
 
-      events.push({
+      events.push(...buildDailyEventCopies({
         id: `lp-${eventId}`,
         site: 'LivePocket',
         title: parsed.title,
@@ -616,9 +816,9 @@ async function searchLivePocket(keyword) {
         performers: parsed.performers.length > 0 ? parsed.performers : [cleanKeyword],
         openTime: parsed.openTime,
         startTime: parsed.startTime
-      });
+      }, parsed.dates));
 
-      if (events.length >= 8) break;
+      if (events.length >= 12) break;
     }
   } catch (err) {
     console.error(`LivePocket keyword search error for ${cleanKeyword}:`, err.message);
@@ -637,7 +837,7 @@ async function searchLivePocket(keyword) {
         const parsed = parseTicketHtml(page.html, page.url);
         const eventId = page.url.split('/e/')[1] || `lp-${Date.now()}`;
 
-        events.push({
+        events.push(...buildDailyEventCopies({
           id: `lp-${eventId}`,
           site: 'LivePocket',
           title: parsed.title,
@@ -648,7 +848,7 @@ async function searchLivePocket(keyword) {
           performers: parsed.performers.length > 0 ? parsed.performers : [cleanKeyword],
           openTime: parsed.openTime,
           startTime: parsed.startTime
-        });
+        }, parsed.dates));
       }
     }
   } catch (err) {
@@ -697,7 +897,21 @@ async function searchPayLove(keyword) {
         const eventUrl = `https://paylove.org/events/${item.event_hash}`;
         const performers = rawPerformers ? rawPerformers.split(',').map(s => s.trim()).filter(Boolean) : [keyword.trim()];
 
-        matched.push({
+        let payLoveDates = [isoDate || today];
+        if (isoDate && item.end_date) {
+          const ed = new Date(item.end_date);
+          if (!isNaN(ed.getTime())) {
+            const endIso = ed.toISOString().slice(0, 10);
+            const [sy, sm, sd] = isoDate.split('-').map(Number);
+            const [ey, em, eday] = endIso.split('-').map(Number);
+            const diffDays = Math.round((Date.UTC(ey, em - 1, eday) - Date.UTC(sy, sm - 1, sd)) / 86400000);
+            if (!(diffDays === 1 && ed.getUTCHours() < 6)) {
+              payLoveDates = expandIsoDateRange(isoDate, endIso, 7);
+            }
+          }
+        }
+
+        matched.push(...buildDailyEventCopies({
           id: `paylove-${item.id}`,
           site: 'PayLove',
           title: title,
@@ -708,7 +922,7 @@ async function searchPayLove(keyword) {
           performers: performers,
           openTime: '',
           startTime: startTime
-        });
+        }, payLoveDates));
       }
     }
     return matched;
@@ -784,8 +998,9 @@ async function crawlGroupNotices(groups) {
 
       logs.push(`🔍 「${res.groupName}」: 計 ${res.events.length} 件検出！ (${breakdown})`);
       for (const ev of res.events) {
-        if (!seenUrls.has(ev.url || ev.id)) {
-          seenUrls.add(ev.url || ev.id);
+        const dedupKey = `${ev.url || ev.id}__${ev.date}`;
+        if (!seenUrls.has(dedupKey)) {
+          seenUrls.add(dedupKey);
           discoveredEvents.push(ev);
         }
       }
@@ -1125,11 +1340,21 @@ async function fetchCurrentState() {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`[Idol Taite Radar Server] Running at http://localhost:${PORT}`);
-  if (SYNC_TOKEN) {
-    console.log(`[Security] SYNC_TOKEN enabled for POST /api/sync-state (GET auth=${SYNC_REQUIRE_READ_AUTH})`);
-  } else {
-    console.warn('[Security] WARNING: SYNC_TOKEN is unset — /api/state & /api/sync-state are currently unauthenticated');
-  }
-});
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`[Idol Taite Radar Server] Running at http://localhost:${PORT}`);
+    if (SYNC_TOKEN) {
+      console.log(`[Security] SYNC_TOKEN enabled for POST /api/sync-state (GET auth=${SYNC_REQUIRE_READ_AUTH})`);
+    } else {
+      console.warn('[Security] WARNING: SYNC_TOKEN is unset — /api/state & /api/sync-state are currently unauthenticated');
+    }
+  });
+} else {
+  module.exports = {
+    expandIsoDateRange,
+    extractDatesFromDateSegment,
+    extractJsonLdEventDates,
+    buildDailyEventCopies,
+    parseTicketHtml
+  };
+}
