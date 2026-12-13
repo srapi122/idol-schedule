@@ -612,6 +612,7 @@ class IdolRadarApp {
     this.btnAnalyzeRawText = document.getElementById('btnAnalyzeRawText');
     this.parseResultPreview = document.getElementById('parseResultPreview');
     this.parsePreviewContent = document.getElementById('parsePreviewContent');
+    this.importTargetEventSelect = document.getElementById('importTargetEventSelect');
     this.btnEditBeforeSave = document.getElementById('btnEditBeforeSave');
     this.btnConfirmImportSave = document.getElementById('btnConfirmImportSave');
 
@@ -722,6 +723,13 @@ class IdolRadarApp {
       this.saveEventFromForm();
     });
 
+    const btnApplyPaste = document.getElementById('btnApplyPasteToEventForm');
+    if (btnApplyPaste) {
+      btnApplyPaste.addEventListener('click', () => {
+        this.applyPasteTextToEventForm();
+      });
+    }
+
     // Import Actions
     this.btnFillSampleImport.addEventListener('click', () => {
       this.importRawText.value = `【ライブ出演情報】
@@ -742,16 +750,38 @@ https://tiget.net/events/sample-nov15`;
     });
 
     this.btnConfirmImportSave.addEventListener('click', () => {
-      if (this.pendingParsedEvent) {
+      if (!this.pendingParsedEvent) return;
+
+      const targetId = this.importTargetEventSelect ? this.importTargetEventSelect.value : '';
+      if (targetId) {
+        const targetIdx = this.events.findIndex(e => e.id === targetId);
+        if (targetIdx < 0) {
+          this.showToast('反映先のイベントが見つかりません');
+          return;
+        }
+        const targetEv = this.events[targetIdx];
+        const previewCheck = this.mergeParsedIntoEventObject(targetEv, this.pendingParsedEvent, false);
+        let overwrite = false;
+        if (previewCheck.conflicts.length > 0) {
+          overwrite = confirm(
+            `既に入力済みの項目（${previewCheck.conflicts.join('、')}）があります。\n既存の値を解析結果で上書きしますか？\n\n[OK] 既存の値も上書き\n[キャンセル] 空欄の枠だけ埋める（入力済みは保持）`
+          );
+        }
+        const finalMerged = this.mergeParsedIntoEventObject(targetEv, this.pendingParsedEvent, overwrite);
+        this.events[targetIdx] = finalMerged.updatedEvent;
+        this.saveEvents(`貼り付け解析よりタイテ反映: ${targetEv.title}`);
+        this.showToast(`「${targetEv.title}」にタイテを反映しました！`, 'success');
+      } else {
         this.events.unshift(this.pendingParsedEvent);
-        this.saveEvents();
+        this.saveEvents(`告知文より新規イベント登録: ${this.pendingParsedEvent.title}`);
         this.showToast('告知からイベントを一括登録しました！', 'success');
-        this.pendingParsedEvent = null;
-        this.parseResultPreview.classList.add('hidden');
-        this.importRawText.value = '';
-        this.render();
-        this.switchView('viewEvents');
       }
+
+      this.pendingParsedEvent = null;
+      this.parseResultPreview.classList.add('hidden');
+      this.importRawText.value = '';
+      this.render();
+      this.switchView('viewEvents');
     });
 
     this.btnEditBeforeSave.addEventListener('click', () => {
@@ -979,10 +1009,10 @@ https://tiget.net/events/sample-nov15`;
               if (hit) {
                 matchedSchedules.push({
                   groupId: g.id,
-                  liveStart: d.startTime || '12:30',
-                  liveEnd: '13:00',
-                  tokutenStart: '13:15',
-                  tokutenEnd: '14:15'
+                  liveStart: '',
+                  liveEnd: '',
+                  tokutenStart: '',
+                  tokutenEnd: ''
                 });
               }
             });
@@ -990,10 +1020,10 @@ https://tiget.net/events/sample-nov15`;
             this.openEventFormModal({
               id: 'ev-' + Date.now(),
               title: d.title || 'チケットサイト連携イベント',
-              date: d.date || '2026-10-18',
+              date: d.date || this.getTodayStr(),
               venue: d.venue || '都内ライブハウス',
-              openTime: d.openTime || '12:00',
-              startTime: d.startTime || '12:30',
+              openTime: d.openTime || '',
+              startTime: d.startTime || '',
               url: d.url || url,
               status: 'considering',
               notes: performers.length > 0 ? `出演: ${performers.join(', ')}` : 'チケットサイトから直接自動取得',
@@ -1089,7 +1119,7 @@ https://tiget.net/events/sample-nov15`;
 
           if (btnAddAll) btnAddAll.style.display = currentFoundEvents.length > 1 ? 'block' : 'none';
 
-          const todayStr = '2026-10-18'; // Current local date
+          const todayStr = this.getTodayStr();
 
           currentFoundEvents.forEach(ev => {
             const isToday = ev.date === todayStr;
@@ -1191,32 +1221,77 @@ https://tiget.net/events/sample-nov15`;
     renderPills();
   }
 
-  isGroupActuallyInEvent(groupName, ev) {
-    if (!groupName || !ev) return false;
+  getTodayStr() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  normalizeTimeHHMM(raw) {
+    if (!raw || typeof raw !== 'string') return '';
+    const ascii = raw
+      .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+      .replace(/：/g, ':')
+      .trim();
+    const m = ascii.match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return '';
+    const h = Number(m[1]);
+    const min = Number(m[2]);
+    if (h < 0 || h > 23 || min < 0 || min > 59) return '';
+    return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+  }
+
+  getGroupRegexes(groupName) {
+    if (!groupName) return [];
     const cleanStr = (s) => (s || '').toLowerCase().replace(/[\s\.\*＊!！]/g, '');
     const cleanGroup = cleanStr(groupName);
 
-    let regexes = [];
     if (cleanGroup.includes('falench') || cleanGroup.includes('ファレンチ')) {
-      regexes = [/\bFalench\.?\b/i, /ファレンチ/];
-    } else if (cleanGroup.includes('jyapon') || cleanGroup.includes('ジャポン')) {
-      regexes = [/SUPER\s*[\*☆]?\s*JYAPON/i, /スーパージャポン/i, /すーぱーじゃぽん/i];
-    } else if (cleanGroup.includes('てるてる')) {
-      regexes = [/アイテムはてるてるのみ/, /てるてるのみ/, /てるてる/];
-    } else if (cleanGroup.includes('ネコプラ')) {
-      regexes = [/ネコプラ/];
-    } else if (cleanGroup.includes('カタコト') || cleanGroup.includes('katacoto')) {
-      regexes = [/KATACOTO[\s\*＊]*BANK/i, /カタコトバンク/];
-    } else if (cleanGroup.includes('真骨頂') || cleanGroup.includes('しんこっちょう')) {
-      regexes = [/にっぽん[！!]\s*真骨頂/, /真骨頂/];
-    } else if (cleanGroup.includes('ネクスタリア') || cleanGroup.includes('nextaria')) {
-      regexes = [/ネクスタリア/, /\bnextaria\b/i];
-    } else if (cleanGroup.includes('アオノシグナル')) {
-      regexes = [/アオノシグナル/, /青のシグナル/];
-    } else {
-      const escaped = groupName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      regexes = [new RegExp(escaped, 'i')];
+      return [/\bFalench\.?\b/i, /ファレンチ/];
     }
+    if (cleanGroup.includes('jyapon') || cleanGroup.includes('ジャポン')) {
+      return [/SUPER\s*[\*☆]?\s*JYAPON/i, /スーパージャポン/i, /すーぱーじゃぽん/i];
+    }
+    if (cleanGroup.includes('てるてる')) {
+      return [/アイテムはてるてるのみ/, /てるてるのみ/, /てるてる/];
+    }
+    if (cleanGroup.includes('ネコプラ')) {
+      return [/ネコプラ/];
+    }
+    if (cleanGroup.includes('カタコト') || cleanGroup.includes('katacoto')) {
+      return [/KATACOTO[\s\*＊]*BANK/i, /カタコトバンク/];
+    }
+    if (cleanGroup.includes('真骨頂') || cleanGroup.includes('しんこっちょう')) {
+      return [/にっぽん[！!]\s*真骨頂/, /真骨頂/];
+    }
+    if (cleanGroup.includes('ネクスタリア') || cleanGroup.includes('nextaria')) {
+      return [/ネクスタリア/, /\bnextaria\b/i];
+    }
+    if (cleanGroup.includes('アオノシグナル')) {
+      return [/アオノシグナル/, /青のシグナル/];
+    }
+
+    // Build regex tolerant to full-width/half-width symbols (!/！, */＊/☆, ./・) and spacing
+    let pattern = '';
+    for (const ch of groupName.trim()) {
+      if (ch === '!' || ch === '！') {
+        pattern += '[!！]';
+      } else if (ch === '*' || ch === '＊' || ch === '☆') {
+        pattern += '[*＊☆]';
+      } else if (ch === '.' || ch === '・') {
+        pattern += '[.・]';
+      } else if (/\s/.test(ch)) {
+        pattern += '\\s*';
+      } else {
+        pattern += ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+    }
+    return [new RegExp(pattern, 'i')];
+  }
+
+  isGroupActuallyInEvent(groupName, ev) {
+    if (!groupName || !ev) return false;
+    const regexes = this.getGroupRegexes(groupName);
+    if (regexes.length === 0) return false;
 
     if (ev.title && regexes.some(r => r.test(ev.title))) return true;
     if (Array.isArray(ev.performers) && ev.performers.length > 0) {
@@ -1247,16 +1322,14 @@ https://tiget.net/events/sample-nov15`;
       return isValid;
     });
 
-    // Filter 2: Past Events Auto-Purge (Exclude events before yesterday)
-    const now = new Date();
-    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-    const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+    // Filter 2: Past Events Auto-Purge (Exclude yesterday and earlier; today onward only)
+    const todayStr = this.getTodayStr();
 
     const activeEvents = relevantEvents.filter(ev => {
       if (!ev.date) return false;
       const dMatch = ev.date.match(/(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})/);
       const iso = dMatch ? `${dMatch[1]}-${String(dMatch[2]).padStart(2, '0')}-${String(dMatch[3]).padStart(2, '0')}` : ev.date;
-      return iso >= yesterdayStr;
+      return iso >= todayStr;
     });
 
     if (activeEvents.length !== this.events.length) {
@@ -1317,6 +1390,12 @@ https://tiget.net/events/sample-nov15`;
       if (ev.venue && (!existing.venue || existing.venue === '都内ライブハウス')) {
         existing.venue = ev.venue;
       }
+      if (ev.openTime && !existing.openTime) {
+        existing.openTime = ev.openTime;
+      }
+      if (ev.startTime && !existing.startTime) {
+        existing.startTime = ev.startTime;
+      }
       if (ev.url && !existing.url) existing.url = ev.url;
 
       const groupNames = existing.schedules.map(s => {
@@ -1343,8 +1422,8 @@ https://tiget.net/events/sample-nov15`;
         title: ev.title,
         date: normalizedDate,
         venue: ev.venue || '都内ライブハウス',
-        openTime: ev.openTime || '12:00',
-        startTime: ev.startTime || '12:30',
+        openTime: ev.openTime || '',
+        startTime: ev.startTime || '',
         status: 'considering',
         url: ev.url,
         site: ev.site || 'チケットサイト',
@@ -1457,6 +1536,16 @@ https://tiget.net/events/sample-nov15`;
     return `${h}:${m}`;
   }
 
+  isSoloEvent(event) {
+    if (!event || !event.title) return false;
+    const schedCount = (event.schedules || []).length;
+    if (schedCount !== 1) return false;
+    const multiPattern = /対バン|サーキット|フェス|FES|2マン|3マン|ツーマン|スリーマン/i;
+    if (multiPattern.test(event.title)) return false;
+    const soloPattern = /単独|ワンマン|ONE\s*-?\s*MAN|SOLO|定期公演|生誕祭|卒業公演|現体制終了|お披露目|無銭公演/i;
+    return soloPattern.test(event.title);
+  }
+
   analyzeTaite(event) {
     const totalGroups = (event.schedules || []).length;
     const schedules = (event.schedules || [])
@@ -1472,11 +1561,37 @@ https://tiget.net/events/sample-nov15`;
       .sort((a, b) => a.startMin - b.startMin);
 
     if (schedules.length === 0) {
+      if (this.isSoloEvent(event) && event.startTime) {
+        const startMin = this.timeToMinutes(event.startTime);
+        if (startMin !== null) {
+          const s0 = event.schedules[0];
+          const grp = this.getGroup(s0.groupId);
+          const track = grp ? [{
+            ...s0,
+            group: grp,
+            liveStart: event.startTime,
+            liveEnd: '',
+            startMin,
+            endMin: startMin + 60,
+            tokutenStartMin: this.timeToMinutes(s0.tokutenStart),
+            tokutenEndMin: this.timeToMinutes(s0.tokutenEnd),
+            isSoloStartFallback: true
+          }] : [];
+          return {
+            status: 'single',
+            headline: `単独公演 (${event.startTime} START)`,
+            badgeClass: 'type-good',
+            advice: `単独公演のため、開演時刻（START ${event.startTime}）がライブ開始時刻です。`,
+            gaps: [],
+            schedules: track
+          };
+        }
+      }
       return {
         status: 'unannounced',
         headline: totalGroups >= 2 ? `推し${totalGroups}組出演（タイテ未発表）` : (totalGroups === 1 ? 'タイテ未発表（出演のみ確定）' : 'タイテ未登録'),
         badgeClass: 'type-gap',
-        advice: 'チケット情報から出演は確定していますが、各グループの個別タイテ（出演時間）は未発表です。公式Xでタイテが出たら「告知テキストコピペ解析」等で登録してください。',
+        advice: 'チケット情報から出演は確定していますが、各グループの個別タイテ（出演時間）は未発表です。イベント詳細の「タイテ貼付」や「告知テキストコピペ解析」から登録できます。',
         gaps: [],
         schedules: []
       };
@@ -1583,26 +1698,23 @@ https://tiget.net/events/sample-nov15`;
     };
   }
 
-  // 前日（昨日）より前の過ぎたイベントを自動消去
+  // 前日以前の過ぎたイベントを自動消去（本日以降のみ表示）
   purgeExpiredPastEvents() {
-    const now = new Date();
-    // 前日（昨日）の 00:00:00 を算出 (YYYY-MM-DD)
-    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-    const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+    const todayStr = this.getTodayStr();
 
     const originalCount = this.events.length;
     this.events = this.events.filter(e => {
       if (!e.date) return false;
       const dMatch = e.date.match(/(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})/);
       const isoDate = dMatch ? `${dMatch[1]}-${String(dMatch[2]).padStart(2, '0')}-${String(dMatch[3]).padStart(2, '0')}` : e.date;
-      return isoDate >= yesterdayStr;
+      return isoDate >= todayStr;
     });
 
     if (this.events.length < originalCount) {
-      console.log(`[Auto Purge] 前日より前の過去イベントを ${originalCount - this.events.length} 件 自動消去しました`);
+      console.log(`[Auto Purge] 前日以前の過去イベントを ${originalCount - this.events.length} 件 自動消去しました`);
       localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
       if (this.isCloudSynced) {
-        this.syncStateWithAntigravity('前日より前の過ぎたイベント自動消去');
+        this.syncStateWithAntigravity('前日以前の過去イベント自動消去');
       }
     }
   }
@@ -1806,9 +1918,16 @@ https://tiget.net/events/sample-nov15`;
       };
 
       // Groups mini preview
+      const isSolo = this.isSoloEvent(event);
       const groupsPreviewHtml = (event.schedules || []).map(s => {
         const grp = this.getGroup(s.groupId);
         if (!grp) return '';
+        let slotHtml = '<span style="color:var(--text-dim); font-size:11px;">タイテ未発表</span>';
+        if (s.liveStart) {
+          slotHtml = `${s.liveStart}〜${s.liveEnd || ''}`;
+        } else if (isSolo && event.startTime) {
+          slotHtml = `<span style="color:var(--accent-cyan); font-weight:700;">${event.startTime}〜</span> <span style="font-size:10px; color:var(--text-muted);">(単独START)</span>`;
+        }
         return `
           <div class="group-row-mini">
             <div class="group-pill-mini">
@@ -1817,17 +1936,23 @@ https://tiget.net/events/sample-nov15`;
               <span class="group-name-text">${grp.name}</span>
             </div>
             <span class="group-slot-time">
-              ${s.liveStart ? `${s.liveStart}〜${s.liveEnd || ''}` : '<span style="color:var(--text-dim); font-size:11px;">タイテ未発表</span>'}
+              ${slotHtml}
             </span>
           </div>
         `;
       }).join('');
 
+      const headerTimeHtml = event.startTime
+        ? `<span style="font-size:12px; font-weight:700; color:var(--text-muted); margin-left:4px;">${event.startTime}〜</span>`
+        : (event.openTime
+          ? `<span style="font-size:12px; font-weight:700; color:var(--text-muted); margin-left:4px;">${event.openTime}開場</span>`
+          : `<span style="font-size:11px; font-weight:600; color:var(--text-dim); margin-left:4px;">時間未定</span>`);
+
       card.innerHTML = `
         <div class="event-card-header">
           <div class="event-date-box">
             <span class="event-date-day" style="${isToday ? 'color: var(--accent-cyan); font-weight:900;' : (isWeekend ? 'color: var(--accent-pink);' : '')}">
-              ${Number(m)}/${Number(d)} (${dayOfWeek}) ${event.startTime ? `<span style="font-size:12px; font-weight:700; color:var(--text-muted); margin-left:4px;">${event.startTime}〜</span>` : ''}
+              ${Number(m)}/${Number(d)} (${dayOfWeek}) ${headerTimeHtml}
             </span>
             <span class="event-venue-text">
               <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
@@ -2001,7 +2126,7 @@ https://tiget.net/events/sample-nov15`;
       item.style.cursor = 'pointer';
       item.style.marginBottom = '6px';
 
-      const timeLabel = ev.startTime ? `${ev.startTime}〜` : (ev.openTime ? `${ev.openTime}開場` : '');
+      const timeLabel = ev.startTime ? `${ev.startTime}〜` : (ev.openTime ? `${ev.openTime}開場` : '時間未定');
 
       item.innerHTML = `
         <div class="group-info-left" style="flex:1; min-width:0; margin-right:8px;">
@@ -2100,6 +2225,13 @@ https://tiget.net/events/sample-nov15`;
         `;
       }
 
+      const slotTimeLabel = sch.isSoloStartFallback
+        ? `出演: ${sch.liveStart}〜 (単独START)`
+        : `出演: ${sch.liveStart}〜${sch.liveEnd || ''}`;
+      const liveBlockLabel = sch.isSoloStartFallback
+        ? `単独ライブ (START ${sch.liveStart}〜)`
+        : `ライブ (${sch.endMin - sch.startMin}分)`;
+
       return `
         <div class="track-row">
           <div class="track-group-meta">
@@ -2108,12 +2240,12 @@ https://tiget.net/events/sample-nov15`;
               ${grp.name}
               <span class="group-rank-badge rank-${grp.rank}">${grp.rank}</span>
             </span>
-            <span class="group-slot-time">出演: ${sch.liveStart}〜${sch.liveEnd}</span>
+            <span class="group-slot-time">${slotTimeLabel}</span>
           </div>
           <div class="track-bar-canvas">
             <!-- Live Performance slot -->
-            <div class="slot-block slot-live" style="left: ${liveLeft}%; width: ${liveWidth}%; --slot-color: ${grp.color};" title="ライブ ${sch.liveStart}〜${sch.liveEnd}">
-              ライブ (${sch.liveEnd - sch.liveStart || 25}分)
+            <div class="slot-block slot-live" style="left: ${liveLeft}%; width: ${liveWidth}%; --slot-color: ${grp.color};" title="${liveBlockLabel}">
+              ${liveBlockLabel}
             </div>
             <!-- Tokutenkai slot -->
             ${tokutenHtml}
@@ -2250,6 +2382,26 @@ https://tiget.net/events/sample-nov15`;
   // ==========================================
   // 5. Notice Text Parser (X告知 / TIGETコピペ)
   // ==========================================
+  populateImportTargetSelector(preferredEventId = '') {
+    const sel = this.importTargetEventSelect || document.getElementById('importTargetEventSelect');
+    if (!sel) return;
+    const prevVal = preferredEventId || sel.value || '';
+    sel.innerHTML = '<option value="">＋ 新規イベントとして登録</option>';
+
+    const sorted = [...this.events].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    sorted.forEach(ev => {
+      const opt = document.createElement('option');
+      opt.value = ev.id;
+      const d = (ev.date || '').slice(5);
+      opt.textContent = `${d} 『${ev.title}』`;
+      sel.appendChild(opt);
+    });
+
+    if (prevVal && sorted.some(e => e.id === prevVal)) {
+      sel.value = prevVal;
+    }
+  }
+
   handleParseNotice() {
     const text = this.importRawText.value.trim();
     if (!text) {
@@ -2262,11 +2414,15 @@ https://tiget.net/events/sample-nov15`;
 
     // Display preview
     this.parseResultPreview.classList.remove('hidden');
+    this.populateImportTargetSelector();
 
     const matchedGroupNames = parsed.schedules.map(s => {
       const g = this.getGroup(s.groupId);
-      return g ? `${g.name} (${s.liveStart ? `${s.liveStart}〜` : 'タイテ記載あり'})` : '';
-    }).join('、 ');
+      if (!g) return '';
+      const liveStr = s.liveStart ? `${s.liveStart}〜${s.liveEnd || ''}` : '時間未記載';
+      const tokuStr = s.tokutenStart ? ` / 物販 ${s.tokutenStart}〜${s.tokutenEnd || ''}` : '';
+      return `${g.name} (${liveStr}${tokuStr})`;
+    }).filter(Boolean).join('、 ');
 
     this.parsePreviewContent.innerHTML = `
       <div class="preview-row">
@@ -2283,7 +2439,7 @@ https://tiget.net/events/sample-nov15`;
       </div>
       <div class="preview-row">
         <span class="preview-label">OPEN/START:</span>
-        <span class="preview-value">${parsed.openTime || '--:--'} / ${parsed.startTime || '--:--'}</span>
+        <span class="preview-value">${parsed.openTime || '未定'} / ${parsed.startTime || '未定'}</span>
       </div>
       <div class="preview-row">
         <span class="preview-label">検出推し組:</span>
@@ -2293,87 +2449,164 @@ https://tiget.net/events/sample-nov15`;
   }
 
   parseNoticeText(raw) {
-    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    const normRaw = (raw || '')
+      .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+      .replace(/：/g, ':')
+      .replace(/[〜～ー–—~]/g, '-');
+    const normLines = normRaw.split('\n').map(l => l.trim()).filter(Boolean);
 
     // 1. Title Extraction
+    let hasTitle = false;
     let title = '対バンライブ (名称未定)';
-    for (const line of lines) {
-      // Matches 【...】 or 『...』 or "..."
+    for (const line of normLines) {
       const bracketMatch = line.match(/[【『「]([^】』」]+)[】』」]/);
-      if (bracketMatch) {
+      if (bracketMatch && !/^(?:ライブ告知|出演情報|告知|タイテ|タイムテーブル|時間|会場|出演|チケット)$/.test(bracketMatch[1])) {
         title = bracketMatch[1];
+        hasTitle = true;
         break;
       }
     }
 
     // 2. Date Extraction (YYYY/MM/DD, YYYY-MM-DD, M/D, M月D日)
-    let date = '2026-10-25';
-    const dateMatch = raw.match(/(?:(\d{4})[./年\-])?\s*(\d{1,2})[./月\-](\d{1,2})/);
+    let hasDate = false;
+    let date = this.getTodayStr();
+    const dateMatch = normRaw.match(/(?:(\d{4})[./年\-])?\s*(\d{1,2})[./月\-](\d{1,2})/);
     if (dateMatch) {
-      const y = dateMatch[1] || '2026';
+      hasDate = true;
+      const y = dateMatch[1] || String(new Date().getFullYear());
       const m = String(dateMatch[2]).padStart(2, '0');
       const d = String(dateMatch[3]).padStart(2, '0');
       date = `${y}-${m}-${d}`;
     }
 
     // 3. Venue Extraction (会場：... or @...)
+    let hasVenue = false;
     let venue = '都内ライブハウス';
-    const venueMatch = raw.match(/(?:会場|場所|PLACE)[：:\s]+([^\n\r]+)/i) || raw.match(/@([^\n\r\s]+)/);
+    const venueMatch = normRaw.match(/(?:会場|場所|PLACE)[:\s]+([^\n\r]+)/i) || normRaw.match(/@([^\n\r\s]+)/);
     if (venueMatch) {
+      hasVenue = true;
       venue = venueMatch[1].trim();
     }
 
-    // 4. Open / Start extraction
-    let openTime = '12:00';
-    let startTime = '12:30';
-    const openMatch = raw.match(/OPEN\s*[:：]?\s*(\d{1,2}:\d{2})/i);
-    const startMatch = raw.match(/START\s*[:：]?\s*(\d{1,2}:\d{2})/i);
-    if (openMatch) openTime = openMatch[1];
-    if (startMatch) startTime = startMatch[1];
+    // 4. Open / Start extraction (no fake 12:00/12:30 defaults)
+    let openTime = '';
+    let startTime = '';
+    const openMatch = normRaw.match(/(?:OPEN|開場)\s*[:]?\s*(\d{1,2}:\d{2})/i);
+    const startMatch = normRaw.match(/(?:START|開演)\s*[:]?\s*(\d{1,2}:\d{2})/i);
+    if (openMatch) openTime = this.normalizeTimeHHMM(openMatch[1]);
+    if (startMatch) startTime = this.normalizeTimeHHMM(startMatch[1]);
 
-    // 5. Matched Groups & Taite extraction
+    const extractTimesFromLine = (lineText, allowSingleWithoutKeyword = true) => {
+      let cleaned = lineText
+        .replace(/(?:OPEN|開場)\s*[:]?\s*\d{1,2}:\d{2}/gi, ' ')
+        .replace(/(?:START|開演)\s*[:]?\s*\d{1,2}:\d{2}/gi, ' ');
+
+      let tokutenStart = '';
+      let tokutenEnd = '';
+      const tokutenRegex = /(?:終演後|並行|前|後)?(?:特典会|物販|📸)\s*[:]?\s*(\d{1,2}:\d{2})(?:\s*-\s*(\d{1,2}:\d{2}))?/i;
+      const tokMatch = cleaned.match(tokutenRegex);
+      if (tokMatch) {
+        tokutenStart = this.normalizeTimeHHMM(tokMatch[1]);
+        tokutenEnd = tokMatch[2] ? this.normalizeTimeHHMM(tokMatch[2]) : '';
+        cleaned = cleaned.replace(tokMatch[0], ' ');
+      }
+
+      let liveStart = '';
+      let liveEnd = '';
+      const rangeMatch = cleaned.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+      if (rangeMatch) {
+        liveStart = this.normalizeTimeHHMM(rangeMatch[1]);
+        liveEnd = this.normalizeTimeHHMM(rangeMatch[2]);
+      } else if (allowSingleWithoutKeyword || /(?:ライブ|LIVE|出演|🎤)/i.test(cleaned)) {
+        const singleMatch = cleaned.match(/(\d{1,2}:\d{2})/);
+        if (singleMatch) {
+          liveStart = this.normalizeTimeHHMM(singleMatch[1]);
+        }
+      }
+
+      return { liveStart, liveEnd, tokutenStart, tokutenEnd };
+    };
+
+    // 5. Matched Groups & Taite extraction (single-line AND multi-line)
     const schedules = [];
     this.groups.forEach(group => {
-      // Check if group name appears in text
-      if (raw.includes(group.name)) {
-        // Try to find schedule line with time for this group
-        // e.g. "14:20-14:45 かすみ草とステラ" or "14:20~ かすみ草とステラ"
-        let liveStart = '';
-        let liveEnd = '';
-        let tokutenStart = '';
-        let tokutenEnd = '';
+      const regexes = this.getGroupRegexes(group.name);
+      if (regexes.length === 0 || !regexes.some(r => r.test(normRaw))) return;
 
-        for (const line of lines) {
-          if (line.includes(group.name)) {
-            // Find time pattern in the same line
-            const timeRange = line.match(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/);
-            const singleTime = line.match(/(\d{1,2}:\d{2})/);
-            if (timeRange) {
-              liveStart = timeRange[1];
-              liveEnd = timeRange[2];
-            } else if (singleTime) {
-              liveStart = singleTime[1];
-            }
+      let liveStart = '';
+      let liveEnd = '';
+      let tokutenStart = '';
+      let tokutenEnd = '';
 
-            // Check for tokutenkai / buppan time
-            const tokutenMatch = line.match(/(?:特典会|物販)\s*[:：]?\s*(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/);
-            if (tokutenMatch) {
-              tokutenStart = tokutenMatch[1];
-              tokutenEnd = tokutenMatch[2];
+      for (let i = 0; i < normLines.length; i++) {
+        const line = normLines[i];
+        if (!regexes.some(r => r.test(line))) continue;
+
+        const sameLineParsed = extractTimesFromLine(line, true);
+        if (!liveStart && sameLineParsed.liveStart) {
+          liveStart = sameLineParsed.liveStart;
+          liveEnd = sameLineParsed.liveEnd;
+        } else if (!liveEnd && sameLineParsed.liveEnd) {
+          liveEnd = sameLineParsed.liveEnd;
+        }
+        if (!tokutenStart && sameLineParsed.tokutenStart) {
+          tokutenStart = sameLineParsed.tokutenStart;
+          tokutenEnd = sameLineParsed.tokutenEnd;
+        } else if (!tokutenEnd && sameLineParsed.tokutenEnd) {
+          tokutenEnd = sameLineParsed.tokutenEnd;
+        }
+
+        // Check if this line is just a multi-group lineup list (e.g. "■出演: A / B")
+        const matchingGroupsOnLine = this.groups.filter(g => this.getGroupRegexes(g.name).some(r => r.test(line)));
+        const isLineupHeader = matchingGroupsOnLine.length >= 2 || /(?:^|\s)[■◆●]?\s*出演/i.test(line);
+
+        if (!isLineupHeader && (!liveStart || !tokutenStart)) {
+          for (let j = i + 1; j <= Math.min(i + 3, normLines.length - 1); j++) {
+            const nextLine = normLines[j];
+            // Stop if next line belongs to another registered group
+            const hitsOtherGroup = this.groups.some(
+              other => other.id !== group.id && this.getGroupRegexes(other.name).some(r => r.test(nextLine))
+            );
+            if (hitsOtherGroup) break;
+
+            const subParsed = extractTimesFromLine(nextLine, false);
+            if (!liveStart && subParsed.liveStart) {
+              liveStart = subParsed.liveStart;
+              liveEnd = subParsed.liveEnd;
             }
-            break;
+            if (!tokutenStart && subParsed.tokutenStart) {
+              tokutenStart = subParsed.tokutenStart;
+              tokutenEnd = subParsed.tokutenEnd;
+            }
+            if (liveStart && tokutenStart) break;
           }
         }
 
-        schedules.push({
-          groupId: group.id,
-          liveStart: liveStart || '14:00',
-          liveEnd: liveEnd || '14:25',
-          tokutenStart: tokutenStart || '',
-          tokutenEnd: tokutenEnd || ''
-        });
+        if (liveStart && tokutenStart) break;
       }
+
+      schedules.push({
+        groupId: group.id,
+        liveStart,
+        liveEnd,
+        tokutenStart,
+        tokutenEnd
+      });
     });
+
+    // Standalone times fallback (useful when pasting a solo live schedule without repeating group name)
+    const standaloneTimes = { liveStart: '', liveEnd: '', tokutenStart: '', tokutenEnd: '' };
+    for (const line of normLines) {
+      const p = extractTimesFromLine(line, false);
+      if (!standaloneTimes.liveStart && p.liveStart) {
+        standaloneTimes.liveStart = p.liveStart;
+        standaloneTimes.liveEnd = p.liveEnd;
+      }
+      if (!standaloneTimes.tokutenStart && p.tokutenStart) {
+        standaloneTimes.tokutenStart = p.tokutenStart;
+        standaloneTimes.tokutenEnd = p.tokutenEnd;
+      }
+    }
 
     return {
       id: 'ev-' + Date.now(),
@@ -2382,11 +2615,177 @@ https://tiget.net/events/sample-nov15`;
       venue,
       openTime,
       startTime,
+      hasTitle,
+      hasDate,
+      hasVenue,
       status: 'considering',
       url: '',
       notes: '告知文より自動パース登録',
-      schedules
+      schedules,
+      standaloneTimes
     };
+  }
+
+  mergeParsedIntoEventObject(targetEvent, parsed, overwriteExisting = false, soloCheckedGroupId = null) {
+    const hasVal = (v) => typeof v === 'string' && v.trim() !== '';
+    const updatedEvent = {
+      ...targetEvent,
+      schedules: Array.isArray(targetEvent.schedules)
+        ? targetEvent.schedules.map(s => ({ ...s }))
+        : []
+    };
+
+    const conflicts = [];
+    let appliedCount = 0;
+
+    if (hasVal(parsed.openTime)) {
+      if (hasVal(updatedEvent.openTime) && updatedEvent.openTime !== parsed.openTime) {
+        conflicts.push(`開場(${updatedEvent.openTime})`);
+        if (overwriteExisting) {
+          updatedEvent.openTime = parsed.openTime;
+          appliedCount++;
+        }
+      } else if (!hasVal(updatedEvent.openTime)) {
+        updatedEvent.openTime = parsed.openTime;
+        appliedCount++;
+      }
+    }
+
+    if (hasVal(parsed.startTime)) {
+      if (hasVal(updatedEvent.startTime) && updatedEvent.startTime !== parsed.startTime) {
+        conflicts.push(`開演(${updatedEvent.startTime})`);
+        if (overwriteExisting) {
+          updatedEvent.startTime = parsed.startTime;
+          appliedCount++;
+        }
+      } else if (!hasVal(updatedEvent.startTime)) {
+        updatedEvent.startTime = parsed.startTime;
+        appliedCount++;
+      }
+    }
+
+    let sourceSchedules = Array.isArray(parsed.schedules) ? parsed.schedules : [];
+    if (
+      sourceSchedules.length === 0 &&
+      soloCheckedGroupId &&
+      parsed.standaloneTimes &&
+      (parsed.standaloneTimes.liveStart || parsed.standaloneTimes.liveEnd || parsed.standaloneTimes.tokutenStart || parsed.standaloneTimes.tokutenEnd)
+    ) {
+      sourceSchedules = [{ groupId: soloCheckedGroupId, ...parsed.standaloneTimes }];
+    }
+
+    const fieldLabels = {
+      liveStart: '出番開始',
+      liveEnd: '出番終了',
+      tokutenStart: '特典会開始',
+      tokutenEnd: '特典会終了'
+    };
+
+    sourceSchedules.forEach(ps => {
+      const grp = this.getGroup(ps.groupId);
+      const grpName = grp ? grp.name : ps.groupId;
+      let existing = updatedEvent.schedules.find(s => s.groupId === ps.groupId);
+      if (!existing) {
+        existing = { groupId: ps.groupId, liveStart: '', liveEnd: '', tokutenStart: '', tokutenEnd: '' };
+        updatedEvent.schedules.push(existing);
+        appliedCount++;
+      }
+
+      ['liveStart', 'liveEnd', 'tokutenStart', 'tokutenEnd'].forEach(field => {
+        if (!hasVal(ps[field])) return;
+        if (hasVal(existing[field]) && existing[field] !== ps[field]) {
+          conflicts.push(`${grpName}の${fieldLabels[field]}(${existing[field]})`);
+          if (overwriteExisting) {
+            existing[field] = ps[field];
+            appliedCount++;
+          }
+        } else if (!hasVal(existing[field])) {
+          existing[field] = ps[field];
+          appliedCount++;
+        }
+      });
+    });
+
+    return { updatedEvent, conflicts, appliedCount };
+  }
+
+  applyPasteTextToEventForm() {
+    const pasteEl = document.getElementById('evModalPasteText');
+    const resultEl = document.getElementById('evModalPasteResult');
+    if (!pasteEl) return;
+
+    const text = pasteEl.value.trim();
+    if (!text) {
+      this.showToast('貼り付け欄に告知やタイテ文を入力してください');
+      return;
+    }
+
+    const parsed = this.parseNoticeText(text);
+    const evOpenEl = document.getElementById('evOpen');
+    const evStartEl = document.getElementById('evStart');
+
+    const checkedGroupIds = [];
+    const currentSchedules = [];
+    this.groups.forEach(grp => {
+      const chk = document.getElementById(`chk_${grp.id}`);
+      if (chk && chk.checked) {
+        checkedGroupIds.push(grp.id);
+        const grid = document.getElementById(`timesGrid_${grp.id}`);
+        currentSchedules.push({
+          groupId: grp.id,
+          liveStart: grid.querySelector('.inp-live-start').value,
+          liveEnd: grid.querySelector('.inp-live-end').value,
+          tokutenStart: grid.querySelector('.inp-toku-start').value,
+          tokutenEnd: grid.querySelector('.inp-toku-end').value
+        });
+      }
+    });
+
+    const soloCheckedGroupId = checkedGroupIds.length === 1 ? checkedGroupIds[0] : null;
+    const currentFormState = {
+      openTime: evOpenEl ? evOpenEl.value : '',
+      startTime: evStartEl ? evStartEl.value : '',
+      schedules: currentSchedules
+    };
+
+    const preview = this.mergeParsedIntoEventObject(currentFormState, parsed, false, soloCheckedGroupId);
+    let overwrite = false;
+    if (preview.conflicts.length > 0) {
+      overwrite = confirm(
+        `既に入力済みの項目（${preview.conflicts.join('、')}）があります。\n既存の値を解析結果で上書きしますか？\n\n[OK] 既存の値も上書き\n[キャンセル] 空欄の枠だけ埋める（入力済みは保持）`
+      );
+    }
+
+    const finalResult = this.mergeParsedIntoEventObject(currentFormState, parsed, overwrite, soloCheckedGroupId);
+    const updated = finalResult.updatedEvent;
+
+    if (evOpenEl) evOpenEl.value = updated.openTime || '';
+    if (evStartEl) evStartEl.value = updated.startTime || '';
+
+    updated.schedules.forEach(s => {
+      const chk = document.getElementById(`chk_${s.groupId}`);
+      const grid = document.getElementById(`timesGrid_${s.groupId}`);
+      if (chk && grid) {
+        chk.checked = true;
+        grid.classList.remove('disabled');
+        grid.querySelector('.inp-live-start').value = s.liveStart || '';
+        grid.querySelector('.inp-live-end').value = s.liveEnd || '';
+        grid.querySelector('.inp-toku-start').value = s.tokutenStart || '';
+        grid.querySelector('.inp-toku-end').value = s.tokutenEnd || '';
+      }
+    });
+
+    const matchedCount = updated.schedules.length;
+    if (resultEl) {
+      resultEl.textContent = finalResult.appliedCount > 0
+        ? `✅ ${finalResult.appliedCount}箇所を反映しました（保存ボタンで確定）`
+        : (matchedCount > 0 ? '⚠️ 時刻の更新箇所はありませんでした' : '⚠️ 登録グループや時刻を抽出できませんでした');
+    }
+    if (finalResult.appliedCount > 0) {
+      this.showToast('タイテを編集枠に反映しました！（保存で確定します）', 'success');
+    } else {
+      this.showToast('新しく反映できる時刻が見つかりませんでした');
+    }
   }
 
   // ==========================================
@@ -2398,6 +2797,7 @@ https://tiget.net/events/sample-nov15`;
 
     const overlap = this.calculateOverlap(event);
     const verdict = this.analyzeTaite(event);
+    const isSolo = this.isSoloEvent(event);
 
     document.getElementById('modalEventTitle').textContent = event.title;
 
@@ -2408,7 +2808,7 @@ https://tiget.net/events/sample-nov15`;
           📅 ${event.date} ＠ ${event.venue}
         </div>
         <div style="font-size:12px; color:var(--text-muted); margin-bottom: 8px;">
-          OPEN ${event.openTime || '--:--'} / START ${event.startTime || '--:--'}
+          OPEN ${event.openTime || '未定'} / START ${event.startTime || '未定'}
         </div>
         ${event.url ? `
           <a href="${event.url}" target="_blank" rel="noopener noreferrer" class="btn-ticket-hero">
@@ -2432,6 +2832,12 @@ https://tiget.net/events/sample-nov15`;
           ${(event.schedules || []).map(s => {
             const grp = this.getGroup(s.groupId);
             if (!grp) return '';
+            let liveLabel = 'ライブ: 未定';
+            if (s.liveStart) {
+              liveLabel = `ライブ: ${s.liveStart}〜${s.liveEnd || ''}`;
+            } else if (isSolo && event.startTime) {
+              liveLabel = `ライブ: ${event.startTime}〜 (単独START)`;
+            }
             return `
               <div style="padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2441,12 +2847,12 @@ https://tiget.net/events/sample-nov15`;
                     <span class="group-rank-badge rank-${grp.rank}">${grp.rank}</span>
                   </span>
                   <span style="font-family:var(--font-mono); font-size:12px; color:var(--accent-cyan);">
-                    ライブ: ${s.liveStart || '--:--'}〜${s.liveEnd || '--:--'}
+                    ${liveLabel}
                   </span>
                 </div>
                 ${s.tokutenStart ? `
                   <div style="font-size:11px; color:var(--text-dim); margin-top:2px; padding-left:14px;">
-                    特典会: ${s.tokutenStart}〜${s.tokutenEnd}
+                    特典会: ${s.tokutenStart}〜${s.tokutenEnd || ''}
                   </div>
                 ` : ''}
               </div>
@@ -2468,9 +2874,15 @@ https://tiget.net/events/sample-nov15`;
     const footer = document.getElementById('modalEventFooter');
     footer.innerHTML = `
       ${event.url ? `<a href="${event.url}" target="_blank" rel="noopener noreferrer" class="btn-ticket-link" style="padding:7px 12px; font-size:12px; text-decoration:none;">🎫 チケ発 ↗</a>` : ''}
+      <button class="btn-outline" id="btnPasteToEventDetail">📋 タイテ貼付</button>
       <button class="btn-outline" id="btnEditEventDetail">編集する</button>
       <button class="btn-primary" id="btnJumpToVerdict">タイテ判定で見る</button>
     `;
+
+    document.getElementById('btnPasteToEventDetail').addEventListener('click', () => {
+      this.closeModal('modalEventDetail');
+      this.openEventFormModal(event, { focusPaste: true });
+    });
 
     document.getElementById('btnEditEventDetail').addEventListener('click', () => {
       this.closeModal('modalEventDetail');
@@ -2529,16 +2941,21 @@ https://tiget.net/events/sample-nov15`;
     this.render();
   }
 
-  openEventFormModal(event = null) {
+  openEventFormModal(event = null, options = {}) {
     document.getElementById('modalEventFormTitle').textContent = event ? 'イベント編集' : '新規イベント登録';
     document.getElementById('eventEditId').value = event ? event.id : '';
     document.getElementById('evTitle').value = event ? event.title : '';
-    document.getElementById('evDate').value = event ? event.date : '2026-10-25';
+    document.getElementById('evDate').value = event ? event.date : this.getTodayStr();
     document.getElementById('evVenue').value = event ? event.venue : '';
-    document.getElementById('evOpen').value = event ? (event.openTime || '11:30') : '11:30';
-    document.getElementById('evStart').value = event ? (event.startTime || '12:00') : '12:00';
+    document.getElementById('evOpen').value = event ? (event.openTime || '') : '';
+    document.getElementById('evStart').value = event ? (event.startTime || '') : '';
     document.getElementById('evUrl').value = event ? (event.url || '') : '';
     document.getElementById('evNotes').value = event ? (event.notes || '') : '';
+
+    const modalPasteText = document.getElementById('evModalPasteText');
+    const modalPasteResult = document.getElementById('evModalPasteResult');
+    if (modalPasteText) modalPasteText.value = '';
+    if (modalPasteResult) modalPasteResult.textContent = '';
 
     const status = event ? event.status : 'considering';
     const radio = document.querySelector(`input[name="evStatus"][value="${status}"]`);
@@ -2568,19 +2985,19 @@ https://tiget.net/events/sample-nov15`;
         <div class="slot-times-grid ${isChecked ? '' : 'disabled'}" id="timesGrid_${grp.id}">
           <div class="sub-field">
             <label>出番 (開始)</label>
-            <input type="time" class="inp-live-start" value="${matchSchedule?.liveStart || '13:00'}">
+            <input type="time" class="inp-live-start" value="${matchSchedule?.liveStart || ''}">
           </div>
           <div class="sub-field">
             <label>出番 (終了)</label>
-            <input type="time" class="inp-live-end" value="${matchSchedule?.liveEnd || '13:25'}">
+            <input type="time" class="inp-live-end" value="${matchSchedule?.liveEnd || ''}">
           </div>
           <div class="sub-field">
             <label>特典会 (開始)</label>
-            <input type="time" class="inp-toku-start" value="${matchSchedule?.tokutenStart || '14:00'}">
+            <input type="time" class="inp-toku-start" value="${matchSchedule?.tokutenStart || ''}">
           </div>
           <div class="sub-field">
             <label>特典会 (終了)</label>
-            <input type="time" class="inp-toku-end" value="${matchSchedule?.tokutenEnd || '15:00'}">
+            <input type="time" class="inp-toku-end" value="${matchSchedule?.tokutenEnd || ''}">
           </div>
         </div>
       `;
@@ -2599,6 +3016,12 @@ https://tiget.net/events/sample-nov15`;
     });
 
     this.openModal('modalEventForm');
+    if (options.focusPaste && modalPasteText) {
+      setTimeout(() => {
+        modalPasteText.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        modalPasteText.focus();
+      }, 150);
+    }
   }
 
   saveEventFromForm() {
@@ -2633,7 +3056,9 @@ https://tiget.net/events/sample-nov15`;
       }
     });
 
+    const existingIndex = this.events.findIndex(e => e.id === id);
     const newEvent = {
+      ...(existingIndex >= 0 ? this.events[existingIndex] : {}),
       id,
       title,
       date,
@@ -2645,8 +3070,6 @@ https://tiget.net/events/sample-nov15`;
       notes,
       schedules
     };
-
-    const existingIndex = this.events.findIndex(e => e.id === id);
     if (existingIndex >= 0) {
       this.events[existingIndex] = newEvent;
       this.showToast('イベントを更新しました', 'success');
