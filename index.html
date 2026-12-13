@@ -432,6 +432,12 @@
             <span class="preview-badge" id="parseStatusBadge">自動抽出成功</span>
           </div>
           <div class="preview-body" id="parsePreviewContent"></div>
+          <div class="import-target-row">
+            <label for="importTargetEventSelect">反映先イベント：</label>
+            <select id="importTargetEventSelect">
+              <option value="">＋ 新規イベントとして登録</option>
+            </select>
+          </div>
           <div class="preview-buttons">
             <button class="btn-outline" id="btnEditBeforeSave">内容を調整する</button>
             <button class="btn-success" id="btnConfirmImportSave">この内容でイベント登録！</button>
@@ -630,11 +636,11 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="evOpen">開場 (OPEN)</label>
-              <input type="time" id="evOpen" value="11:30">
+              <input type="time" id="evOpen">
             </div>
             <div class="form-group">
               <label for="evStart">開演 (START)</label>
-              <input type="time" id="evStart" value="12:00">
+              <input type="time" id="evStart">
             </div>
           </div>
           <div class="form-group">
@@ -652,6 +658,17 @@
                 <input type="radio" name="evStatus" value="skip">
                 <span>🙅 見送り</span>
               </label>
+            </div>
+          </div>
+
+          <div class="modal-paste-box" id="modalPasteBox">
+            <div class="modal-paste-header">
+              <span>📋 告知・タイテ文を貼り付けて枠に自動反映</span>
+            </div>
+            <textarea id="evModalPasteText" rows="3" placeholder="タイテ文や告知テキストを貼り付け（例: 14:20-14:45 グループ名 / 特典会 15:00-16:00）"></textarea>
+            <div class="modal-paste-actions">
+              <button type="button" class="btn-token-save" id="btnApplyPasteToEventForm">⚡ 解析して下の枠に反映</button>
+              <span id="evModalPasteResult" class="modal-paste-result"></span>
             </div>
           </div>
 
