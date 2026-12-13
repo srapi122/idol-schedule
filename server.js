@@ -10,12 +10,45 @@
 
 const http = require('http');
 const https = require('https');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
 const PORT = process.env.PORT || 5173;
 const PUBLIC_DIR = __dirname;
+const SYNC_TOKEN = (process.env.SYNC_TOKEN || '').trim();
+const SYNC_REQUIRE_READ_AUTH = process.env.SYNC_REQUIRE_READ_AUTH === 'true';
+
+// Helper: Current date YYYY-MM-DD in Asia/Tokyo
+function getTodayJST() {
+  const now = new Date();
+  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(0, 10);
+}
+
+// Helper: Extract sync token from Authorization: Bearer <token> or X-Sync-Token
+function extractRequestToken(req) {
+  const authHeader = req.headers['authorization'];
+  if (typeof authHeader === 'string' && authHeader.toLowerCase().startsWith('bearer ')) {
+    return authHeader.slice(7).trim();
+  }
+  const syncHeader = req.headers['x-sync-token'];
+  if (typeof syncHeader === 'string') {
+    return syncHeader.trim();
+  }
+  return '';
+}
+
+function isAuthorizedSyncRequest(req) {
+  if (!SYNC_TOKEN) return true;
+  const token = extractRequestToken(req);
+  if (!token) return false;
+  const a = Buffer.from(token, 'utf8');
+  const b = Buffer.from(SYNC_TOKEN, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
 
 // MIME types for static hosting
 const MIME_TYPES = {
@@ -282,10 +315,10 @@ function parseTicketHtml(html, ticketUrl) {
 
   return {
     title: title || 'チケットサイト連携ライブ',
-    date: date || '2026-10-18',
+    date: date || getTodayJST(),
     venue: venue || '都内ライブハウス',
-    openTime: openTime || '12:00',
-    startTime: startTime || '12:30',
+    openTime: openTime || '',
+    startTime: startTime || '',
     performers,
     url: ticketUrl
   };
@@ -377,6 +410,9 @@ async function searchTiget(keyword) {
         performers = [keyword.trim()];
       }
 
+      const openMatch = cleanBody.match(/(?:OPEN|開場)[\s:：]*(\d{1,2}:\d{2})/i);
+      const startMatch = cleanBody.match(/(?:START|開演)[\s:：]*(\d{1,2}:\d{2})/i);
+
       events.push({
         id: `tiget-${p.eventId}`,
         ticketId: p.eventId,
@@ -387,8 +423,8 @@ async function searchTiget(keyword) {
         url: `https://tiget.net/events/${p.eventId}`,
         matchedGroup: keyword.trim(),
         performers: performers,
-        openTime: '12:00',
-        startTime: '12:30'
+        openTime: openMatch ? openMatch[1] : '',
+        startTime: startMatch ? startMatch[1] : ''
       });
     }
 
@@ -633,7 +669,7 @@ async function searchPayLove(keyword) {
     if (!json.success || !Array.isArray(json.data)) return [];
 
     const matched = [];
-    const today = '2026-10-18';
+    const today = getTodayJST();
 
     for (const item of json.data) {
       const title = item.title || item.name || '';
@@ -650,10 +686,12 @@ async function searchPayLove(keyword) {
           }
         }
 
-        let startTime = '12:30';
+        let startTime = '';
         if (item.published_rewards?.[0]?.ticket_start_time) {
           const d = new Date(item.published_rewards[0].ticket_start_time);
-          startTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+          if (!isNaN(d.getTime())) {
+            startTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+          }
         }
 
         const eventUrl = `https://paylove.org/events/${item.event_hash}`;
@@ -668,7 +706,7 @@ async function searchPayLove(keyword) {
           url: eventUrl,
           matchedGroup: keyword.trim(),
           performers: performers,
-          openTime: '12:00',
+          openTime: '',
           startTime: startTime
         });
       }
@@ -773,7 +811,7 @@ const server = http.createServer(async (req, res) => {
   // CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Sync-Token');
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
@@ -830,15 +868,17 @@ const server = http.createServer(async (req, res) => {
 
             if (item) {
               let rawDate = item.event_datetime || item.start_date || (item.published_rewards?.[0]?.ticket_start_time) || '';
-              let isoDate = '2026-10-18';
+              let isoDate = getTodayJST();
               if (rawDate) {
                 const d = new Date(rawDate);
                 if (!isNaN(d.getTime())) isoDate = d.toISOString().slice(0, 10);
               }
-              let startTime = '12:30';
+              let startTime = '';
               if (item.published_rewards?.[0]?.ticket_start_time) {
                 const d = new Date(item.published_rewards[0].ticket_start_time);
-                startTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                if (!isNaN(d.getTime())) {
+                  startTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+                }
               }
 
               const performers = (item.performers || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -847,7 +887,7 @@ const server = http.createServer(async (req, res) => {
                 title: item.title || item.name || 'PayLoveイベント',
                 date: isoDate,
                 venue: item.venue || 'ライブ会場',
-                openTime: '12:00',
+                openTime: '',
                 startTime: startTime,
                 performers,
                 url: targetUrl
@@ -976,6 +1016,11 @@ async function fetchCurrentState() {
 
   // API 3: GET /api/state (Load shared cloud state with zero rollback)
   if ((pathname === '/api/state' || pathname === '/api/sync-state') && req.method === 'GET') {
+    if (SYNC_TOKEN && SYNC_REQUIRE_READ_AUTH && !isAuthorizedSyncRequest(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, authRequired: true, error: 'Unauthorized: 有効な同期トークンが必要です' }));
+      return;
+    }
     try {
       const cloudState = await fetchCurrentState();
       res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
@@ -989,6 +1034,11 @@ async function fetchCurrentState() {
 
   // API 3: POST /api/sync-state (Save and push state immediately across all devices)
   if ((pathname === '/api/sync-state' || pathname === '/api/state') && req.method === 'POST') {
+    if (SYNC_TOKEN && !isAuthorizedSyncRequest(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, authRequired: true, error: 'Unauthorized: 有効な同期トークンが必要です' }));
+      return;
+    }
     let body = '';
     req.on('data', chunk => { body += chunk; });
     req.on('end', async () => {
@@ -1040,8 +1090,29 @@ async function fetchCurrentState() {
     return;
   }
 
-  // Static File Serving
-  let filePath = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
+  // Static File Serving (Strict allowlist to prevent leaking server.js, current_state.json, push_to_github.js, etc.)
+  const cleanRelPath = (pathname === '/' ? 'index.html' : pathname).replace(/^\/+/, '');
+  const allowedExplicitFiles = new Set(['index.html', 'style.css', 'app.js']);
+  const allowedAssetExts = new Set(['.png', '.jpg', '.jpeg', '.svg', '.ico', '.webp']);
+  const ext = path.extname(cleanRelPath).toLowerCase();
+
+  if (
+    !cleanRelPath ||
+    cleanRelPath.includes('..') ||
+    cleanRelPath.includes('\\') ||
+    (!allowedExplicitFiles.has(cleanRelPath) && !allowedAssetExts.has(ext))
+  ) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
+    res.end('404 Not Found');
+    return;
+  }
+
+  const filePath = path.resolve(PUBLIC_DIR, cleanRelPath);
+  if (!filePath.startsWith(path.resolve(PUBLIC_DIR) + path.sep)) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
+    res.end('404 Not Found');
+    return;
+  }
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
@@ -1050,7 +1121,6 @@ async function fetchCurrentState() {
       return;
     }
 
-    const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
     res.writeHead(200, { 'Content-Type': contentType });
@@ -1060,4 +1130,9 @@ async function fetchCurrentState() {
 
 server.listen(PORT, () => {
   console.log(`[Idol Taite Radar Server] Running at http://localhost:${PORT}`);
+  if (SYNC_TOKEN) {
+    console.log(`[Security] SYNC_TOKEN enabled for POST /api/sync-state (GET auth=${SYNC_REQUIRE_READ_AUTH})`);
+  } else {
+    console.warn('[Security] WARNING: SYNC_TOKEN is unset — /api/state & /api/sync-state are currently unauthenticated');
+  }
 });
