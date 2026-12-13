@@ -729,19 +729,16 @@ async function searchAllTicketSites(keyword) {
 
   const combined = [...tigetEvents, ...ticketDiveEvents, ...livePocketEvents, ...payLoveEvents];
 
-  // 動的な日付判定: 前日（昨日）より前の過ぎたイベントは完全除外！
-  const now = new Date();
-  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-  const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+  // 動的な日付判定(JST基準): 前日以前の過ぎたイベントは完全除外し、本日以降のみ抽出
+  const todayStr = getTodayJST();
 
-  // 前日より前（< yesterdayStr）の過ぎたイベントは完全除外！前日（昨日）以降のみ抽出
   const upcomingEvents = combined.filter(e => {
     if (!e.date) return false;
     const dMatch = e.date.match(/(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})/);
     if (dMatch) {
       e.date = `${dMatch[1]}-${String(dMatch[2]).padStart(2, '0')}-${String(dMatch[3]).padStart(2, '0')}`;
     }
-    return e.date >= yesterdayStr;
+    return e.date >= todayStr;
   });
 
   // 開催日が近い順（昇順：本日 ➔ 明日 ➔ 来週 ➔ 来月）で確実にソート
