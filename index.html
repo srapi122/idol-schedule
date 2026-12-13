@@ -38,6 +38,14 @@
 
     <!-- Main Scrollable Content Container -->
     <main class="app-main" id="mainContent">
+      <!-- Auth Alert Banner -->
+      <div id="authAlertBanner" class="auth-alert-banner hidden">
+        <div class="auth-alert-text">
+          <span>🔒</span>
+          <span>クラウド保存には同期トークン設定が必要です</span>
+        </div>
+        <button type="button" id="btnJumpToTokenSetting" class="btn-auth-jump">🔑 トークン設定</button>
+      </div>
 
       <!-- ================= 1. EVENTS VIEW (一覧・被りスコア) ================= -->
       <section id="viewEvents" class="view-section active">
@@ -206,6 +214,20 @@
             </div>
             <span class="storage-info-text">登録した推し・タイテは端末内に自動保持されます</span>
           </div>
+
+          <div class="sync-token-box">
+            <div class="sync-token-header">
+              <span class="sync-token-title">🔐 クラウド同期トークン (SYNC_TOKEN)</span>
+              <span id="syncTokenStatus" class="sync-token-status status-unset">未設定</span>
+            </div>
+            <div class="sync-token-row">
+              <input type="password" id="inpSyncToken" placeholder="SYNC_TOKEN を入力..." autocomplete="off">
+              <button type="button" id="btnSaveSyncToken" class="btn-token-save">保存</button>
+              <button type="button" id="btnClearSyncToken" class="btn-token-clear">クリア</button>
+            </div>
+            <div class="sync-token-hint">※サーバー側で SYNC_TOKEN を設定している場合にPOST同期で使用します</div>
+          </div>
+
           <div class="storage-actions-grid">
             <button type="button" class="btn-storage-action" id="btnExportData" title="現在の設定とイベントをJSONで保存">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
