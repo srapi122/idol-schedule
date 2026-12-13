@@ -423,11 +423,12 @@ class IdolRadarApp {
       const localEventMap = new Map();
       this.events.forEach(e => {
         if (e.id) localEventMap.set(e.id, e);
-        if (e.url) localEventMap.set(e.url, e);
+        if (e.url) localEventMap.set(`${e.url}__${this.normalizeDateStr(e.date)}`, e);
       });
 
       const mergedEvents = data.events.map(cloudEv => {
-        const localMatch = localEventMap.get(cloudEv.id) || (cloudEv.url ? localEventMap.get(cloudEv.url) : null);
+        const cloudUrlDateKey = cloudEv.url ? `${cloudEv.url}__${this.normalizeDateStr(cloudEv.date)}` : null;
+        const localMatch = localEventMap.get(cloudEv.id) || (cloudUrlDateKey ? localEventMap.get(cloudUrlDateKey) : null);
         if (localMatch) {
           return {
             ...cloudEv,
@@ -772,9 +773,32 @@ https://tiget.net/events/sample-nov15`;
         this.saveEvents(`貼り付け解析よりタイテ反映: ${targetEv.title}`);
         this.showToast(`「${targetEv.title}」にタイテを反映しました！`, 'success');
       } else {
-        this.events.unshift(this.pendingParsedEvent);
+        const dates = (Array.isArray(this.pendingParsedEvent.dates) && this.pendingParsedEvent.dates.length > 0)
+          ? this.pendingParsedEvent.dates
+          : [this.pendingParsedEvent.date];
+        const hasDayLabel = /day\s*\d|日目/i.test(this.pendingParsedEvent.title || '');
+        const baseId = this.pendingParsedEvent.id || ('ev-' + Date.now());
+
+        dates.forEach((isoDate, idx) => {
+          const evCopy = {
+            ...this.pendingParsedEvent,
+            id: idx === 0 ? baseId : `${baseId}-${isoDate}`,
+            title: (dates.length > 1 && !hasDayLabel) ? `${this.pendingParsedEvent.title} (Day${idx + 1})` : this.pendingParsedEvent.title,
+            date: isoDate,
+            schedules: (this.pendingParsedEvent.schedules || []).map(s => ({ ...s }))
+          };
+          delete evCopy.endDate;
+          delete evCopy.dates;
+          delete evCopy.standaloneTimes;
+          this.events.unshift(evCopy);
+        });
+
+        this.events.sort((a, b) => this.compareEventsByDateAndStartTime(a, b, 'asc'));
         this.saveEvents(`告知文より新規イベント登録: ${this.pendingParsedEvent.title}`);
-        this.showToast('告知からイベントを一括登録しました！', 'success');
+        this.showToast(
+          dates.length > 1 ? `告知から複数日イベント（${dates.length}日分）を登録しました！` : '告知からイベントを一括登録しました！',
+          'success'
+        );
       }
 
       this.pendingParsedEvent = null;
@@ -939,7 +963,11 @@ https://tiget.net/events/sample-nov15`;
             let mergedGroupCount = 0;
             (data.events || []).forEach(discovered => {
               const prevEventsLen = this.events.length;
-              const exists = this.events.find(e => (e.url && discovered.url && e.url === discovered.url) || (e.title === discovered.title && e.date === discovered.date));
+              const dDate = this.normalizeDateStr(discovered.date);
+              const exists = this.events.find(e =>
+                (e.url && discovered.url && e.url === discovered.url && this.normalizeDateStr(e.date) === dDate) ||
+                (e.title === discovered.title && this.normalizeDateStr(e.date) === dDate)
+              );
               const prevSchedLen = exists ? (exists.schedules || []).length : 0;
 
               this.addTicketEventToSchedule(discovered, false);
@@ -1017,10 +1045,13 @@ https://tiget.net/events/sample-nov15`;
               }
             });
 
+            const scrapedDates = Array.isArray(d.dates) && d.dates.length > 1 ? d.dates : [d.date || this.getTodayStr()];
             this.openEventFormModal({
               id: 'ev-' + Date.now(),
               title: d.title || 'チケットサイト連携イベント',
-              date: d.date || this.getTodayStr(),
+              date: scrapedDates[0] || d.date || this.getTodayStr(),
+              endDate: scrapedDates.length > 1 ? scrapedDates[scrapedDates.length - 1] : '',
+              dates: scrapedDates,
               venue: d.venue || '都内ライブハウス',
               openTime: d.openTime || '',
               startTime: d.startTime || '',
@@ -1123,7 +1154,11 @@ https://tiget.net/events/sample-nov15`;
 
           currentFoundEvents.forEach(ev => {
             const isToday = ev.date === todayStr;
-            const isAlreadyAdded = this.events.some(e => (e.url && e.url === ev.url) || (e.title === ev.title && e.date === ev.date));
+            const evNormDate = this.normalizeDateStr(ev.date);
+            const isAlreadyAdded = this.events.some(e =>
+              (e.url && ev.url && e.url === ev.url && this.normalizeDateStr(e.date) === evNormDate) ||
+              (e.title === ev.title && this.normalizeDateStr(e.date) === evNormDate)
+            );
 
             // Site badge color
             let siteColor = 'var(--accent-cyan)';
@@ -1204,7 +1239,11 @@ https://tiget.net/events/sample-nov15`;
       btnAddAll.addEventListener('click', () => {
         let addedCount = 0;
         currentFoundEvents.forEach(ev => {
-          const exists = this.events.some(e => (e.url && e.url === ev.url) || (e.title === ev.title && e.date === ev.date));
+          const evNormDate = this.normalizeDateStr(ev.date);
+          const exists = this.events.some(e =>
+            (e.url && ev.url && e.url === ev.url && this.normalizeDateStr(e.date) === evNormDate) ||
+            (e.title === ev.title && this.normalizeDateStr(e.date) === evNormDate)
+          );
           if (!exists) {
             this.addTicketEventToSchedule(ev, false);
             addedCount++;
@@ -1360,9 +1399,9 @@ https://tiget.net/events/sample-nov15`;
     const dMatch = (ev.date || '').match(/(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})/);
     const normalizedDate = dMatch ? `${dMatch[1]}-${String(dMatch[2]).padStart(2, '0')}-${String(dMatch[3]).padStart(2, '0')}` : ev.date;
 
-    const existsIndex = this.events.findIndex(e => 
-      (e.url && ev.url && e.url === ev.url) || 
-      (e.title === ev.title && e.date === normalizedDate)
+    const existsIndex = this.events.findIndex(e =>
+      (e.url && ev.url && e.url === ev.url && this.normalizeDateStr(e.date) === normalizedDate) ||
+      (e.title === ev.title && this.normalizeDateStr(e.date) === normalizedDate)
     );
 
     if (existsIndex >= 0) {
@@ -2478,7 +2517,7 @@ https://tiget.net/events/sample-nov15`;
       </div>
       <div class="preview-row">
         <span class="preview-label">開催日:</span>
-        <span class="preview-value">${parsed.date}</span>
+        <span class="preview-value">${parsed.dates && parsed.dates.length > 1 ? `${parsed.dates[0]} 〜 ${parsed.dates[parsed.dates.length - 1]} (${parsed.dates.length}日間)` : parsed.date}</span>
       </div>
       <div class="preview-row">
         <span class="preview-label">会場:</span>
@@ -2493,6 +2532,102 @@ https://tiget.net/events/sample-nov15`;
         <span class="preview-value" style="color:var(--accent-pink);">${matchedGroupNames || '該当なし（手動で選択可能）'}</span>
       </div>
     `;
+  }
+
+  expandDateRange(startIso, endIso, maxDays = 14) {
+    if (!startIso || !/^\d{4}-\d{2}-\d{2}$/.test(startIso)) return [];
+    if (!endIso || !/^\d{4}-\d{2}-\d{2}$/.test(endIso) || endIso <= startIso) return [startIso];
+
+    const [sy, sm, sd] = startIso.split('-').map(Number);
+    const [ey, em, ed] = endIso.split('-').map(Number);
+    const startMs = Date.UTC(sy, sm - 1, sd);
+    const endMs = Date.UTC(ey, em - 1, ed);
+    const diffDays = Math.round((endMs - startMs) / 86400000);
+    if (diffDays <= 0 || diffDays + 1 > maxDays) return [startIso];
+
+    const dates = [];
+    for (let i = 0; i <= diffDays; i++) {
+      dates.push(new Date(startMs + i * 86400000).toISOString().slice(0, 10));
+    }
+    return dates;
+  }
+
+  extractNoticeDates(raw) {
+    const defaultYear = new Date().getFullYear();
+    const toIso = (y, m, d) => {
+      const yy = Number(y);
+      const mm = Number(m);
+      const dd = Number(d);
+      if (!yy || mm < 1 || mm > 12 || dd < 1 || dd > 31) return '';
+      return `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+    };
+
+    const extractFromLine = (line) => {
+      const rangeRegex = /(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?\s*(?:〜|-)\s*(?:(202\d)[年/.-])?(?:(\d{1,2})[月/.-])?(\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?/;
+      const rm = line.match(rangeRegex);
+      if (rm) {
+        const sy = rm[1] ? Number(rm[1]) : defaultYear;
+        const sm = Number(rm[2]);
+        const sd = Number(rm[3]);
+        let ey = rm[4] ? Number(rm[4]) : sy;
+        const em = rm[5] ? Number(rm[5]) : sm;
+        const ed = Number(rm[6]);
+        if (!rm[4] && em < sm) ey += 1;
+        const expanded = this.expandDateRange(toIso(sy, sm, sd), toIso(ey, em, ed), 14);
+        if (expanded.length > 0) return expanded;
+      }
+
+      const anchorRegex = /(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?/;
+      const am = line.match(anchorRegex);
+      if (!am) return [];
+
+      let curYear = am[1] ? Number(am[1]) : defaultYear;
+      let curMonth = Number(am[2]);
+      const firstIso = toIso(curYear, curMonth, am[3]);
+      if (!firstIso) return [];
+
+      const results = new Set([firstIso]);
+      let rest = line.slice(am.index + am[0].length);
+      const nextItemRegex = /^\s*[・,、&＆\/／]\s*(?:(202\d)[年/.-])?(?:(\d{1,2})[月/.-])?(\d{1,2})日?(?:\s*[\(（][^\)）]{1,4}[\)）])?/;
+      while (results.size < 14) {
+        const nm = rest.match(nextItemRegex);
+        if (!nm) break;
+        let y = nm[1] ? Number(nm[1]) : curYear;
+        const m = nm[2] ? Number(nm[2]) : curMonth;
+        const d = Number(nm[3]);
+        if (!nm[1] && m < curMonth) y += 1;
+        const iso = toIso(y, m, d);
+        if (!iso) break;
+        curYear = y;
+        curMonth = m;
+        results.add(iso);
+        rest = rest.slice(nm[0].length);
+      }
+      return [...results].sort();
+    };
+
+    const nonSalesLines = (raw || '')
+      .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+      .replace(/[〜～~–—ー]/g, '〜')
+      .split('\n')
+      .map(l => l.trim())
+      .filter(l => l && !/販売|受付|抽選|申込|先行|一般発売|締切|入金|クラウドファンディング|カンパ/.test(l));
+
+    let bestDates = [];
+    for (const line of nonSalesLines) {
+      const found = extractFromLine(line);
+      if (found.length > bestDates.length) {
+        bestDates = found;
+        if (bestDates.length > 1) break;
+      } else if (bestDates.length === 0 && found.length === 1) {
+        bestDates = found;
+      }
+    }
+
+    return {
+      dates: bestDates.length > 0 ? bestDates : [this.getTodayStr()],
+      hasDate: bestDates.length > 0
+    };
   }
 
   parseNoticeText(raw) {
@@ -2514,17 +2649,12 @@ https://tiget.net/events/sample-nov15`;
       }
     }
 
-    // 2. Date Extraction (YYYY/MM/DD, YYYY-MM-DD, M/D, M月D日)
-    let hasDate = false;
-    let date = this.getTodayStr();
-    const dateMatch = normRaw.match(/(?:(\d{4})[./年\-])?\s*(\d{1,2})[./月\-](\d{1,2})/);
-    if (dateMatch) {
-      hasDate = true;
-      const y = dateMatch[1] || String(new Date().getFullYear());
-      const m = String(dateMatch[2]).padStart(2, '0');
-      const d = String(dateMatch[3]).padStart(2, '0');
-      date = `${y}-${m}-${d}`;
-    }
+    // 2. Date Extraction (single & multi-day ranges/lists, ignoring sales periods)
+    const extractedDates = this.extractNoticeDates(raw);
+    const dates = extractedDates.dates;
+    const hasDate = extractedDates.hasDate;
+    const date = dates[0];
+    const endDate = dates.length > 1 ? dates[dates.length - 1] : '';
 
     // 3. Venue Extraction (会場：... or @...)
     let hasVenue = false;
@@ -2659,6 +2789,8 @@ https://tiget.net/events/sample-nov15`;
       id: 'ev-' + Date.now(),
       title,
       date,
+      endDate,
+      dates,
       venue,
       openTime,
       startTime,
@@ -2990,10 +3122,15 @@ https://tiget.net/events/sample-nov15`;
   }
 
   openEventFormModal(event = null, options = {}) {
+    const isExisting = Boolean(event && event.id && this.events.some(e => e.id === event.id));
     document.getElementById('modalEventFormTitle').textContent = event ? 'イベント編集' : '新規イベント登録';
     document.getElementById('eventEditId').value = event ? event.id : '';
     document.getElementById('evTitle').value = event ? event.title : '';
     document.getElementById('evDate').value = event ? event.date : this.getTodayStr();
+    const evEndDateEl = document.getElementById('evEndDate');
+    if (evEndDateEl) {
+      evEndDateEl.value = (event && !isExisting && event.endDate) ? event.endDate : '';
+    }
     document.getElementById('evVenue').value = event ? event.venue : '';
     document.getElementById('evOpen').value = event ? (event.openTime || '') : '';
     document.getElementById('evStart').value = event ? (event.startTime || '') : '';
@@ -3100,6 +3237,8 @@ https://tiget.net/events/sample-nov15`;
     const id = document.getElementById('eventEditId').value || ('ev-' + Date.now());
     const title = document.getElementById('evTitle').value.trim();
     const date = document.getElementById('evDate').value;
+    const evEndDateEl = document.getElementById('evEndDate');
+    const endDate = evEndDateEl ? evEndDateEl.value : '';
     const venue = document.getElementById('evVenue').value.trim();
     const openTime = document.getElementById('evOpen').value;
     const startTime = document.getElementById('evStart').value;
@@ -3130,25 +3269,72 @@ https://tiget.net/events/sample-nov15`;
 
     const sortedSchedules = this.sortEventSchedules(schedules);
     const existingIndex = this.events.findIndex(e => e.id === id);
-    const newEvent = {
-      ...(existingIndex >= 0 ? this.events[existingIndex] : {}),
-      id,
-      title,
-      date,
-      venue,
-      openTime,
-      startTime,
-      status,
-      url,
-      notes,
-      schedules: sortedSchedules
-    };
-    if (existingIndex >= 0) {
-      this.events[existingIndex] = newEvent;
-      this.showToast('イベントを更新しました', 'success');
+    const expandedDates = (endDate && endDate > date) ? this.expandDateRange(date, endDate, 14) : [date];
+    const hasDayLabel = /day\s*\d|日目/i.test(title);
+
+    if (expandedDates.length > 1) {
+      let createdCount = 0;
+      expandedDates.forEach((isoDate, idx) => {
+        const dayTitle = hasDayLabel ? title : `${title} (Day${idx + 1})`;
+        if (idx === 0 && existingIndex >= 0) {
+          this.events[existingIndex] = {
+            ...this.events[existingIndex],
+            id,
+            title: dayTitle,
+            date: isoDate,
+            venue,
+            openTime,
+            startTime,
+            status,
+            url,
+            notes,
+            schedules: sortedSchedules.map(s => ({ ...s }))
+          };
+          return;
+        }
+        const dup = this.events.some(e =>
+          (e.url && url && e.url === url && this.normalizeDateStr(e.date) === isoDate) ||
+          (e.title === dayTitle && this.normalizeDateStr(e.date) === isoDate)
+        );
+        if (!dup) {
+          this.events.unshift({
+            id: (existingIndex < 0 && idx === 0) ? id : `${id}-${isoDate}`,
+            title: dayTitle,
+            date: isoDate,
+            venue,
+            openTime,
+            startTime,
+            status,
+            url,
+            notes,
+            schedules: sortedSchedules.map(s => ({ ...s }))
+          });
+          createdCount++;
+        }
+      });
+      this.events.sort((a, b) => this.compareEventsByDateAndStartTime(a, b, 'asc'));
+      this.showToast(`複数日イベント（${existingIndex >= 0 ? `追加${createdCount}件` : `${expandedDates.length}日分`}）を登録しました！`, 'success');
     } else {
-      this.events.unshift(newEvent);
-      this.showToast('イベントを新規追加しました！', 'success');
+      const newEvent = {
+        ...(existingIndex >= 0 ? this.events[existingIndex] : {}),
+        id,
+        title,
+        date,
+        venue,
+        openTime,
+        startTime,
+        status,
+        url,
+        notes,
+        schedules: sortedSchedules
+      };
+      if (existingIndex >= 0) {
+        this.events[existingIndex] = newEvent;
+        this.showToast('イベントを更新しました', 'success');
+      } else {
+        this.events.unshift(newEvent);
+        this.showToast('イベントを新規追加しました！', 'success');
+      }
     }
 
     this.saveEvents();
