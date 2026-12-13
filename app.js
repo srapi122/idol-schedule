@@ -375,7 +375,7 @@ class IdolRadarApp {
       }
     });
 
-    return merged;
+    return this.sortEventSchedules(merged);
   }
 
   applyCloudStateData(data) {
@@ -1434,8 +1434,8 @@ https://tiget.net/events/sample-nov15`;
       this.events.push(newEvent);
     }
 
-    // Always sort this.events by date ascending (closest/today first)
-    this.events.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    // Always sort this.events by date ascending, then start time ascending
+    this.events.sort((a, b) => this.compareEventsByDateAndStartTime(a, b, 'asc'));
 
     if (triggerRender) {
       this.saveEvents();
@@ -1525,8 +1525,12 @@ https://tiget.net/events/sample-nov15`;
 
   // Time conversion helper: "14:20" -> minutes from midnight
   timeToMinutes(timeStr) {
-    if (!timeStr || !timeStr.includes(':')) return null;
-    const [h, m] = timeStr.split(':').map(Number);
+    if (!timeStr || typeof timeStr !== 'string' || !timeStr.includes(':')) return null;
+    const parts = timeStr.trim().split(':');
+    if (parts.length < 2) return null;
+    const h = Number(parts[0]);
+    const m = Number(parts[1]);
+    if (!Number.isFinite(h) || !Number.isFinite(m) || isNaN(h) || isNaN(m)) return null;
     return h * 60 + m;
   }
 
@@ -1534,6 +1538,93 @@ https://tiget.net/events/sample-nov15`;
     const h = Math.floor(mins / 60).toString().padStart(2, '0');
     const m = (mins % 60).toString().padStart(2, '0');
     return `${h}:${m}`;
+  }
+
+  normalizeDateStr(s) {
+    if (!s) return '9999-99-99';
+    const m = s.match(/(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})/);
+    return m ? `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}` : s;
+  }
+
+  compareMinutes(ma, mb) {
+    const aFinite = typeof ma === 'number' && Number.isFinite(ma);
+    const bFinite = typeof mb === 'number' && Number.isFinite(mb);
+    if (aFinite && bFinite) return ma - mb;
+    if (aFinite) return -1;
+    if (bFinite) return 1;
+    return 0;
+  }
+
+  getEventEarliestLiveStartMinutes(ev) {
+    let min = Infinity;
+    (ev?.schedules || []).forEach(s => {
+      const m = this.timeToMinutes(s?.liveStart);
+      if (m !== null && m < min) min = m;
+    });
+    return min;
+  }
+
+  getEventStartSortMinutes(ev) {
+    const startMin = this.timeToMinutes(ev?.startTime);
+    if (startMin !== null) return startMin;
+    const openMin = this.timeToMinutes(ev?.openTime);
+    if (openMin !== null) return openMin;
+    const liveMin = this.getEventEarliestLiveStartMinutes(ev);
+    if (Number.isFinite(liveMin)) return liveMin;
+    return Infinity;
+  }
+
+  compareEventsByDateAndStartTime(a, b, dateDirection = 'asc') {
+    const da = this.normalizeDateStr(a?.date);
+    const db = this.normalizeDateStr(b?.date);
+    if (da !== db) {
+      return dateDirection === 'desc' ? db.localeCompare(da) : da.localeCompare(db);
+    }
+
+    // Within the same day, ALWAYS sort ascending by start time (earliest first, TBD last)
+    let cmp = this.compareMinutes(this.getEventStartSortMinutes(a), this.getEventStartSortMinutes(b));
+    if (cmp !== 0) return cmp;
+
+    const oa = this.timeToMinutes(a?.openTime);
+    const ob = this.timeToMinutes(b?.openTime);
+    cmp = this.compareMinutes(oa === null ? Infinity : oa, ob === null ? Infinity : ob);
+    if (cmp !== 0) return cmp;
+
+    cmp = this.compareMinutes(this.getEventEarliestLiveStartMinutes(a), this.getEventEarliestLiveStartMinutes(b));
+    if (cmp !== 0) return cmp;
+
+    return (a?.title || '').localeCompare(b?.title || '');
+  }
+
+  sortEventSchedules(schedules = []) {
+    if (!Array.isArray(schedules)) return [];
+    const indexed = schedules.map((s, idx) => {
+      const liveStartMin = this.timeToMinutes(s?.liveStart);
+      const liveEndMin = this.timeToMinutes(s?.liveEnd);
+      const tokutenStartMin = this.timeToMinutes(s?.tokutenStart);
+      const tier = liveStartMin !== null ? 0 : (tokutenStartMin !== null ? 1 : 2);
+      return {
+        slot: s,
+        idx,
+        tier,
+        liveStartMin: liveStartMin !== null ? liveStartMin : Infinity,
+        liveEndMin: liveEndMin !== null ? liveEndMin : Infinity,
+        tokutenStartMin: tokutenStartMin !== null ? tokutenStartMin : Infinity
+      };
+    });
+
+    indexed.sort((a, b) => {
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      let cmp = this.compareMinutes(a.liveStartMin, b.liveStartMin);
+      if (cmp !== 0) return cmp;
+      cmp = this.compareMinutes(a.liveEndMin, b.liveEndMin);
+      if (cmp !== 0) return cmp;
+      cmp = this.compareMinutes(a.tokutenStartMin, b.tokutenStartMin);
+      if (cmp !== 0) return cmp;
+      return a.idx - b.idx;
+    });
+
+    return indexed.map(item => item.slot);
   }
 
   isSoloEvent(event) {
@@ -1762,48 +1853,13 @@ https://tiget.net/events/sample-nov15`;
       });
     }
 
-    // Helper: Normalize date string
-    const normalizeDateStr = (s) => {
-      if (!s) return '9999-99-99';
-      const m = s.match(/(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})/);
-      return m ? `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}` : s;
-    };
-
-    // Helper: Get earliest performance / start / open time for sorting
-    const getEventSortTime = (ev) => {
-      // 1. Earliest liveStart of registered idol groups
-      const liveStarts = (ev.schedules || [])
-        .map(s => s.liveStart)
-        .filter(t => t && /^\d{1,2}:\d{2}$/.test(t));
-      if (liveStarts.length > 0) {
-        liveStarts.sort();
-        return liveStarts[0].padStart(5, '0');
-      }
-      // 2. Event start time
-      if (ev.startTime && /^\d{1,2}:\d{2}$/.test(ev.startTime)) {
-        return ev.startTime.padStart(5, '0');
-      }
-      // 3. Event open time
-      if (ev.openTime && /^\d{1,2}:\d{2}$/.test(ev.openTime)) {
-        return ev.openTime.padStart(5, '0');
-      }
-      return '99:99';
-    };
-
-    // Sort strictly by Date first, then by Time (昼公演 ➔ 夜公演)
-    list.sort((a, b) => {
-      const da = normalizeDateStr(a.date);
-      const db = normalizeDateStr(b.date);
-      if (da !== db) {
-        return this.sortOrder === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
-      }
-      const ta = getEventSortTime(a);
-      const tb = getEventSortTime(b);
-      return this.sortOrder === 'asc' ? ta.localeCompare(tb) : tb.localeCompare(ta);
-    });
+    // Sort strictly by Date first, then by Event Start Time ascending (昼公演 ➔ 夜公演 ➔ 未定)
+    list.sort((a, b) => this.compareEventsByDateAndStartTime(a, b, this.sortOrder));
 
     // Update Radar Summary Card
-    const hotEvents = this.events.filter(e => this.calculateOverlap(e).isHot);
+    const hotEvents = this.events
+      .filter(e => this.calculateOverlap(e).isHot)
+      .sort((a, b) => this.compareEventsByDateAndStartTime(a, b, 'asc'));
     if (hotEvents.length > 0) {
       this.radarSummaryTitle.textContent = `推し被りライブを ${hotEvents.length} 件 検知！`;
       const nextHot = hotEvents[0];
@@ -1917,9 +1973,9 @@ https://tiget.net/events/sample-nov15`;
         skip: '🙅 見送り'
       };
 
-      // Groups mini preview
+      // Groups mini preview (ordered by performance time)
       const isSolo = this.isSoloEvent(event);
-      const groupsPreviewHtml = (event.schedules || []).map(s => {
+      const groupsPreviewHtml = this.sortEventSchedules(event.schedules || []).map(s => {
         const grp = this.getGroup(s.groupId);
         if (!grp) return '';
         let slotHtml = '<span style="color:var(--text-dim); font-size:11px;">タイテ未発表</span>';
@@ -2090,18 +2146,9 @@ https://tiget.net/events/sample-nov15`;
   }
 
   renderCalendarDayDetail(dateStr) {
-    // Get earliest time for sorting
-    const getSortTime = (ev) => {
-      const liveStarts = (ev.schedules || []).map(s => s.liveStart).filter(t => t && /^\d{1,2}:\d{2}$/.test(t));
-      if (liveStarts.length > 0) { liveStarts.sort(); return liveStarts[0].padStart(5, '0'); }
-      if (ev.startTime && /^\d{1,2}:\d{2}$/.test(ev.startTime)) return ev.startTime.padStart(5, '0');
-      if (ev.openTime && /^\d{1,2}:\d{2}$/.test(ev.openTime)) return ev.openTime.padStart(5, '0');
-      return '99:99';
-    };
-
     const dayEvents = this.events
       .filter(e => e.date === dateStr)
-      .sort((a, b) => getSortTime(a).localeCompare(getSortTime(b)));
+      .sort((a, b) => this.compareEventsByDateAndStartTime(a, b, 'asc'));
 
     const [y, m, d] = dateStr.split('-');
     this.calSelectedDayTitle = document.getElementById('calSelectedDayTitle');
@@ -2388,7 +2435,7 @@ https://tiget.net/events/sample-nov15`;
     const prevVal = preferredEventId || sel.value || '';
     sel.innerHTML = '<option value="">＋ 新規イベントとして登録</option>';
 
-    const sorted = [...this.events].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const sorted = [...this.events].sort((a, b) => this.compareEventsByDateAndStartTime(a, b, 'asc'));
     sorted.forEach(ev => {
       const opt = document.createElement('option');
       opt.value = ev.id;
@@ -2706,6 +2753,7 @@ https://tiget.net/events/sample-nov15`;
       });
     });
 
+    updatedEvent.schedules = this.sortEventSchedules(updatedEvent.schedules);
     return { updatedEvent, conflicts, appliedCount };
   }
 
@@ -2829,7 +2877,7 @@ https://tiget.net/events/sample-nov15`;
       <div style="margin-bottom:14px;">
         <h4 style="font-size:13px; font-weight:700; color:#fff; margin-bottom:8px;">出演推しグループ＆タイムテーブル</h4>
         <div class="event-groups-preview">
-          ${(event.schedules || []).map(s => {
+          ${this.sortEventSchedules(event.schedules || []).map(s => {
             const grp = this.getGroup(s.groupId);
             if (!grp) return '';
             let liveLabel = 'ライブ: 未定';
@@ -2966,9 +3014,33 @@ https://tiget.net/events/sample-nov15`;
     container.innerHTML = '';
 
     const existingSchedules = event ? (event.schedules || []) : [];
+    const sortedSchedules = this.sortEventSchedules(existingSchedules);
+    const scheduleByGroupId = new Map();
+    sortedSchedules.forEach(s => {
+      if (s && s.groupId && !scheduleByGroupId.has(s.groupId)) {
+        scheduleByGroupId.set(s.groupId, s);
+      }
+    });
 
+    // Display checked (performing) groups first in performance-time order, then unchecked groups
+    const orderedGroups = [];
+    const seenGroupIds = new Set();
+    sortedSchedules.forEach(s => {
+      const grp = this.getGroup(s.groupId);
+      if (grp && !seenGroupIds.has(grp.id)) {
+        seenGroupIds.add(grp.id);
+        orderedGroups.push(grp);
+      }
+    });
     this.groups.forEach(grp => {
-      const matchSchedule = existingSchedules.find(s => s.groupId === grp.id);
+      if (!seenGroupIds.has(grp.id)) {
+        seenGroupIds.add(grp.id);
+        orderedGroups.push(grp);
+      }
+    });
+
+    orderedGroups.forEach(grp => {
+      const matchSchedule = scheduleByGroupId.get(grp.id);
       const isChecked = Boolean(matchSchedule);
 
       const slotCard = document.createElement('div');
@@ -3056,6 +3128,7 @@ https://tiget.net/events/sample-nov15`;
       }
     });
 
+    const sortedSchedules = this.sortEventSchedules(schedules);
     const existingIndex = this.events.findIndex(e => e.id === id);
     const newEvent = {
       ...(existingIndex >= 0 ? this.events[existingIndex] : {}),
@@ -3068,7 +3141,7 @@ https://tiget.net/events/sample-nov15`;
       status,
       url,
       notes,
-      schedules
+      schedules: sortedSchedules
     };
     if (existingIndex >= 0) {
       this.events[existingIndex] = newEvent;
