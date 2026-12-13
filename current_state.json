@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/13 19:44:20",
-  "lastAction": "タイテ反映: すこフェス東京特典会+認証・マージ確認 (Muse)",
+  "syncedAt": "2026/12/13 19:45:47",
+  "lastAction": "イベント更新",
   "totalGroups": 12,
   "totalEvents": 73,
   "groups": [
@@ -217,29 +217,21 @@
     },
     {
       "id": "td-sukofes_1212tokyo",
-      "title": "すこフェス東京",
+      "title": "すこフェス��京",
       "date": "2026-12-12",
       "venue": "渋谷Star lounge",
       "openTime": "15:40",
       "startTime": "15:55",
-      "status": "considering",
+      "status": "going",
       "url": "https://ticketdive.com/event/sukofes_1212tokyo",
-      "site": "TicketDive",
-      "performers": [
-        "ワッツ◎さーくる",
-        "アイテムはてるてるのみ",
-        "PiRiRi",
-        "Falench.",
-        "SUPER JYAPON"
-      ],
       "notes": "TicketDive連携 (Falench., アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
         {
           "groupId": "grp-1792289326921",
           "liveStart": "16:15",
           "liveEnd": "16:35",
-          "tokutenStart": "17:25",
-          "tokutenEnd": "18:25"
+          "tokutenStart": "17:35",
+          "tokutenEnd": "18:35"
         },
         {
           "groupId": "grp-1792289628663",
@@ -652,7 +644,7 @@
         "KATA☆CHU",
         "KATACOTO＊BANK",
         "SHINKA↑",
-        "笑う門には福来たる"
+        "笑う門���は福来たる"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK)",
       "schedules": [
