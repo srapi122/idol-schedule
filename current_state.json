@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/14 9:09:02",
-  "lastAction": "タイテ補完スイープ 12/14-12/28",
+  "syncedAt": "2026/12/14 20:37:09",
+  "lastAction": "タイテ補完 12/14夜: 5枠（12/19 IDOL HARMONY Falench.、12/20 瀬戸真凜生誕 ゆるっと革命団、12/20 夢野かな生誕 アイテムはてるてるのみ、12/25 横Fes きゅんぱに！/アオハルブレイブ）",
   "totalGroups": 12,
   "totalEvents": 72,
   "groups": [
@@ -620,10 +620,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "11:50",
+          "liveEnd": "12:10",
+          "tokutenStart": "12:20",
+          "tokutenEnd": "13:20"
         }
       ]
     },
@@ -1120,10 +1120,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289752960",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "12:25",
+          "liveEnd": "12:45",
+          "tokutenStart": "13:50",
+          "tokutenEnd": "15:10"
         }
       ]
     },
@@ -1172,10 +1172,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:00",
+          "liveEnd": "19:00",
+          "tokutenStart": "19:00",
+          "tokutenEnd": "20:00"
         }
       ]
     },
@@ -1551,17 +1551,17 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:00",
+          "liveEnd": "14:20",
+          "tokutenStart": "14:25",
+          "tokutenEnd": "15:25"
         },
         {
           "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "13:40",
+          "liveEnd": "14:00",
+          "tokutenStart": "14:05",
+          "tokutenEnd": "15:05"
         }
       ]
     },
