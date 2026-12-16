@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/15 20:28:30",
-  "lastAction": "タイテ補完 12/15夜: 3枠（12/17 アオハルブレイブ1STワンマン、12/20 ライブジムVSTAR Falench.、12/27 IDOL CONVENTION アオハルブレイブ）",
+  "syncedAt": "2026/12/16 20:37:33",
+  "lastAction": "タイテ補完 12/16夜: 1枠（12/30 NexTimeVol.4 ネクスタリア）",
   "totalGroups": 12,
   "totalEvents": 72,
   "groups": [
@@ -2063,10 +2063,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "12:30",
+          "liveEnd": "13:00",
+          "tokutenStart": "13:40",
+          "tokutenEnd": "14:50"
         }
       ]
     },
@@ -2270,7 +2270,7 @@
         "マジカル",
         "パンチライン",
         "miao",
-        "メモワールパルファム",
+        "メモワ���ルパルファム",
         "MELYUME",
         "MORE*",
         "Lanan",
