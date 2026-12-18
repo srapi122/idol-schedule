@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/17 20:33:41",
-  "lastAction": "タイテ補完 12/17夜: 4枠（12/22にゃんふぇす アオノシグナル、12/26バズバズ アオノシグナル/Falench.、12/31 KATACOTO*BANKワンマン）",
+  "syncedAt": "2026/12/18 11:02:24",
+  "lastAction": "誤検出イベント・過去イベントの自動健全化パージ",
   "totalGroups": 12,
-  "totalEvents": 72,
+  "totalEvents": 60,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -102,418 +102,6 @@
     }
   ],
   "events": [
-    {
-      "id": "td-ZZ2Y0rnVuPdhC0",
-      "title": "ライブジム 第86弾",
-      "date": "2026-12-14",
-      "venue": "渋谷GRIT",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/ZZ2Y0rnVuPdhC0",
-      "site": "TicketDive",
-      "performers": [
-        "ネコプラpixx.",
-        "アイテムはてるてるのみ",
-        "&CUTE",
-        "SAIRium",
-        "なう♡すとれーじ",
-        "FLORERISA",
-        "君とのシナリオ",
-        "プライマリタイズ",
-        "昼夜逆転",
-        "スターチスのラブレター",
-        "Endresst",
-        "MATE × MATE！",
-        "キュン!?恋堕ちキューピッド",
-        "はぐっと！",
-        "思い出とプレゼント",
-        "HEROINES SCHOOL C2",
-        "&amp;CUTE",
-        "Falench."
-      ],
-      "notes": "TicketDive連携 (アイテムはてるてるのみ, Falench.)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289628663",
-          "liveStart": "17:40",
-          "liveEnd": "17:55",
-          "tokutenStart": "18:05",
-          "tokutenEnd": "18:55"
-        },
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "18:30",
-          "liveEnd": "18:45",
-          "tokutenStart": "18:55",
-          "tokutenEnd": "19:55"
-        }
-      ]
-    },
-    {
-      "id": "td-jyapon_cheki1214",
-      "title": "クリスマスチェキ会",
-      "date": "2026-12-14",
-      "venue": "アットビジネスセンターサテライト渋谷宇田川302",
-      "openTime": "",
-      "startTime": "18:00",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/jyapon_cheki1214",
-      "site": "TicketDive",
-      "performers": [
-        "SUPER JYAPON"
-      ],
-      "notes": "TicketDive連携 (SUPER JYAPON)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-MERIPA_1214",
-      "title": "MERRY PARTY",
-      "date": "2026-12-14",
-      "venue": "aube shibuya",
-      "openTime": "18:15",
-      "startTime": "18:35",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/MERIPA_1214",
-      "site": "TicketDive",
-      "performers": [
-        "有頂天メリー！",
-        "ぶっとび！パンデミック",
-        "可愛いって言わないと呪う！",
-        "melnoir",
-        "ヒトノユメ",
-        "HIRAETH.Tokyo",
-        "KATA☆CHU",
-        "KATACOTO＊BANK",
-        "SHINKA↑",
-        "eN"
-      ],
-      "notes": "TicketDive連携 (KATACOTO*BANK)",
-      "schedules": [
-        {
-          "groupId": "grp-1792288011098",
-          "liveStart": "18:10",
-          "liveEnd": "18:35",
-          "tokutenStart": "18:50",
-          "tokutenEnd": "19:50"
-        }
-      ]
-    },
-    {
-      "id": "td-KPotomodachi4",
-      "title": "きゅんぱに！主催2マンライブ『きゅんぱに！のお���もだちづくり』",
-      "date": "2026-12-14",
-      "venue": "BUZZ LIVE 赤坂",
-      "openTime": "18:30",
-      "startTime": "18:45",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/KPotomodachi4",
-      "site": "TicketDive",
-      "performers": [
-        "Charmpal Link",
-        "きゅんぱに！"
-      ],
-      "notes": "TicketDive連携 (きゅんぱに！)",
-      "schedules": [
-        {
-          "groupId": "grp-1792826937667",
-          "liveStart": "19:10",
-          "liveEnd": "19:35",
-          "tokutenStart": "20:15",
-          "tokutenEnd": "21:30"
-        }
-      ]
-    },
-    {
-      "id": "td-iLiVE1215",
-      "title": "iLiVE! TOUR OSAKA",
-      "date": "2026-12-15",
-      "venue": "Zepp Namba",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/iLiVE1215",
-      "site": "TicketDive",
-      "performers": [
-        "POLARIS",
-        "iLiFE!",
-        "ナナコロビヤオキ",
-        "iON!",
-        "iMiN!",
-        "AdamLilith",
-        "ドレスコード",
-        "TENRIN",
-        "ヒロインズ研究生大阪",
-        "ワッツ◎さーくる",
-        "グットクルー",
-        "W.ダブ���ヴィー",
-        "おちゃメンタル☆パーティー",
-        "Morpho",
-        "SO.ON project OSAKA",
-        "meluQ",
-        "Cute Robin",
-        "W.ダブルヴィー"
-      ],
-      "notes": "TicketDive連携 (グットクルー)",
-      "schedules": [
-        {
-          "groupId": "grp-1796882175546",
-          "liveStart": "17:20",
-          "liveEnd": "17:40",
-          "tokutenStart": "17:50",
-          "tokutenEnd": "18:50"
-        }
-      ]
-    },
-    {
-      "id": "td-1215_IDOLSCENE",
-      "title": "IDOL SCENE",
-      "date": "2026-12-15",
-      "venue": "渋谷Ring",
-      "openTime": "16:00",
-      "startTime": "16:20",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/1215_IDOLSCENE",
-      "site": "TicketDive",
-      "performers": [
-        "ai*ai",
-        "あいすなっつ",
-        "IWI!",
-        "あ！恋見つけちゃいました...♡",
-        "甘いものには毒がある。",
-        "恋に落ちる確率は限りなく低いが0じゃない",
-        "スプスラッシュ",
-        "てんしめし！",
-        "New Crown",
-        "はぐっと！",
-        "Falench.",
-        "ゆにきゅーと"
-      ],
-      "notes": "TicketDive連携 (Falench.)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-tgg__1216",
-      "title": "12/16(水) TOKYO GIRLS GIRLS extra!!",
-      "date": "2026-12-16",
-      "venue": "APEXIA",
-      "openTime": "11:15",
-      "startTime": "11:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/tgg__1216",
-      "site": "TicketDive",
-      "performers": [
-        "アキシブproject",
-        "amini",
-        "RiNCENT♯",
-        "DREAMING MONSTER",
-        "PIAGRIM",
-        "KAMAITACI",
-        "ルルネージュ",
-        "MyDresscode",
-        "Melty BeaR",
-        "iCON!",
-        "踊れ！神風",
-        "トウトイナ。",
-        "ハレとハレ！",
-        "ParaLulu",
-        "My Starry Diary",
-        "PiRiRi",
-        "スターリットストーリー",
-        "アオノシグナル",
-        "WASURENA",
-        "mahoroba",
-        "Bibbidi Chu",
-        "君と青",
-        "GIRLS GIRLS IDOL PROJECT",
-        "DEAR KISS"
-      ],
-      "notes": "TicketDive連携 (アオノシグナル)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289423712",
-          "liveStart": "15:55",
-          "liveEnd": "16:15",
-          "tokutenStart": "16:25",
-          "tokutenEnd": "17:35"
-        }
-      ]
-    },
-    {
-      "id": "td-chulamatyuri_1216",
-      "title": "12/16(水) ちゅらまちゅり",
-      "date": "2026-12-16",
-      "venue": "ステラボール",
-      "openTime": "12:00",
-      "startTime": "12:45",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/chulamatyuri_1216",
-      "site": "TicketDive",
-      "performers": [
-        "chuLa",
-        "AOAO",
-        "Appare!",
-        "Devil ANTHEM.",
-        "ドラマチックレコード",
-        "NANIMONO",
-        "なみだ色の消しごむ",
-        "hakanai",
-        "ハルニシオン",
-        "FES☆TIVE",
-        "フルコース",
-        "Merry BAD TUNE.",
-        "夜光性アミューズ",
-        "yosugala",
-        "AKANECLUB.",
-        "STAiNY",
-        "Tohkei",
-        "RAViDAVi",
-        "アイテムはてるてるのみ"
-      ],
-      "notes": "TicketDive連携 (アイテムはてるてるのみ)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289628663",
-          "liveStart": "12:45",
-          "liveEnd": "13:00",
-          "tokutenStart": "13:15",
-          "tokutenEnd": "14:20"
-        }
-      ]
-    },
-    {
-      "id": "td-lovepot20261217free",
-      "title": "LOVE POT Free!!",
-      "date": "2026-12-17",
-      "venue": "アキバステラキューブ",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/lovepot20261217free",
-      "site": "TicketDive",
-      "performers": [
-        "melnoir",
-        "&CUTE",
-        "アオノシグナル",
-        "めろでぃーぷれいす",
-        "マイノリティアラート",
-        "Bibbidi Chu",
-        "caSTORY研究生",
-        "わくめる！",
-        "MATE×MATE!",
-        "FLORERISA",
-        "&amp;CUTE"
-      ],
-      "notes": "TicketDive連携 (アオノシグナル)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289423712",
-          "liveStart": "19:25",
-          "liveEnd": "19:45",
-          "tokutenStart": "19:50",
-          "tokutenEnd": "20:50"
-        }
-      ]
-    },
-    {
-      "id": "td-LUMINOUS_1217",
-      "title": "LUMINOUS",
-      "date": "2026-12-17",
-      "venue": "アメリカ村DROP",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/LUMINOUS_1217",
-      "site": "TicketDive",
-      "performers": [
-        "POLARIS",
-        "グットクルー"
-      ],
-      "notes": "TicketDive連携 (グットクルー)",
-      "schedules": [
-        {
-          "groupId": "grp-1796882175546",
-          "liveStart": "19:30",
-          "liveEnd": "20:05",
-          "tokutenStart": "20:45",
-          "tokutenEnd": "22:00"
-        }
-      ]
-    },
-    {
-      "id": "lp-aoharu1st-brave",
-      "title": "アオハルブレイブ1STワンマン 『僕らがBRAVE』",
-      "date": "2026-12-17",
-      "venue": "のイベントを検索",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://livepocket.jp/e/aoharu1st-brave",
-      "site": "LivePocket",
-      "performers": [
-        "アオハルブレイブ"
-      ],
-      "notes": "LivePocket連携 (アオハルブレイブ)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289697131",
-          "liveStart": "19:00",
-          "liveEnd": "20:30",
-          "tokutenStart": "20:30",
-          "tokutenEnd": "22:00"
-        }
-      ]
-    },
-    {
-      "id": "td-yokofes_1217",
-      "title": "横Fes-ヨコフェス-SOLO-",
-      "date": "2026-12-17",
-      "venue": "中野坂上S.U.B",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/yokofes_1217",
-      "site": "TicketDive",
-      "performers": [
-        "小鈴いぬ（きゅんぱに！）",
-        "赤城ひめか（きゅんぱに！）",
-        "胡桃なな（踊れ！神風）",
-        "愛園みぃさ（踊れ！神風）",
-        "芦谷凜（My Starry Diary)",
-        "満乃愛琉(My Starry Diary)",
-        "丸々穂野々（ぶっとび！パンデミック）",
-        "有坂香里奈（めいどinみんな！）",
-        "涼乃みほ（TERIOS）",
-        "九りこ（TERIOS）",
-        "芹沢ゆの(ステラリオン)"
-      ],
-      "notes": "TicketDive連携 (きゅんぱに！)",
-      "schedules": [
-        {
-          "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
     {
       "id": "paylove-1816",
       "title": "無銭ぷろじぇくと!! vol.124",
@@ -1093,10 +681,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "16:40",
-          "liveEnd": "17:00",
-          "tokutenStart": "17:20",
-          "tokutenEnd": "18:20"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1357,10 +945,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "20:10",
-          "liveEnd": "20:30",
-          "tokutenStart": "21:30",
-          "tokutenEnd": "22:30"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1550,18 +1138,18 @@
       "notes": "TicketDive連携 (アオハルブレイブ, きゅんぱに！)",
       "schedules": [
         {
-          "groupId": "grp-1792289697131",
-          "liveStart": "14:00",
-          "liveEnd": "14:20",
-          "tokutenStart": "14:25",
-          "tokutenEnd": "15:25"
-        },
-        {
           "groupId": "grp-1792826937667",
           "liveStart": "13:40",
           "liveEnd": "14:00",
           "tokutenStart": "14:05",
           "tokutenEnd": "15:05"
+        },
+        {
+          "groupId": "grp-1792289697131",
+          "liveStart": "14:00",
+          "liveEnd": "14:20",
+          "tokutenStart": "14:25",
+          "tokutenEnd": "15:25"
         }
       ]
     },
@@ -1832,17 +1420,17 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "14:35",
-          "liveEnd": "14:55",
-          "tokutenStart": "16:00",
-          "tokutenEnd": "17:00"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         },
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "11:05",
-          "liveEnd": "11:25",
-          "tokutenStart": "11:40",
-          "tokutenEnd": "12:40"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1892,10 +1480,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "20:05",
-          "liveEnd": "20:30",
-          "tokutenStart": "20:30",
-          "tokutenEnd": "21:30"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -2063,10 +1651,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "12:30",
-          "liveEnd": "13:00",
-          "tokutenStart": "13:40",
-          "tokutenEnd": "14:50"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -2154,10 +1742,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "15:30",
-          "liveEnd": "16:30",
-          "tokutenStart": "16:30",
-          "tokutenEnd": "18:30"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -2266,11 +1854,11 @@
         "星合いのライラック",
         "ポジティブモンスター",
         "マイノリティアラート",
-        "魔訶不思議変革��-デスデス-",
+        "魔訶不思議変革者-デスデス-",
         "マジカル",
         "パンチライン",
         "miao",
-        "メモワ���ルパルファム",
+        "メモワールパルファム",
         "MELYUME",
         "MORE*",
         "Lanan",
