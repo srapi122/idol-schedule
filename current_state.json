@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/19 8:33:29",
+  "syncedAt": "2026/12/19 8:53:50",
   "lastAction": "イベント更新",
   "totalGroups": 12,
-  "totalEvents": 72,
+  "totalEvents": 88,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -202,7 +202,18 @@
         "めろばぐ",
         "Lumiétoile",
         "Remi Belle",
-        "ノベルノア"
+        "ノベルノア",
+        "】I",
+        "会場名で検索",
+        "理由の如何を問��ず",
+        "取替",
+        "変更",
+        "キャンセルはお受けできません。ただし",
+        "抽選申込は抽選受付期間中のみキャンセルが可能です。  購入時",
+        "発券方法は申込完了後に変更することはできません。  公演によっては",
+        "先着販売の代金の支払いが完了した時点もしくは抽選���結果当選し",
+        "動作保証環境の端末をご持参いただき",
+        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
       ],
       "notes": "TicketDive連携 (Falench.)",
       "schedules": [
@@ -243,7 +254,26 @@
         "僕が見たかった青空",
         "LIT MOON",
         "ReFLiA",
-        "@onefive"
+        "@onefive",
+        "マジカル",
+        "パンチライン",
+        "1名のみ有効です。     　小学生以下無料(保護者同伴に限る)但し",
+        "保護者同伴に限ります。",
+        "営利目的の転売禁止",
+        "開催当日",
+        "当イベントではBOT（ボット）などのツールを使用しての不正購入を禁止しています。なお",
+        "不正購入が１枚でも発覚した場合は",
+        "お持ちの権利は全て無効となり",
+        "モッシュ",
+        "ダイブ",
+        "リフト等のお客様同士が密着する行為の禁止。",
+        "会場設備を利用してのジャンプやその他",
+        "主催者側の判断で危険行為とみなした場合",
+        "観覧エリアより退場して頂きます。",
+        "後から来られる",
+        "同行者の場所取りも禁止とさせて頂きます。",
+        "場内での撮影",
+        "録音"
       ],
       "notes": "LivePocket連携 (びっくえんじぇる)",
       "schedules": [
@@ -253,6 +283,84 @@
           "liveEnd": "15:10",
           "tokutenStart": "16:10",
           "tokutenEnd": "17:40"
+        }
+      ]
+    },
+    {
+      "id": "tiget-546276",
+      "title": "「ZEST SUPER LIVE」AKIBA電気街☆モーニングオンエア編",
+      "date": "2026-12-19",
+      "venue": "秋葉原ZEST",
+      "openTime": "09:15",
+      "startTime": "09:30",
+      "status": "considering",
+      "url": "https://tiget.net/events/546276",
+      "site": "TIGET",
+      "performers": [
+        "メノニューイヤー",
+        "キプリスモルホォ",
+        "HEAVENLY",
+        "KATA☆CHU",
+        "KATACOTO＊BANK",
+        "SHINKA↑",
+        "ルシフェルの園。",
+        "ATARAYO",
+        "chocolat d",
+        "が変更になる場合がございます。",
+        "変更になった場合におきましても",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TIGET連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-539818",
+      "title": "mini TIF vol.123,124「X&#39;mas Special!!」 (Day1)",
+      "date": "2026-12-19",
+      "venue": "GARDEN新木場FACTORY ■公演概要",
+      "openTime": "10:00",
+      "startTime": "10:30",
+      "status": "considering",
+      "url": "https://tiget.net/events/539818",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "情報をはじめ",
+        "内容",
+        "キャンセル等）につきましてはお答えできかねますので",
+        "ご注意ください。  お問い合わせページ： https:",
+        "lp.tiget.net",
+        "000 円 (+当日1D別途必要)",
+        "アイテムはてるてるのみ"
+      ],
+      "notes": "TIGET連携 (アイテムはてるてるのみ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -295,7 +403,10 @@
         "LumiDay",
         "LUMINOUS PARADE",
         "LEVEL7",
-        "れんてつ"
+        "れんてつ",
+        "会場名で検索",
+        "a class=",
+        "Name__QVRvS"
       ],
       "notes": "TicketDive連携 (アオハルブレイブ)",
       "schedules": [
@@ -353,7 +464,12 @@
         "8ANGEL",
         "8DOLL",
         "SKYZ候補生",
-        "SK"
+        "SK",
+        "会場名で検索",
+        "span",
+        "VS3iJiwDBBw5yOpFHVh9",
+        "辞退･出演メンバーの変更等含む)",
+        "情報をご確認の上お申込下さい。"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
@@ -377,7 +493,8 @@
       "url": "https://ticketdive.com/event/satono_birthday_1219",
       "site": "TicketDive",
       "performers": [
-        "ネクスタリア"
+        "ネクスタリア",
+        "会場名で検索"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
@@ -406,7 +523,11 @@
         "アイテムはてるてるのみ",
         "彗星♩dropTune°",
         "Cent Heaven",
-        "eN"
+        "eN",
+        "会場名で検索",
+        "12",
+        "07(月) 19:00 〜  2026",
+        "000   前方エリア"
       ],
       "notes": "TicketDive連携 (アイテムはてるてるのみ)",
       "schedules": [
@@ -430,7 +551,13 @@
       "url": "https://ticketdive.com/event/MAObirth2026",
       "site": "TicketDive",
       "performers": [
-        "グットクルー"
+        "グットクルー",
+        "会場名で検索",
+        "11",
+        "19(木) 21:00 〜  2026",
+        "12",
+        "19(土) 13:30          前売  ¥ 2",
+        "500   整理番号順踏み台OKエリア→前売→女性→当日"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -440,6 +567,41 @@
           "liveEnd": "14:30",
           "tokutenStart": "14:40",
           "tokutenEnd": "17:10"
+        }
+      ]
+    },
+    {
+      "id": "tiget-546376",
+      "title": "「ZEST SUPER LIVE」いつだって青い春。佐倉 ゆるか��誕祭",
+      "date": "2026-12-19",
+      "venue": "秋葉原ZEST",
+      "openTime": "16:00",
+      "startTime": "16:15",
+      "status": "considering",
+      "url": "https://tiget.net/events/546376",
+      "site": "TIGET",
+      "performers": [
+        "いつだって青い春。",
+        "ヴィランの掟",
+        "メノニューイヤー",
+        "みらくる⋆☽ふぉーぜ零-ZERO-",
+        "キプリスモルホォ",
+        "KATA☆CHU",
+        "KATACOTO＊BANK",
+        "SHINKA↑",
+        "chocolat d",
+        "が変更になる場合がございます。",
+        "変更になった場合におきましても",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TIGET連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -454,7 +616,14 @@
       "url": "https://ticketdive.com/event/AN5XrItiRBCvsBk9bKNd",
       "site": "TicketDive",
       "performers": [
-        "アオノシグナル"
+        "アオノシグナル",
+        "会場名で検索",
+        "11",
+        "29(日) 21:00 〜  2026",
+        "12",
+        "購入後",
+        "000     枚数   売り切れ      日向ことり  ¥ 12",
+        "000     枚数    選択する  1       奥村ゆう span class="
       ],
       "notes": "TicketDive連携 (アオノシグナル)",
       "schedules": [
@@ -510,7 +679,18 @@
         "Rea Lis",
         "UP DANCE Lily -Team B-",
         "UP DANCE Lily -Team A-",
-        "eN"
+        "eN",
+        "会場名で検索",
+        "a class=",
+        "Name__QVRvS",
+        "追加により当初の予定から開場",
+        "開演時刻が変更となっております",
+        "アイマイ!",
+        "sasanqua(船橋)",
+        "てんしめし!",
+        "めいどinみんな!",
+        "UPDANCE Lily -TeamA-",
+        "UPDANCE Lily -TeamB-"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
@@ -520,6 +700,93 @@
           "liveEnd": "16:55",
           "tokutenStart": "17:05",
           "tokutenEnd": "18:05"
+        }
+      ]
+    },
+    {
+      "id": "tiget-546873",
+      "title": "「Galaxy SUPER LIVE」AKIBA電気街☆銀河アーケード編",
+      "date": "2026-12-20",
+      "venue": "秋葉原Galaxy",
+      "openTime": "10:00",
+      "startTime": "10:15",
+      "status": "considering",
+      "url": "https://tiget.net/events/546873",
+      "site": "TIGET",
+      "performers": [
+        "GANGDEMIC",
+        "アイスクリーム夢少女",
+        "いつかのネバーランド",
+        "終幕劇場",
+        "傾奇隊",
+        "KATA☆CHU",
+        "KATACOTO＊BANK",
+        "SHINKA↑",
+        "終末のアンセム",
+        "INSRiA",
+        "Try me",
+        "Krays",
+        "LUMINOUSPARADE",
+        "Lapis Horizon",
+        "Croire Grato-クログラ-",
+        "Lily",
+        "GangDemic",
+        "krays",
+        "が変更になる場合がございます。",
+        "変更になった場合におきましても",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TIGET連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-539818-2026-12-20",
+      "title": "mini TIF vol.123,124「X&#39;mas Special!!」 (Day2)",
+      "date": "2026-12-20",
+      "venue": "GARDEN新木場FACTORY ■公演概要",
+      "openTime": "10:00",
+      "startTime": "10:30",
+      "status": "considering",
+      "url": "https://tiget.net/events/539818",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "情報をはじめ",
+        "内容",
+        "キャンセル等）につきましてはお答えできかねますので",
+        "ご注意ください。  お問い合わせページ： https:",
+        "lp.tiget.net",
+        "000 円 (+当日1D別途必要)",
+        "アイテムはてるてるのみ"
+      ],
+      "notes": "TIGET連携 (アイテムはてるてるのみ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -536,7 +803,12 @@
       "performers": [
         "Lunaria",
         "you-show",
-        "きゅんぱに！"
+        "きゅんぱに！",
+        "会場名で検索",
+        "11",
+        "06(金) 22:30 〜  2026",
+        "12",
+        "1ドリンク別"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
@@ -588,7 +860,14 @@
         "ЯiM:MiR",
         "LOOPARADE",
         "W.ダブルヴィー",
-        "ワッツ◎さーくる"
+        "ワッツ◎さーくる",
+        "会場名で検索",
+        "a class=",
+        "Name__QVRvS",
+        "スイモアマイモン!",
+        "BUGTTE!!",
+        "Fille mimi",
+        "POLARiS"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -634,7 +913,8 @@
         "HEROINES SCHOOL C1",
         "FLORERISA",
         "&amp;CUTE",
-        "PiRiRi"
+        "PiRiRi",
+        "会場名で検索"
       ],
       "notes": "TicketDive連携 (Falench., アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
@@ -675,7 +955,13 @@
         "ラプラス",
         "ゆるっと革命団",
         "純真アムレット",
-        "RURU:MERRY"
+        "RURU:MERRY",
+        "会場名で検索",
+        "11",
+        "13(金) 21:00 〜  2026",
+        "12",
+        "1ドリンク別",
+        "都合によるキャンセルの場合"
       ],
       "notes": "TicketDive連携 (ゆるっと革命団)",
       "schedules": [
@@ -702,7 +988,12 @@
         "ラビットビット",
         "iCON!",
         "Falench.",
-        "Aproof"
+        "Aproof",
+        "会場名で検索",
+        "12",
+        "08(火) 20:00 〜  2026",
+        "1ドリンク別",
+        "都合によるキャンセルの場合"
       ],
       "notes": "TicketDive連携 (Falench.)",
       "schedules": [
@@ -740,6 +1031,52 @@
       ]
     },
     {
+      "id": "tiget-546896",
+      "title": "「Galaxy SUPER LIVE」AILOS NAO生誕祭",
+      "date": "2026-12-20",
+      "venue": "秋葉原Galaxy",
+      "openTime": "15:45",
+      "startTime": "16:00",
+      "status": "considering",
+      "url": "https://tiget.net/events/546896",
+      "site": "TIGET",
+      "performers": [
+        "AILOS",
+        "re:INCARNATION",
+        "KATA☆CHU",
+        "KATACOTO＊BANK",
+        "SHINKA↑",
+        "Maison*Lily",
+        "甘いものには毒がある。",
+        "マイナーガール",
+        "Sepiacode",
+        "Meteorite of the huge ICE",
+        "Margaret",
+        "ミヤコワスレ",
+        "CURE RiS",
+        "ATARAYO",
+        "Clapotis",
+        "レプスルプス",
+        "てんしろっ！",
+        "桜かれん",
+        "Re:INCARNATION",
+        "真夜中イヴ",
+        "が変更になる場合がございます。",
+        "変更になった場合におきましても",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TIGET連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-oshi_can_28",
       "title": "推し色キャンバス vol.27",
       "date": "2026-12-20",
@@ -761,7 +1098,20 @@
         "ふわり",
         "you",
         "17",
-        "ミスティア！"
+        "ミスティア！",
+        "会場名で検索",
+        "12",
+        "16(水) 22:00 〜  2026",
+        "購入後",
+        "理由の如何を問わず",
+        "取替",
+        "変更",
+        "キャンセルはお受けできません。ただし",
+        "抽選申込は抽選受付期間中のみキャンセルが可能です。  購入時",
+        "発券方法は申込完了後に変更することはできません。  公演によっては",
+        "先着販売の代金の支払いが完了した時点もしくは抽選の結果当選し",
+        "動作保証環境の端末をご持参いただき",
+        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
@@ -808,7 +1158,19 @@
         "Bright Charm",
         "アオノシグナル",
         "Endresst",
-        "Remi Belle"
+        "Remi Belle",
+        "会場名で検索",
+        "a class=",
+        "gU2KOauFeJBc0Cgw0W9g",
+        "理由の如何を問わず",
+        "取替",
+        "変更",
+        "キャンセルはお受けできません。ただし",
+        "抽選申込は抽選受付期間中のみキャンセルが可能です。  購入時",
+        "発券方法は申込完了後に変更することはできません。  公演によっては",
+        "先着販売の代金の支払いが完了した時点もしくは抽選の結果当選し",
+        "動作保証環境の端末をご持参いただき",
+        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
       ],
       "notes": "TicketDive連携 (アオノシグナル)",
       "schedules": [
@@ -836,7 +1198,8 @@
         "月とソーダ(日野はなな",
         "高橋ゆうか)  ▼OPEN 17:50",
         "START 18:00  ▼料金：優先3000円",
-        "通常2000円"
+        "通常2000円",
+        "START 18:00  ▼"
       ],
       "notes": "LivePocket連携 (アイテムはてるてるのみ)",
       "schedules": [
@@ -872,7 +1235,22 @@
         "LOVE CHANT",
         "AMUTA",
         "Malcolm Mask McLaren",
-        "ParaLulu"
+        "ParaLulu",
+        "会場名で検索",
+        "アーティストのキャンセル",
+        "変更",
+        "また公演の途中終了の場合も",
+        "は一切の責任を負いません",
+        "は予告無く変更する場合がございます",
+        "理由の如何を問わず",
+        "取替",
+        "キャンセルはお受けできません。ただし",
+        "抽選申込は抽選受付期間中のみキャンセルが可能です。  購入時",
+        "発券方法は申込完了後に変更することはできません。  公演によっては",
+        "先着販売の代金の支払いが完了した時点もしくは抽選の結果当選し",
+        "権利が確定した時点で発券開始されます。指定席チ���ットの場合",
+        "動作保証環境の端末をご持参いただき",
+        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
@@ -896,7 +1274,15 @@
       "url": "https://ticketdive.com/event/2026eri",
       "site": "TicketDive",
       "performers": [
-        "びっくえんじぇる"
+        "びっくえんじぇる",
+        "会場名で検索",
+        "12",
+        "14(月) 21:00 〜  2026",
+        "デビットカード",
+        "11",
+        "02(月) 21:00 〜 span class=",
+        "いたします！",
+        "となります。"
       ],
       "notes": "TicketDive連携 (びっくえんじぇる)",
       "schedules": [
@@ -920,7 +1306,15 @@
       "url": "https://ticketdive.com/event/umtUqrAJpNXIHKjdNpGP",
       "site": "TicketDive",
       "performers": [
-        "アオノシグナル"
+        "アオノシグナル",
+        "会場名で検索",
+        "12",
+        "01(火) 21:00 〜  2026",
+        "000   集合写メ付き",
+        "1ドリンク別",
+        "デビットカード",
+        "プリペイドカード   クレジットカードをお持ちでない方も",
+        "メンバーおよびタイムテーブルには変更が出る場合がございます。出演変更"
       ],
       "notes": "TicketDive連携 (アオノシグナル)",
       "schedules": [
@@ -974,12 +1368,58 @@
         "ハレとハレ！",
         "Bibbidi Chu",
         "笑う門には福来る",
-        "Cherie！"
+        "Cherie！",
+        "ネコプラpixx.",
+        "Poppin’ Parade",
+        "FLORERISA",
+        "LAST PiECE",
+        "Varia Noise.",
+        "はぐっと！",
+        "ミライズ",
+        "-天架-",
+        "MOMENT COLLECTION",
+        "Re:IDOL",
+        "Remi Belle",
+        "恋に落ちる確率は限りなく低いが0じゃない",
+        "MiX BeRRY",
+        "ぶっとび！パンデミック",
+        "Ange☆Reve",
+        "ArcanaCharm",
+        "LiVREAL",
+        "spiralia",
+        "iCONiQ",
+        "SUPER JYAPON",
+        "Falench.",
+        "アイテムはてるてるのみ",
+        "フィルフェリーチェ     ▼備考  前方①APEXIA  前方②WALLY",
+        "Zirco Tokyo",
+        "DHNoA"
       ],
-      "notes": "LivePocket連携 (アオノシグナル)",
+      "notes": "LivePocket連携 (アオノシグナル, Falench., アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
         {
           "groupId": "grp-1792289423712",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289674377",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -999,7 +1439,14 @@
       "site": "TicketDive",
       "performers": [
         "グットクルー",
-        "小林ファンキ風格"
+        "小林ファンキ風格",
+        "会場名で検索",
+        "12",
+        "01(火) 18:00 〜  2026",
+        "22(火) 19:00          前売  ¥ 2",
+        "500   ドリンク代別",
+        "神戸",
+        "によるリアルタイムセッション"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -1025,7 +1472,14 @@
       "performers": [
         "グットクルー",
         "小林ファンキ風格",
-        "小林 佳"
+        "小林 佳",
+        "会場名で検索",
+        "12",
+        "01(火) 18:00 〜  2026",
+        "自由席",
+        "によるリアルタイムセッションを予定。",
+        "によるリアルタイムセッション",
+        "グットクルーは神戸会場からリアルタイム中継にて出演いたします。"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -1053,12 +1507,54 @@
         "赤城ひめか（きゅんぱに！）",
         "泡音むぎ（きゅんぱに！）",
         "兎月ろあ（きゅんぱに！）",
-        "小鈴いぬ（きゅんぱに！）"
+        "小鈴いぬ（きゅんぱに！）",
+        "会場名で検索",
+        "12",
+        "10(木) 20:00 〜  2026",
+        "購入後",
+        "000     枚数    選択する  1        path fill=",
+        "までお問い合わせください。",
+        "きゅんぱに！"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
         {
           "groupId": "grp-1792826937667",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-548399",
+      "title": "グラヴィティ定期公演「重力祭」",
+      "date": "2026-12-24",
+      "venue": "パームス秋葉原店",
+      "openTime": "19:00",
+      "startTime": "19:00",
+      "status": "considering",
+      "url": "https://tiget.net/events/548399",
+      "site": "TIGET",
+      "performers": [
+        "ゆるっと革命団 純真アムレット RURU:MERRY ラプラス",
+        "お荷物",
+        "貴重品はお客様ご自身で管理いただき",
+        "盗難時は弊社は一切の責任を負いませんのでご了承下さい。",
+        "会場内でのトラブルや",
+        "お客様同士での怪我",
+        "破損時は弊社は一切の責任を負いませんのでご了承下さい。",
+        "ゆるっと革命団",
+        "純真アムレット",
+        "RURU:MERRY",
+        "ラプラス      2026年 12月 24日（木）",
+        "ラプラス"
+      ],
+      "notes": "TIGET連携 (ゆるっと革命団)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289752960",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1087,7 +1583,11 @@
         "LittleSignal",
         "BANKURUWASE!!",
         "ユイツムニ",
-        "月とソーダ"
+        "月とソーダ",
+        "会場名で検索",
+        "12",
+        "17(木) 23:00 〜  2026",
+        "24(木) 19:50          前売券  ¥ 500  span class="
       ],
       "notes": "TicketDive連携 (Falench., SUPER JYAPON)",
       "schedules": [
@@ -1100,6 +1600,49 @@
         },
         {
           "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-544112",
+      "title": "GIRLS BE AMBITIOUS!  vol.10 Xmas SP",
+      "date": "2026-12-25",
+      "venue": "白金高輪SELENE STUDIO SELENE b2 セレネ GIRLS BE AMBITIOUS",
+      "openTime": "11:00",
+      "startTime": "11:30",
+      "status": "considering",
+      "url": "https://tiget.net/events/544112",
+      "site": "TIGET",
+      "performers": [
+        "スクリーンショットでの横流しなど",
+        "主催者が不正と判断した方法での購入が発覚した場合",
+        "お間違いのないようにご注意下さい。※払い戻しは公演中止の場合のみとなります。",
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "アイマイ！",
+        "レギュレーションに準ずります。",
+        "様にお願い申し上げます。",
+        "アオノシグナル"
+      ],
+      "notes": "TIGET連携 (アオノシグナル)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289423712",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1142,7 +1685,12 @@
         "ルートプリュフォール",
         "メモワールパルファム",
         "キミと青春をもっと",
-        "きゅんぱに！"
+        "きゅんぱに！",
+        "会場名で検索",
+        "a class=",
+        "GWlN6E9na83uClqmrUY8",
+        "の都合による返金対応などは一切応じられませんので",
+        "予めご了承ください。"
       ],
       "notes": "TicketDive連携 (きゅんぱに！, アオハルブレイブ)",
       "schedules": [
@@ -1197,7 +1745,10 @@
         "KATA☆CHU",
         "KATACOTO＊BANK",
         "BUNGEE GUM.",
-        "LAST PiECE"
+        "LAST PiECE",
+        "会場名で検索",
+        "Name__QVRvS",
+        "KATACOTO*BANK"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK, Falench., アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
@@ -1245,7 +1796,12 @@
         "グットクルー",
         "tune time capsule",
         "スイモアマイモン！",
-        "Merry Mellow"
+        "Merry Mellow",
+        "会場名で検索",
+        "12",
+        "14(月) 21:00 〜  2026",
+        "25(金) 19:10          前売  ¥ 2",
+        "500   D代別"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -1255,6 +1811,45 @@
           "liveEnd": "20:50",
           "tokutenStart": "21:00",
           "tokutenEnd": "22:10"
+        }
+      ]
+    },
+    {
+      "id": "tiget-542200",
+      "title": "UP-T FESTIVAL Xmas SP",
+      "date": "2026-12-26",
+      "venue": "白金高輪SELENE STUDIO SELENE b2 セレネ UP-T FESTIVAL Xmas",
+      "openTime": "09:50",
+      "startTime": "10:10",
+      "status": "considering",
+      "url": "https://tiget.net/events/542200",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "(敬称略",
+        "50音順)：",
+        "びっくえんじぇる"
+      ],
+      "notes": "TIGET連携 (びっくえんじぇる)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289806064",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1300,12 +1895,72 @@
         "らぶららら",
         "MOMENT COLLECTION",
         "めろばぐ",
-        "めろでぃーぷれいす"
+        "めろでぃーぷれいす",
+        "会場名で検索",
+        "Name__QVRvS",
+        "の都合による返金対応などは一切応じられませんので予めご了承ください。",
+        "（アイドル）や会場に迷惑をかけるような行為の禁止。"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
         {
           "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-546232",
+      "title": "あいどるたまし〜 Vol.6 ♡彼女がサンタになったら編♡",
+      "date": "2026-12-26",
+      "venue": "TwinBox GARAGE",
+      "openTime": "11:30",
+      "startTime": "12:00",
+      "status": "considering",
+      "url": "https://tiget.net/events/546232",
+      "site": "TIGET",
+      "performers": [
+        "#&lt;Performer:0x00007ff1ccefc458&gt;",
+        "#&lt;Performer:0x00007ff1ccefc318&gt;",
+        "#&lt;Performer:0x00007ff1ccefc228&gt;",
+        "#&lt;Performer:0x00007ff1ccefc138&gt;",
+        "#&lt;Performer:0x00007ff1cced3f58&gt;",
+        "#&lt;Performer:0x00007ff1cced3e68&gt;",
+        "#&lt;Performer:0x00007ff1cced3d78&gt;",
+        "#&lt;Performer:0x00007ff1cced3c88&gt;",
+        "#&lt;Performer:0x00007ff1cced3b98&gt;",
+        "#&lt;Performer:0x00007ff1cced3a80&gt;",
+        "#&lt;Performer:0x00007ff1cced3940&gt;",
+        "#&lt;Performer:0x00007ff1cced3850&gt;",
+        "#&lt;Performer:0x00007ff1cced3760&gt;",
+        "#&lt;Performer:0x00007ff1cced3670&gt;",
+        "#&lt;Performer:0x00007ff1cced3580&gt;",
+        "#&lt;Performer:0x00007ff1cced3490&gt;",
+        "びびっとキュート",
+        "おやすみセカイ",
+        "めろてぃっくちゃーむ",
+        "透明シンフォニア",
+        "白色の1ページ",
+        "とわる",
+        "アオハルブレイブ",
+        "露光時間",
+        "NO FRAME",
+        "KIRA:MINA",
+        "Lily",
+        "SUPER REPLiCA",
+        "虹色幻想曲〜プリズム",
+        "ファンタジア〜",
+        "ワガマき",
+        "シン忍者クライシ",
+        "返金はできません。"
+      ],
+      "notes": "TIGET連携 (アオハルブレイブ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289697131",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1327,7 +1982,15 @@
         "グットクルー",
         "fille mimi",
         "にぃよん！",
-        "caprice"
+        "caprice",
+        "会場名��検索",
+        "12",
+        "03(木) 20:00 〜  2026",
+        "26(土) 10:00          (修正)一般先着  ¥ 2",
+        "1ドリンク別",
+        "デビットカード",
+        "プリペイドカード   クレジットカードをお持ちでない方も",
+        "Fille mimi"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -1370,7 +2033,11 @@
         "気まぐれモンスター",
         "キミと青春をもっと",
         "ぷれしゃす♡ぱーてぃー",
-        "Lumiétoile"
+        "Lumiétoile",
+        "会場名で検索",
+        "Lumiétoile           span class=",
+        "の都合による返金対応などは一切応じられませんので",
+        "予めご了承ください。"
       ],
       "notes": "TicketDive連携 (アオハルブレイブ)",
       "schedules": [
@@ -1429,7 +2096,12 @@
         "ツボミシンフォニー",
         "MELTIC°",
         "Prettical Reaction",
-        "Prettical Rea"
+        "Prettical Rea",
+        "会場名で検索",
+        "a class=",
+        "a5N7B7AvgAQP70apTqsm",
+        "辞退･出演メンバーの変更等含む)",
+        "情報をご確認の上お申込下さい。"
       ],
       "notes": "TicketDive連携 (ゆるっと革命団)",
       "schedules": [
@@ -1458,7 +2130,11 @@
         "W.ダブルヴィー",
         "NEO BREAK",
         "Qu♡Aly",
-        "Merry Mellow"
+        "Merry Mellow",
+        "会場名で検索",
+        "12",
+        "04(金) 22:00 〜  2026",
+        "1ドリンク別"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -1510,7 +2186,11 @@
         "Aproof",
         "ラビットビット",
         "アイテムはてるてるのみ",
-        "SUPER JYAPON"
+        "SUPER JYAPON",
+        "会場名で検索",
+        "12",
+        "19(土) 22:00 〜  2026",
+        "500   ドリンク代別          span class="
       ],
       "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
@@ -1558,7 +2238,8 @@
         "Cent Heaven",
         "Bibbidi Chu",
         "アタシノトリコ",
-        "KAIJU ON THE STAGE"
+        "KAIJU ON THE STAGE",
+        "会場名で検索"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル)",
       "schedules": [
@@ -1676,7 +2357,12 @@
       "url": "https://ticketdive.com/event/runa_birthday_1227",
       "site": "TicketDive",
       "performers": [
-        "ネクスタリア"
+        "ネクスタリア",
+        "会場名で検索",
+        "12",
+        "01(火) 21:00 〜  2026",
+        "000   (山本琉愛ソロブロマイド",
+        "特典会ファストパス付き）"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
@@ -1704,7 +2390,12 @@
         "赤城ひめか（きゅんぱに！）",
         "泡音むぎ（きゅんぱに！）",
         "兎月ろあ（きゅんぱに！）",
-        "小鈴いぬ（きゅんぱに！）"
+        "小鈴いぬ（きゅんぱに！）",
+        "会場名で検索",
+        "12",
+        "04(金) 20:00 〜  2026",
+        "デビットカード",
+        "きゅんぱに！"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
@@ -1750,7 +2441,10 @@
         "PURE ME",
         "Merry Mellow",
         "リボンのないぷれぜんと",
-        "まいどあり！"
+        "まいどあり！",
+        "会場名で検索",
+        "a class=",
+        "WercpE00jaGrtqDmrpGF"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -1774,7 +2468,14 @@
       "url": "https://ticketdive.com/event/thankyou2026",
       "site": "TicketDive",
       "performers": [
-        "びっくえんじぇる"
+        "びっくえんじぇる",
+        "会場名で検索",
+        "11",
+        "16(月) 21:00 〜  2026",
+        "12",
+        "デビットカード",
+        "ありがとうございました！！",
+        "となります。"
       ],
       "notes": "TicketDive連携 (びっくえんじぇる)",
       "schedules": [
@@ -1814,12 +2515,126 @@
         "ラストブルー",
         "ラフティア",
         "ポラリスマイル",
-        "RUN WiTH YOU"
+        "RUN WiTH YOU",
+        "会場名で検索"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
         {
           "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-546309",
+      "title": "12/29【DAY1】IDOL Treasure bottle LIVE 京王プラザホテル 年末特大スペシャル",
+      "date": "2026-12-29",
+      "venue": "京王プラザホテル IDOL Treasure bottle LIVE 京王プラザホテル 年末特大スペ",
+      "openTime": "10:10",
+      "startTime": "10:25",
+      "status": "considering",
+      "url": "https://tiget.net/events/546309",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "は一切の責任を負いません。※イベント会場内では",
+        "係員の指示に従っていただきますようお願いします。 ※会場までの交通費",
+        "お客様同士での怪我",
+        "破損時",
+        "係員の指示に従わないなど",
+        "迷惑行為を行ったと主催及び係員に判断された場合",
+        "皆様のご理解とご協力を",
+        "事情により遅れる事がございます。ご了承下さい。",
+        "グループ",
+        "グループの方針で",
+        "変更",
+        "キャンセル",
+        "は一切の責任を負いません。",
+        "ネクスタリア"
+      ],
+      "notes": "TIGET連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-536098",
+      "title": "良イ音シヲ！LEGEND SONGS 2026",
+      "date": "2026-12-29",
+      "venue": "KANDA SQUARE HALL 良イ音シヲ！LEGEND SONGS 2026",
+      "openTime": "14:00",
+      "startTime": "15:00",
+      "status": "considering",
+      "url": "https://tiget.net/events/536098",
+      "site": "TIGET",
+      "performers": [
+        "システム利用料220円",
+        "クレジットカード決済の場合",
+        "先行販売手数料として330円が別途発生いたします。",
+        "コンビニ決済の場合",
+        "1回のお申し込みにつきコンビニ決済手数料220円が発生します。",
+        "各券種お一人様1度までの申し込みとなります。",
+        "一般販売時",
+        "開催日の4日前になると",
+        "一般販売は先着販売となります。予定販売数に達し次第",
+        "随時売り切れとさせて頂きます。",
+        "当日",
+        "然るべき対応をさせていただきます。",
+        "天変地異",
+        "物販へのご参加は",
+        "物販の実施有無および詳細につきましては",
+        "各アーティストからのご案内をお待ちください。）",
+        "イベントなど開始時間",
+        "終了時間が変更になる可能性もございますので",
+        "予めご了承ください。",
+        "お荷物",
+        "会場内でのトラブルや",
+        "お客様同士での怪我",
+        "破損時は弊社は一切の責任を負いませんのでご了承下さい。",
+        "泥酔状態のお客様はご参加をお断りさせていただく場合がございます。",
+        "会場へは危険物(刃物類や人体を傷つける恐れのあるもの)の持込み禁止。",
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "●さよならステイチューン",
+        "びっくえんじぇる"
+      ],
+      "notes": "TIGET連携 (びっくえんじぇる)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289806064",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1842,7 +2657,13 @@
         "メリーパレード",
         "LってなんのLですか？",
         "Sophià la Mode",
-        "星合いのライラック"
+        "星合いのライラック",
+        "会場名で検索",
+        "12",
+        "10(木) 21:00 〜  2026",
+        "1ドリンク込み",
+        "Lって何のLですか？",
+        "星合のライラック"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
@@ -1902,7 +2723,19 @@
         "mahoroba",
         "KACHIDOKI",
         "ばたんキュン",
-        "昼夜逆転"
+        "昼夜逆転",
+        "会場名で検索",
+        "12",
+        "12(土) 20:00 〜  2026",
+        "理由の如何を問わず",
+        "取替",
+        "変更",
+        "キャンセルはお受けできません。ただし",
+        "抽選申込は抽選受付期間中のみキャンセルが可能です。  購入時",
+        "発券方法は申込完了後に変更することはできません。  公演によっては",
+        "先着販売の代金の支払いが完了した時点もしくは抽選の結果当選し",
+        "動作保証環境の端末をご持参いただき",
+        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
       ],
       "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
@@ -1935,7 +2768,11 @@
       "performers": [
         "ネコプラpixx.",
         "Falench.",
-        "SUPER JYAPON"
+        "SUPER JYAPON",
+        "会場名で検索",
+        "12",
+        "18(金) 22:00 〜  2026",
+        "500   ドリンク代別    枚数    選択する  1  2  3  4"
       ],
       "notes": "TicketDive連携 (Falench., SUPER JYAPON)",
       "schedules": [
@@ -1966,7 +2803,17 @@
       "url": "https://ticketdive.com/event/katabanoneman_reborninthesky1231",
       "site": "TicketDive",
       "performers": [
-        "KATACOTO＊BANK"
+        "KATACOTO＊BANK",
+        "会場名で検索",
+        "10",
+        "30(金) 23:00 〜  2026",
+        "12",
+        "000   限定Tシャツ",
+        "ファストパス3枚付き",
+        "000   ファストパス2枚付き",
+        "の出待ち",
+        "入り待ち行為はご遠慮ください。",
+        "KATACOTO*BANK"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK)",
       "schedules": [
@@ -1990,7 +2837,10 @@
       "url": "https://ticketdive.com/event/a1RaTYLnKGSgtLkHjwvm",
       "site": "TicketDive",
       "performers": [
-        "アオノシグナル"
+        "アオノシグナル",
+        "会場名で検索",
+        "6(日)pm19:00現在 ¥498",
+        "000達成"
       ],
       "notes": "TicketDive連携 (アオノシグナル)",
       "schedules": [
@@ -2016,7 +2866,15 @@
       "performers": [
         "アオノシグナル",
         "New Crown",
-        "mementoa"
+        "mementoa",
+        "会場名で検索",
+        "11",
+        "09(月) 20:30 〜  2027",
+        "01",
+        "デビットカード",
+        "タイムテーブルには変更",
+        "キャンセルが出る場合がございます。",
+        "変更"
       ],
       "notes": "TicketDive連携 (アオノシグナル)",
       "schedules": [
@@ -2051,7 +2909,7 @@
         "INSRiA",
         "エイアイカ",
         "おむすびコロコロ",
-        "思い出とプレゼント",
+        "思い出とプレゼ��ト",
         "蓋然性オルトイズム",
         "KissBee",
         "君と青",
@@ -2168,9 +3026,22 @@
         "LOVE IT",
         "&amp;CUTE",
         "eN",
-        "TEARS-ティア"
+        "TEARS-ティア",
+        "会場名で検索",
+        "a class=",
+        "Name__QVRvS",
+        "dnbZc0NQxjtolmy1Uhva",
+        "t5K49zpbZd09QGf4q63i",
+        "GWlN6E9na83uClqmrUY8",
+        "mo2s7Mo0oumi7wfUmFX3",
+        "gqQNt1aQ19ejuHMvd50P",
+        "(50音順)",
+        "Meltiadoll",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "は一切の責任を負いません。",
+        "KATACOTO*BANK"
       ],
-      "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON)",
+      "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, KATACOTO*BANK)",
       "schedules": [
         {
           "groupId": "grp-1792289326921",
@@ -2188,6 +3059,58 @@
         },
         {
           "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-545614",
+      "title": "アイドル道場-DAY2-",
+      "date": "2027-01-10",
+      "venue": "東急歌舞伎町タワーステージ",
+      "openTime": "",
+      "startTime": "10:00",
+      "status": "considering",
+      "url": "https://tiget.net/events/545614",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "のお知らせ",
+        "決定！",
+        "の方は",
+        "リストバンド交換ございません。",
+        "飲食物購入で座っての観覧可能です。)",
+        "*順不同",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "は一切の責任を負いません。",
+        "アオノシグナル"
+      ],
+      "notes": "TIGET連携 (アオノシグナル)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289423712",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -2215,7 +3138,12 @@
         "あもるてぃえ",
         "NielloPierrot-ニエロピエロ-",
         "Spiralia",
-        "iCONiQ"
+        "iCONiQ",
+        "会場名で検索",
+        "12",
+        "08(火) 21:00 〜  2027",
+        "01",
+        "500   1D    枚数  select c"
       ],
       "notes": "TicketDive連携 (アオハルブレイブ)",
       "schedules": [
@@ -2240,7 +3168,15 @@
       "site": "TicketDive",
       "performers": [
         "KATACOTO＊BANK",
-        "白雪せり"
+        "白雪せり",
+        "会場名で検索",
+        "12",
+        "14(月) 22:00 〜  2027",
+        "01",
+        "ゲスト：白雪せりさん",
+        "の出待ち",
+        "入り待ち行為はご遠慮ください。",
+        "KATACOTO*BANK"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK)",
       "schedules": [
@@ -2264,7 +3200,12 @@
       "url": "https://ticketdive.com/event/202701101stAnniversaryLIVEReprise",
       "site": "TicketDive",
       "performers": [
-        "ネクスタリア"
+        "ネクスタリア",
+        "会場名で検索",
+        "11",
+        "25(水) 20:00 〜  2027",
+        "01",
+        "1ドリンク別"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
@@ -2288,7 +3229,14 @@
       "url": "https://ticketdive.com/event/rea_happybirthday0110",
       "site": "TicketDive",
       "performers": [
-        "KATACOTO＊BANK"
+        "KATACOTO＊BANK",
+        "会場名で検索",
+        "12",
+        "14(月) 22:30 〜  2027",
+        "01",
+        "の出待ち",
+        "入り待ち行為はご遠慮ください。",
+        "KATACOTO*BANK"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK)",
       "schedules": [
@@ -2312,12 +3260,56 @@
       "url": "https://paylove.org/events/68D88F",
       "site": "PayLove",
       "performers": [
-        "I’Rink、Anluce♡Sugar、ARLEY×EARLY、夜とメルク、NO FRAME、SUGAR REPEAT、アオハルブレイブ、マイノリティアラート、AISTEAL、きゅんと♡大本命、アタシノトリコ、大スッキ♡新党!、あいどっぐる、サイレントフィルム、てんしろっ！、ArcanaCharm、IWI!、ブルーなままで、Jumping Kiss、SHINKA↑、るるぱにっく!!、青春のフロンティア、空想と妄想とキミの恋した世界、Re:♡、リルリボン、あ！恋見つけちゃいました...♡、参宮橋駅前女子、マリーメトロノーム*、ぽけっとファントム"
+        "I’Rink、Anluce♡Sugar、ARLEY×EARLY、夜とメルク、NO FRAME、SUGAR REPEAT、アオハルブレイブ、マイノリティアラート、AISTEAL、きゅんと♡大本命、アタシノトリコ、大スッキ♡新党!、あいどっぐる、サイレントフィルム、てんしろっ！、ArcanaCharm、IWI!、ブルーなままで、Jumping Kiss、SHINKA↑、るるぱにっく!!、青春のフロンティア、空想と妄想とキミの恋した世界、Re:♡、リルリボン、あ！恋見つけちゃいました...♡、参宮橋駅前女子、マリーメトロノーム*、ぽけっとファントム",
+        "アオハルブレイブ"
       ],
       "notes": "PayLove連携 (アオハルブレイブ)",
       "schedules": [
         {
           "groupId": "grp-1792289697131",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-545617",
+      "title": "アイドル道場-DAY3-",
+      "date": "2027-01-11",
+      "venue": "東急歌舞伎町タワーステージ",
+      "openTime": "",
+      "startTime": "10:00",
+      "status": "considering",
+      "url": "https://tiget.net/events/545617",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "の方は",
+        "リストバンド交換ございません。",
+        "飲食物購入で座っての観覧可能です。)",
+        "*順不同",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "は一切の責任を負いません。",
+        "ネクスタリア"
+      ],
+      "notes": "TIGET連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -2357,7 +3349,11 @@
         "POLARiS",
         "まいどあり！",
         "ЯiM:MiR",
-        "Lumi Prima"
+        "Lumi Prima",
+        "(五十音順)：あおぞらをキミに",
+        "CURE",
+        "の変更",
+        "公演が中止になる可能性があることを予めご了承ください。"
       ],
       "notes": "LivePocket連携 (グットクルー)",
       "schedules": [
@@ -2381,7 +3377,14 @@
       "url": "https://ticketdive.com/event/masaki2027",
       "site": "TicketDive",
       "performers": [
-        "びっくえんじぇる"
+        "びっくえんじぇる",
+        "会場名で検索",
+        "12",
+        "06(日) 21:00 〜  2027",
+        "01",
+        "デビットカード",
+        "いたします！",
+        "を予定しています。"
       ],
       "notes": "TicketDive連携 (びっくえんじぇる)",
       "schedules": [
@@ -2446,7 +3449,22 @@
       "site": "TicketDive",
       "performers": [
         "きゅんぱに！",
-        "BABBLY BUBBLY"
+        "BABBLY BUBBLY",
+        "会場名で検索",
+        "12",
+        "16(水) 20:00 〜  2027",
+        "01",
+        "000   前方エリア",
+        "ユニット写メ券",
+        "理由の如何を問わず",
+        "取替",
+        "変更",
+        "キャンセルはお受けできません。ただし",
+        "抽選申込は抽選受付期間中のみキャンセルが可能です。  購入時",
+        "発券方法は申込完了後に変更することはできません。  公演によっては",
+        "先着販売の代金の支払いが完了した時点もしくは抽選の結果当選し",
+        "動作保証環境の端末をご持参いただき",
+        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
@@ -2549,7 +3567,14 @@
         "Dozy+Doze",
         "HOLIDAYS",
         "Drug&amp;Drop",
-        "玉響stor"
+        "玉響stor",
+        "会場名で検索",
+        "a class=",
+        "Name__QVRvS",
+        "CsPqtpMyJK2PjIwgUgz8",
+        "SVhUjsu2hT5ThLGTGcuq",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "は一切の責任を負いません。"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル, ネクスタリア)",
       "schedules": [
@@ -2675,12 +3700,54 @@
         "One Last Bloom",
         "ANOSORA",
         "Mi",
-        "One Last Bloo"
+        "One Last Bloo",
+        "会場名で検索",
+        "span class=",
+        "Name__QVRvS",
+        "63zLAlu7BIxAU2jZQ5TF",
+        "MDI6NFZE86haFIqZXAi7",
+        "uFTuZdtKsw24wb60kXhC",
+        "アップアップガールズ（仮）",
+        "アップアップガールズ（２）",
+        "Mi’Line Hearts",
+        "オカシリゾート",
+        "&CUTE",
+        "amatsu.",
+        "ミスティア！",
+        "Aurora",
+        "ミライズ",
+        "8DOLL",
+        "瞬間シネマ",
+        "めろばぐ",
+        "TEARS-ティアーズ-",
+        "にとくり。",
+        "Sistersあにま",
+        "蓋然性オルトイズム",
+        "ルートプリュフォール",
+        "Claire♡Dolls",
+        "メモワールパルファム",
+        "ラストレイ",
+        "OLiDOL!",
+        "KATA☆CHU",
+        "KATACOTO＊BANK",
+        "SHINKA↑",
+        "BUNGEE GUM.",
+        "GIRLS GIRLS IDOL PROJECT",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "は一切の責任を負いません。",
+        "KATACOTO*BANK"
       ],
-      "notes": "TicketDive連携 (Falench.)",
+      "notes": "TicketDive連携 (Falench., KATACOTO*BANK)",
       "schedules": [
         {
           "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792288011098",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -2731,7 +3798,12 @@
         "LUNARISE",
         "きゅんぱに！",
         "Remi Belle",
-        "Lunaria"
+        "Lunaria",
+        "会場名で検索",
+        "a class=",
+        "Name__QVRvS",
+        "の都合による返金対応などは一切応じられませんので",
+        "予めご了承ください。"
       ],
       "notes": "TicketDive連携 (アオハルブレイブ, きゅんぱに！)",
       "schedules": [
@@ -2793,7 +3865,10 @@
         "めろでぃーぷれいす",
         "Re:♡",
         "リルリボン",
-        "LEVEL7"
+        "LEVEL7",
+        "会場名で検索",
+        "a class=",
+        "falench"
       ],
       "notes": "TicketDive連携 (Falench., アイテムはてるてるのみ, SUPER JYAPON, ネクスタリア)",
       "schedules": [
@@ -2843,12 +3918,59 @@
         "18:00  ▼料金：VIP15",
         "000円",
         "優先6000円",
-        "通常3000円"
+        "通常3000円",
+        "18:00  ▼",
+        "アイテムはてるてるのみ"
       ],
       "notes": "LivePocket連携 (アイテムはてるてるのみ)",
       "schedules": [
         {
           "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-547728",
+      "title": "オトハレFes！湊町Jack Special",
+      "date": "2027-01-23",
+      "venue": "なんばHatch／湊町リバープレイス 〜音が弾む・ココロ晴れる〜屋内×屋外 2会場サーキットイベント",
+      "openTime": "12:00",
+      "startTime": "12:40",
+      "status": "considering",
+      "url": "https://tiget.net/events/547728",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "の都合による返金対応などは一切応じられませんので",
+        "予めご了承ください",
+        "タイムテーブルには変更",
+        "キャンセルが出る場合がございます。",
+        "変更",
+        "はその後の責任は一切負いません。またそれらの行為によって第三者に対する事故",
+        "傷害等を起こされた場合",
+        "当事者間で問題を解決していただきます",
+        "グットクルー"
+      ],
+      "notes": "TIGET連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -2871,12 +3993,257 @@
         "赤城ひめか（きゅんぱに！）",
         "泡音むぎ（きゅんぱに！）",
         "兎月ろあ（きゅんぱに！）",
-        "小鈴いぬ（きゅんぱに！）"
+        "小鈴いぬ（きゅんぱに！）",
+        "会場名で検索",
+        "12",
+        "11(金) 23:00 〜  2027",
+        "01",
+        "前方エリア",
+        "写メ券",
+        "1ドリンク別",
+        "1ドリン",
+        "きゅんぱに！"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
         {
           "groupId": "grp-1792826937667",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-KP_0126",
+      "title": "1/26(火) KAWAII PARTY CIRCUIT DX",
+      "date": "2027-01-26",
+      "venue": "渋谷14会場",
+      "openTime": "",
+      "startTime": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/KP_0126",
+      "site": "TicketDive",
+      "performers": [
+        "衛星とカラテア",
+        "かすみ草とステラ",
+        "Task have Fun",
+        "ドラマチックレコード",
+        "NANIMONO",
+        "Palette Parade",
+        "@onefive",
+        "Onephony",
+        "THE ORCHESTRA TOKYO",
+        "君に",
+        "胸キュン。",
+        "最終未来少女",
+        "THE ENCORE",
+        "ジエメイ",
+        "Sweet Alley",
+        "透色ドロップ",
+        "Toi Toi Toi",
+        "HIBANA",
+        "MyDearDarlin",
+        "会場名で検索",
+        "2oL0UqSKYttFX04YPZ1E",
+        "Name__QVRvS",
+        "nUHGhkvzcXB2ZnxCxO5U",
+        "utakata-parties",
+        "oBrp6WgJf0D79WCuhs1u",
+        "UD1y3hS70LNBMy0lkU55",
+        "こみっきゅおん！",
+        "STAiNY",
+        "Tohkei",
+        "NEVER END ROLL",
+        "hakanai",
+        "Peel the Apple",
+        "HzMe",
+        "まねきケチャ",
+        "マリークラウン",
+        "myojou",
+        "#Mooove!",
+        "#よーよーよー",
+        "α＋",
+        "可憐なアイボリー",
+        "Kolokol",
+        "CiON",
+        "シンデレラ宣言！",
+        "びっくえんじぇる",
+        "ラナキュラ",
+        "ワガママなラストノート",
+        "煌めき☆アンフォレント",
+        "HelloYouth",
+        "ファーストプレイリスト",
+        "MAGICAL SPEC",
+        "山﨑夢羽",
+        "LinQ",
+        "RiNCENT♯",
+        "(ヒロインズ)",
+        "AIWO",
+        "AIBECK",
+        "アストレイル",
+        "アブソプ",
+        "EMPATHY",
+        "KAMAITACI",
+        "神様の言う通り",
+        "ギミック",
+        "クロノトリム",
+        "CODE:XIII",
+        "PSYCHOデリック",
+        "SiLENT←NOiSE",
+        "zanka",
+        "シュレーディンガーの犬",
+        "XINXIN",
+        "STARRY×NIGHT↗",
+        "SPRISE",
+        "セクト",
+        "ぜろから☆すた→と",
+        "diig",
+        "9DayzGlitchClubTokyo",
+        "ネロ",
+        "buGG",
+        "PIAGRIM",
+        "VILLAINS HOUSE",
+        "ベロティカ",
+        "マーキュロ",
+        "MADOROMI-マドロミ-",
+        "Malcolm Mask McLaren",
+        "Maison de Queen",
+        "メルクマールメルマール",
+        "YA",
+        "ideal peco",
+        "Aivery",
+        "碧の途中式",
+        "AZATOY",
+        "あたまのなかは8ビット⁉",
+        "ANOSORA",
+        "AMUTA",
+        "美味しい曖昧",
+        "COLOR of COLOR",
+        "君と見るそら",
+        "SUNNY PARADE",
+        "17秒前の瞬きに光",
+        "SEKAIE☆",
+        "絶対少女",
+        "太陽と踊れ月夜に唄え",
+        "CHEERiUM",
+        "ChumToto",
+        "強がりセンセーション",
+        "手羽先センセーション",
+        "テラテラ",
+        "点染テンセイ少女。",
+        "虜なるプレリュード",
+        "NEFRALISE",
+        "花いろは",
+        "Honey Devil",
+        "FULIT BOX",
+        "My_Stage",
+        "metarium",
+        "宵越しのアンサンブル",
+        "RAViDAVi",
+        "LIT MOON",
+        "ルージュブック",
+        "Root mimi",
+        "ルルネージュ",
+        "ワンダーウィード 天",
+        "アイマイ！",
+        "アップアップガールズ（仮）",
+        "アップアップガールズ（２）",
+        "アップアップガールズ（プロレス）",
+        "unFinale Tokyo",
+        "泡沫パーティーズ",
+        "KissBee",
+        "コングラッチェ",
+        "SAKURADOLL",
+        "JAPANARIZM",
+        "シャルロット",
+        "しろもん",
+        "SUPER JYAPON",
+        "すてねこキャッツ",
+        "SAISON",
+        "チルミチル",
+        "月とソーダ",
+        "TryVIl",
+        "虹色の飛行少女",
+        "ネコプラpixx",
+        "NORMiL",
+        "ハニースパイスRe.",
+        "Bunny La Crew",
+        "Falench.",
+        "Princess Bunny",
+        "BLUEGOATS",
+        "べるべっとセンテンス",
+        "ベンジャス！",
+        "MyDresscode",
+        "メイビーME",
+        "YumeLia",
+        "LilyS",
+        "ash",
+        "ROOKEY♡ROOKEYS",
+        "ワッツ◎さーくる",
+        "わんふぁす！",
+        "アオノシグナル",
+        "UNDO",
+        "&CUTE",
+        "UNBS(アンビス)",
+        "エイアイカ",
+        "éclatcia",
+        "美味しい贖罪",
+        "美味しい水玉",
+        "オカシリゾート",
+        "踊れ！神風",
+        "君とのシナリオ",
+        "幻色シアター",
+        "STARNOTE",
+        "スターリットストーリー",
+        "セツナ♾️レンサ",
+        "-天架-",
+        "Drug&Drop",
+        "NUAGE MIE",
+        "ネクスタリア",
+        "HAPPY CREATORS",
+        "P1QUE",
+        "PiRiRi",
+        "フィルフェリーチェ",
+        "フューチャーサイダー",
+        "FRESH CHARM",
+        "Poppin",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "は一切の責任を負いません。"
+      ],
+      "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, ネクスタリア, びっくえんじぇる)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289423712",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289806064",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -2923,7 +4290,18 @@
       "url": "https://ticketdive.com/event/kyunpani-1stAnniversary",
       "site": "TicketDive",
       "performers": [
-        "きゅんぱに！"
+        "きゅんぱに！",
+        "会場名で検索",
+        "09",
+        "05(土) 23:00 〜  2027",
+        "01",
+        "購入後",
+        "000   1周年限定Tシャツ",
+        "ライブフル定点映像",
+        "ワイドチェキ(全メンバーサイン付)",
+        "前方エリア",
+        "キャンセルやお客様都合による返金対応などは一切応じられませんので",
+        "予めご了承ください。"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
@@ -2948,7 +4326,8 @@
       "site": "LivePocket",
       "performers": [
         "Falench.     ▼備考",
-        "飲酒禁止"
+        "飲酒禁止",
+        "Falench."
       ],
       "notes": "LivePocket連携 (Falench.)",
       "schedules": [
