@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/18 20:31:11",
-  "lastAction": "タイテ補完 2026-12-18",
+  "syncedAt": "2026/12/19 8:33:29",
+  "lastAction": "イベント更新",
   "totalGroups": 12,
-  "totalEvents": 69,
+  "totalEvents": 72,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -708,10 +708,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "16:40",
-          "liveEnd": "17:00",
-          "tokutenStart": "17:20",
-          "tokutenEnd": "18:20"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -760,7 +760,8 @@
         "異国のルミナリア",
         "ふわり",
         "you",
-        "17"
+        "17",
+        "ミスティア！"
       ],
       "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
@@ -979,10 +980,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "20:10",
-          "liveEnd": "20:30",
-          "tokutenStart": "21:30",
-          "tokutenEnd": "22:30"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1194,37 +1195,39 @@
         "CAL&amp;RES",
         "なう♡すとれーじ",
         "KATA☆CHU",
-        "KATACOTO＊BANK"
+        "KATACOTO＊BANK",
+        "BUNGEE GUM.",
+        "LAST PiECE"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK, Falench., アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "14:00",
-          "liveEnd": "14:15",
-          "tokutenStart": "14:20",
-          "tokutenEnd": "15:20"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         },
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "18:05",
-          "liveEnd": "18:25",
-          "tokutenStart": "18:40",
-          "tokutenEnd": "19:40"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         },
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "17:25",
-          "liveEnd": "17:45",
-          "tokutenStart": "17:55",
-          "tokutenEnd": "18:55"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "15:00",
-          "liveEnd": "15:15",
-          "tokutenStart": "15:25",
-          "tokutenEnd": "16:25"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1303,10 +1306,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "16:25",
-          "liveEnd": "16:45",
-          "tokutenStart": "16:55",
-          "tokutenEnd": "17:55"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1423,7 +1426,10 @@
         "天使に恋してっ♡",
         "ポップキャスト",
         "キミとバグノイズ",
-        "ツボミシンフォニー"
+        "ツボミシンフォニー",
+        "MELTIC°",
+        "Prettical Reaction",
+        "Prettical Rea"
       ],
       "notes": "TicketDive連携 (ゆるっと革命団)",
       "schedules": [
@@ -1458,10 +1464,10 @@
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "19:30",
-          "liveEnd": "19:55",
-          "tokutenStart": "20:30",
-          "tokutenEnd": "21:30"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1483,6 +1489,40 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-sukofes-ChristmasAfterLive",
+      "title": "すこフェス クリスマスアフターライブ！",
+      "date": "2026-12-26",
+      "venue": "渋谷スターラウンジ",
+      "openTime": "",
+      "startTime": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/sukofes-ChristmasAfterLive",
+      "site": "TicketDive",
+      "performers": [
+        "Aproof",
+        "ラビットビット",
+        "アイテムはてるてるのみ",
+        "SUPER JYAPON"
+      ],
+      "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289674377",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1524,17 +1564,17 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "14:35",
-          "liveEnd": "14:55",
-          "tokutenStart": "16:00",
-          "tokutenEnd": "17:00"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         },
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "11:05",
-          "liveEnd": "11:25",
-          "tokutenStart": "11:40",
-          "tokutenEnd": "12:40"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1591,10 +1631,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "20:05",
-          "liveEnd": "20:30",
-          "tokutenStart": "20:30",
-          "tokutenEnd": "21:30"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1808,10 +1848,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "12:30",
-          "liveEnd": "13:00",
-          "tokutenStart": "13:40",
-          "tokutenEnd": "14:50"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1883,6 +1923,39 @@
       ]
     },
     {
+      "id": "td-cbZK7cr8abSj85",
+      "title": "年忘れ",
+      "date": "2026-12-30",
+      "venue": "渋谷VIDENT",
+      "openTime": "",
+      "startTime": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/cbZK7cr8abSj85",
+      "site": "TicketDive",
+      "performers": [
+        "ネコプラpixx.",
+        "Falench.",
+        "SUPER JYAPON"
+      ],
+      "notes": "TicketDive連携 (Falench., SUPER JYAPON)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-katabanoneman_reborninthesky1231",
       "title": "KATACOTO＊BANKワンマンライブ〜Reborn in the Sky〜",
       "date": "2026-12-31",
@@ -1899,10 +1972,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "15:30",
-          "liveEnd": "16:30",
-          "tokutenStart": "16:30",
-          "tokutenEnd": "18:30"
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -2245,6 +2318,51 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "lp-girls_delight429",
+      "title": "『GIRLS☆DELIGHT#429』",
+      "date": "2027-01-11",
+      "venue": "マップ・アクセス方法はこちら",
+      "openTime": "10:45",
+      "startTime": "11:15",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/girls_delight429",
+      "site": "LivePocket",
+      "performers": [
+        "あおぞらをキミに",
+        "anemoreel",
+        "GΛLNØA",
+        "Qu♡Aly",
+        "CURET",
+        "グットクルー",
+        "KRD8",
+        "サクヤコノハナ",
+        "Sweet Alley",
+        "SPRISE",
+        "W.ダブルヴィー",
+        "DREAMING MONSTER",
+        "にぃよん！",
+        "NEO BREAK",
+        "脳内パステル",
+        "HIGH SPIRITS",
+        "PURE ME",
+        "福を架ける少女",
+        "POLARiS",
+        "まいどあり！",
+        "ЯiM:MiR",
+        "Lumi Prima"
+      ],
+      "notes": "LivePocket連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
