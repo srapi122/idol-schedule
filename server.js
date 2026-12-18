@@ -149,8 +149,54 @@ function getGroupKeywords(groupName) {
     return [/びっくえんじぇる/, /ビッグエンジェル/i];
   }
 
-  const escaped = groupName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return [new RegExp(escaped, 'i')];
+  // Fallback regex tolerant to full-width/half-width symbols (!/！, */＊/☆, ./・) and spacing
+  let pattern = '';
+  for (const ch of groupName.trim()) {
+    if (ch === '!' || ch === '！') {
+      pattern += '[!！]';
+    } else if (ch === '*' || ch === '＊' || ch === '☆') {
+      pattern += '[*＊☆]';
+    } else if (ch === '.' || ch === '・') {
+      pattern += '[.・]';
+    } else if (/\s/.test(ch)) {
+      pattern += '\\s*';
+    } else {
+      pattern += ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+  }
+  return [new RegExp(pattern, 'i')];
+}
+
+// Helper: Extract <meta> content regardless of attribute order (handles TIGET's content="..." name="...")
+function getMetaContent(html, attrName, attrVal) {
+  if (!html) return '';
+  const tagRegex = /<meta\s+[^>]*>/gi;
+  const attrRe = new RegExp(`\\b${attrName}\\s*=\\s*["']${attrVal}["']`, 'i');
+  const contentRe = /\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i;
+  let m;
+  while ((m = tagRegex.exec(html)) !== null) {
+    const tag = m[0];
+    if (attrRe.test(tag)) {
+      const cm = tag.match(contentRe);
+      if (cm) return (cm[1] !== undefined ? cm[1] : cm[2]) || '';
+    }
+  }
+  return '';
+}
+
+// Helper: Normalize HH:MM time strings including full-width digits/colons (e.g. "9：15" -> "09:15")
+function normalizeTimeHHMM(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  const ascii = raw
+    .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/：/g, ':')
+    .trim();
+  const m = ascii.match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return '';
+  const h = Number(m[1]);
+  const min = Number(m[2]);
+  if (h < 0 || h > 23 || min < 0 || min > 59) return '';
+  return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 }
 
 // Helper: Strip other/recommended events (e.g. LivePocket "同じ販売元のイベント", recommendations, footer)
@@ -180,64 +226,86 @@ function isIdolActuallyPerforming(htmlOrText, groupName) {
   return regexes.some(r => r.test(mainOnly));
 }
 
-// Helper: Extract performers completely (handles schema.org JSON-LD, meta keywords, and tags)
+// Helper: Extract performers completely (handles large festivals without 400-char truncation)
 function extractAllPerformers(html) {
   const list = new Set();
+  const decodeEnt = (s) => (s || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&nbsp;/g, ' ');
+  const trimTailMeta = (s) => s
+    .replace(/(?:※順不同|会[\s　]*場[\s　]*[：:]|主[\s　]*催[\s　]*[：:]|料[\s　]*金[\s　]*[：:]|チケット[\s　]*[：:]|【(?:チケット|料金|入場|注意|会場|時間)).*$/i, '');
 
-  // 1. Check meta og:description (TicketDive & others frequently list performers here)
-  const ogDescMatch = html.match(/<meta\s+(?:property=["']og:description["']|name=["']description["'])\s+content=["']([^"']+)["']/i);
-  if (ogDescMatch) {
-    const descContent = ogDescMatch[1].replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"');
-    const pMatch = descContent.match(/(?:出演(?:者)?|ARTIST[S]?|CAST)[\s:：】]*([^"'\n]+)/i);
-    if (pMatch) {
-      let cleanText = pMatch[1].replace(/【.*?】/g, ' ').replace(/\[.*?\]/g, ' ');
+  // 1. Check meta og:description / description (attribute-order independent, up to 6000 chars)
+  const descCandidates = [
+    getMetaContent(html, 'property', 'og:description'),
+    getMetaContent(html, 'name', 'description')
+  ].filter(Boolean);
+  for (const rawDesc of descCandidates) {
+    const descContent = decodeEnt(rawDesc);
+    const pMatches = descContent.matchAll(/(?:出[\s　]*演(?:者)?|ARTIST[S]?|CAST)[\s　:：】]*([^"'<\n]{2,6000})/gi);
+    for (const pm of pMatches) {
+      let cleanText = trimTailMeta(pm[1]).replace(/【.*?】/g, ' ').replace(/\[.*?\]/g, ' ');
       cleanText.split(/[\/／,、・\t]/).forEach(s => {
         const c = s.replace(/["'<>]/g, '').trim();
-        if (c.length >= 2 && c.length < 35 && !c.includes('チケット') && !c.includes('入場')) list.add(c);
+        if (c.length >= 2 && c.length < 45 && !c.includes('チケット') && !c.includes('入場')) list.add(c);
       });
     }
   }
 
-  // 2. Check schema.org JSON-LD (LivePocket standard)
+  // 2. Check schema.org JSON-LD (LivePocket / TIGET standard)
   const jsonLdMatches = html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi);
   for (const m of jsonLdMatches) {
     try {
       const data = JSON.parse(m[1]);
-      const perf = data.performer?.name || data.performer || '';
-      if (typeof perf === 'string' && perf) {
-        perf.split(/[\/／,、]/).forEach(s => {
-          const c = s.replace(/["'<>]/g, '').trim();
-          if (c.length >= 2) list.add(c);
-        });
-      }
-      const desc = data.description || '';
-      const colonIdx = desc.lastIndexOf('：');
-      if (colonIdx !== -1) {
-        desc.slice(colonIdx + 1).split(/[\/／,、]/).forEach(s => {
-          const c = s.replace(/["'<>]/g, '').trim();
-          if (c.length >= 2) list.add(c);
-        });
+      const nodes = Array.isArray(data) ? data : [data];
+      for (const node of nodes) {
+        if (!node || typeof node !== 'object') continue;
+        const perf = node.performer;
+        if (Array.isArray(perf)) {
+          perf.forEach(p => {
+            const name = typeof p === 'string' ? p : (p?.name || '');
+            if (name && name.trim().length >= 2) list.add(name.trim());
+          });
+        } else {
+          const perfStr = perf?.name || perf || '';
+          if (typeof perfStr === 'string' && perfStr) {
+            perfStr.split(/[\/／,、]/).forEach(s => {
+              const c = s.replace(/["'<>]/g, '').trim();
+              if (c.length >= 2) list.add(c);
+            });
+          }
+        }
+        const desc = node.description || '';
+        const colonIdx = desc.lastIndexOf('：');
+        if (colonIdx !== -1) {
+          desc.slice(colonIdx + 1).split(/[\/／,、]/).forEach(s => {
+            const c = s.replace(/["'<>]/g, '').trim();
+            if (c.length >= 2 && c.length < 45) list.add(c);
+          });
+        }
       }
     } catch (e) {}
   }
 
-  // 3. Check meta keywords
-  const metaKw = html.match(/<meta\s+name=["']keywords["']\s+content=["']([^"']+)["']/i);
+  // 3. Check meta keywords / keyword (attribute-order independent)
+  const metaKw = getMetaContent(html, 'name', 'keywords') || getMetaContent(html, 'name', 'keyword');
   if (metaKw) {
-    metaKw[1].split(/[,、]/).forEach(s => {
+    decodeEnt(metaKw).split(/[,、]/).forEach(s => {
       const c = s.replace(/["'<>]/g, '').trim();
-      if (c.length >= 2 && !c.includes('チケット') && !c.includes('ライブポケット')) list.add(c);
+      if (c.length >= 2 && c.length < 45 && !c.includes('チケット') && !c.includes('ライブポケット')) list.add(c);
     });
   }
 
-  // 4. Check 出演 section in body
-  const cleanBody = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
-  const pMatch = cleanBody.match(/(?:出演(?:者)?|ARTIST[S]?|CAST)[\s:：】]*([^\n]{3,400})/i);
-  if (pMatch) {
-    const rawSection = pMatch[1].replace(/<[^>]+>/g, ' ').replace(/["'].*$/, '');
+  // 4. Check 出演 section in main body (strip recommendations/footer first, up to 6000 chars)
+  const mainBody = cleanMainHtml(html).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+  const pMatches = mainBody.matchAll(/(?:出[\s　]*演(?:者)?|ARTIST[S]?|CAST)[\s　:：】]*([^\n]{3,6000})/gi);
+  for (const pm of pMatches) {
+    const rawSection = trimTailMeta(decodeEnt(pm[1]).replace(/<[^>]+>/g, ' ').replace(/["'].*$/, ''));
     rawSection.split(/[\/／,、・\t]/).forEach(s => {
       const c = s.replace(/["'<>【】\[\]]/g, '').trim();
-      if (c.length >= 2 && c.length < 35 && !c.includes('チケット') && !c.includes('入場')) list.add(c);
+      if (c.length >= 2 && c.length < 45 && !c.includes('チケット') && !c.includes('入場')) list.add(c);
     });
   }
 
@@ -328,8 +396,9 @@ function extractDatesFromDateSegment(segment, defaultYear = Number(getTodayJST()
   return [...results].sort();
 }
 
-// Helper: Extract event dates from JSON-LD Event startDate / endDate (with overnight <06:00 guard)
-function extractJsonLdEventDates(html) {
+// Helper: Extract Event metadata & dates from JSON-LD (with overnight <06:00 guard)
+function extractJsonLdEventMeta(html) {
+  const result = { name: '', locationName: '', dates: [] };
   const jsonLdMatches = html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi);
   for (const m of jsonLdMatches) {
     try {
@@ -341,33 +410,45 @@ function extractJsonLdEventDates(html) {
         if (Array.isArray(node['@graph'])) queue.push(...node['@graph']);
 
         const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
-        if (!types.includes('Event') || typeof node.startDate !== 'string') continue;
+        if (!types.includes('Event')) continue;
 
-        const sm = node.startDate.match(/(\d{4}-\d{2}-\d{2})/);
-        if (!sm) continue;
-        const startIso = sm[1];
-        if (typeof node.endDate !== 'string') return [startIso];
-
-        const em = node.endDate.match(/(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2}))?/);
-        if (!em) return [startIso];
-        const endIso = em[1];
-
-        // Overnight club/all-night event ending before 06:00 on next day counts as single day
-        if (em[2] !== undefined) {
-          const [sy, sMo, sd] = startIso.split('-').map(Number);
-          const [ey, eMo, ed] = endIso.split('-').map(Number);
-          const diffDays = Math.round((Date.UTC(ey, eMo - 1, ed) - Date.UTC(sy, sMo - 1, sd)) / 86400000);
-          if (diffDays === 1 && Number(em[2]) < 6) {
-            return [startIso];
+        if (!result.name && typeof node.name === 'string') result.name = node.name.trim();
+        if (!result.locationName && node.location && typeof node.location.name === 'string') {
+          result.locationName = node.location.name.trim();
+        }
+        if (result.dates.length === 0 && typeof node.startDate === 'string') {
+          const sm = node.startDate.match(/(\d{4}-\d{2}-\d{2})/);
+          if (sm) {
+            const startIso = sm[1];
+            if (typeof node.endDate !== 'string') {
+              result.dates = [startIso];
+            } else {
+              const em = node.endDate.match(/(\d{4}-\d{2}-\d{2})(?:T(\d{2}):(\d{2}))?/);
+              if (!em) {
+                result.dates = [startIso];
+              } else {
+                const endIso = em[1];
+                let overnight = false;
+                if (em[2] !== undefined) {
+                  const [sy, sMo, sd] = startIso.split('-').map(Number);
+                  const [ey, eMo, ed] = endIso.split('-').map(Number);
+                  const diffDays = Math.round((Date.UTC(ey, eMo - 1, ed) - Date.UTC(sy, sMo - 1, sd)) / 86400000);
+                  if (diffDays === 1 && Number(em[2]) < 6) overnight = true;
+                }
+                result.dates = overnight ? [startIso] : expandIsoDateRange(startIso, endIso, 7);
+              }
+            }
           }
         }
-
-        const expanded = expandIsoDateRange(startIso, endIso, 7);
-        if (expanded.length > 0) return expanded;
+        if (result.name || result.dates.length > 0) return result;
       }
     } catch (e) {}
   }
-  return [];
+  return result;
+}
+
+function extractJsonLdEventDates(html) {
+  return extractJsonLdEventMeta(html).dates;
 }
 
 // Helper: Expand a parsed event into per-day copies when it spans multiple dates
@@ -399,36 +480,46 @@ function parseTicketHtml(html, ticketUrl) {
   let openTime = '';
   let startTime = '';
 
-  // Title extraction: avoid generic titles like "販売情報" or "チケット情報"
-  const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  if (h1Match) {
-    const candidate = h1Match[1].replace(/<[^>]+>/g, '').trim();
-    if (!candidate.includes('販売情報') && !candidate.includes('チケット情報') && candidate.length > 2) {
-      title = candidate;
+  const ldMeta = extractJsonLdEventMeta(html);
+
+  // Title extraction: prefer JSON-LD Event.name, avoid generic headers like "販売情報" or TIGET logo h1
+  if (ldMeta.name) {
+    title = ldMeta.name;
+  }
+  if (!title) {
+    const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+    if (h1Match) {
+      const candidate = h1Match[1].replace(/<[^>]+>/g, '').trim();
+      if (candidate.length > 2 && !/販売情報|チケット情報|TIGET|チゲット|LivePocket|TicketDive/i.test(candidate)) {
+        title = candidate;
+      }
     }
   }
   if (!title) {
-    const ogTitleMatch = html.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']+)["']/i) ||
-                         html.match(/<title>([^<]+)<\/title>/i);
-    if (ogTitleMatch) {
-      title = ogTitleMatch[1]
+    const rawMetaTitle =
+      getMetaContent(html, 'property', 'og:title') ||
+      getMetaContent(html, 'name', 'twitter:title') ||
+      ((html.match(/<title>([^<]+)<\/title>/i) || [])[1] || '');
+    if (rawMetaTitle) {
+      title = rawMetaTitle
         .replace(/\s*[|｜]\s*(TicketDive|TIGET|LivePocket|PayLove|チケット).*$/i, '')
         .replace(/\s*[|｜].*$/, '')
+        .replace(/のチケット購入・予約は\s*TIGET\s*から.*$/i, '')
         .replace(/のチケット情報.*$/, '')
         .trim();
     }
   }
 
   // Multi-day & single-day event date extraction (explicit event date fields only — ignores sales periods!)
-  const jsonLdDates = extractJsonLdEventDates(html);
+  const jsonLdDates = ldMeta.dates;
   let ogDescDates = [];
   let lineDates = [];
 
-  // Check og:description first for structured TicketDive/LivePocket info
-  const ogDescMatch = html.match(/<meta\s+(?:property=["']og:description["']|name=["']description["'])\s+content=["']([^"']+)["']/i);
-  if (ogDescMatch) {
-    const desc = ogDescMatch[1].replace(/&amp;/g, '&').replace(/&#x27;/g, "'");
-    const tdDateSection = desc.match(/(?:【日付】|【日程】|【開催日】|日付[：:]|日程[：:])\s*([^【\n\r<]{4,60})/);
+  // Check og:description / description (attribute-order independent)
+  const rawOgDesc = getMetaContent(html, 'property', 'og:description') || getMetaContent(html, 'name', 'description');
+  if (rawOgDesc) {
+    const desc = rawOgDesc.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'");
+    const tdDateSection = desc.match(/(?:【日付】|【日程】|【開催日】|日付[：:]|日程[：:]|開催日[：:])\s*([^【\n\r<]{4,60})/);
     if (tdDateSection) {
       ogDescDates = extractDatesFromDateSegment(tdDateSection[1]);
     }
@@ -445,11 +536,15 @@ function parseTicketHtml(html, ticketUrl) {
     }
     const vMatch = desc.match(/(?:【場所】|【会場】|場所[：:]|会場[：:])\s*([^【\n\r<]{2,50})/);
     if (vMatch) {
-      venue = vMatch[1].replace(/（.*$/, '').replace(/\(.*$/, '').trim();
+      venue = vMatch[1].replace(/（.*$/, '').replace(/\(.*$/, '').replace(/\s*(?:時間|時　間|出演|出　演|公演名).*$/, '').trim();
     }
   }
 
-  const cleanHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+  if (!venue && ldMeta.locationName) {
+    venue = ldMeta.locationName;
+  }
+
+  const cleanHtml = cleanMainHtml(html).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
 
   // Explicit 日程/開催日 lines in HTML body (ignoring sales/lottery/application periods)
   const dateLineMatches = cleanHtml.replace(/<[^>]+>/g, '\n').split('\n');
@@ -489,17 +584,18 @@ function parseTicketHtml(html, ticketUrl) {
 
   // Venue extraction fallback (safe from <script>)
   if (!venue) {
-    const venueMatch = cleanHtml.match(/(?:会場|場所|VENUE)[\s:：】]*([^\n\r<]{2,40})/i);
+    const venueMatch = cleanHtml.match(/(?:会[\s　]*場|場[\s　]*所|VENUE)[\s　:：】]*([^\n\r<]{2,40})/i);
     if (venueMatch) {
       venue = venueMatch[1].replace(/（.*$/, '').replace(/\(.*$/, '').replace(/【.*$/, '').replace(/\[.*$/, '').trim();
     }
   }
 
-  // Open / Start times: OPEN19:15 / START19:30 or OPEN 19:15 / START 19:30
-  const openMatch = cleanHtml.match(/(?:OPEN|開場)[\s:：]*(\d{1,2}:\d{2})/i);
-  const startMatch = cleanHtml.match(/(?:START|開演)[\s:：]*(\d{1,2}:\d{2})/i);
-  if (openMatch) openTime = openMatch[1];
-  if (startMatch) startTime = startMatch[1];
+  // Open / Start times (handles half/full-width colons & digits, zero-pads HH:MM)
+  const timeSearchTarget = `${rawOgDesc || ''}\n${cleanHtml}`;
+  const openMatch = timeSearchTarget.match(/(?:OPEN|開場)[\s　:：]*([0-9０-９]{1,2}[：:][0-9０-９]{2})/i);
+  const startMatch = timeSearchTarget.match(/(?:START|開演)[\s　:：]*([0-9０-９]{1,2}[：:][0-9０-９]{2})/i);
+  if (openMatch) openTime = normalizeTimeHHMM(openMatch[1]);
+  if (startMatch) startTime = normalizeTimeHHMM(startMatch[1]);
 
   // Robust performers extraction
   const performers = extractAllPerformers(html);
@@ -516,116 +612,66 @@ function parseTicketHtml(html, ticketUrl) {
   };
 }
 
-// Helper: Search TIGET by idol group name (sort by play_date, 100% real events)
+// Helper: Search TIGET by idol group name (supports new c-event-card layout, 100% real events)
 async function searchTiget(keyword) {
   if (!keyword || !keyword.trim()) return [];
+  const cleanKeyword = keyword.trim();
   const params = new URLSearchParams();
-  params.set('q[words]', keyword.trim());
+  params.set('q[words]', cleanKeyword);
   params.set('sort', 'play_date');
   const targetUrl = `https://tiget.net/events?${params.toString()}`;
 
   try {
     const fetchRes = await fetchUrl(targetUrl);
     const html = fetchRes.body || '';
-    const boxes = html.split('<div class="event-box');
-    const candidates = [];
-    const seenIds = new Set();
 
-    for (let i = 1; i < boxes.length; i++) {
-      const box = boxes[i];
-      const linkMatch = box.match(/href="(\/events\/(\d+))"/);
-      if (!linkMatch) continue;
-      const eventId = linkMatch[2];
+    // Focus on #event-list section when present (new TIGET layout), otherwise scan full HTML
+    const listIdx = html.indexOf('id="event-list"');
+    const searchSection = listIdx !== -1 ? html.slice(listIdx) : html;
+    const seenIds = new Set();
+    const candidates = [];
+
+    for (const m of searchSection.matchAll(/href="(\/events\/(\d+))"/g)) {
+      const eventId = m[2];
       if (seenIds.has(eventId)) continue;
       seenIds.add(eventId);
-
-      const titleMatch = box.match(/class="event-title"[^>]*>[\s\S]*?<a[^>]*>([^<]+)<\/a>/i);
-      const dateMatch = box.match(/class="play-date"[^>]*>([^<]+)<\/div>/i);
-      const areaMatch = box.match(/class="event-area"[^>]*>([^<]+)<\/div>/i);
-
-      let rawTitle = titleMatch ? titleMatch[1].trim() : 'イベント';
-      let rawDate = dateMatch ? dateMatch[1].replace(/開催[：:]\s*/, '').trim() : '';
-      let rawArea = areaMatch ? areaMatch[1].replace(/場所[：:]\s*/, '').trim() : '';
-
-      let isoDate = '';
-      const dMatch = rawDate.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
-      if (dMatch) {
-        isoDate = `${dMatch[1]}-${String(dMatch[2]).padStart(2, '0')}-${String(dMatch[3]).padStart(2, '0')}`;
-      }
-
-      candidates.push({
-        eventId,
-        rawTitle,
-        rawDate,
-        isoDate: isoDate || rawDate,
-        rawArea
-      });
-
-      if (candidates.length >= 8) break;
+      candidates.push({ eventId, eventUrl: `https://tiget.net/events/${eventId}` });
+      if (candidates.length >= 12) break;
     }
 
-    // Verify each event against keyword to eliminate false positives (e.g. bingo "アイテム")
-    const cleanStr = (s) => (s || '').toLowerCase().replace(/[\s\.\*＊!！]/g, '');
-    const cleanKeyword = cleanStr(keyword);
-    const events = [];
-
-    const pagePromises = candidates.map(c =>
-      fetchUrl(`https://tiget.net/events/${c.eventId}`)
-        .then(res => ({ ...c, html: res.body || '' }))
-        .catch(() => ({ ...c, html: '' }))
+    const pages = await Promise.all(
+      candidates.map(c =>
+        fetchUrl(c.eventUrl)
+          .then(res => ({ ...c, html: res.body || '' }))
+          .catch(() => ({ ...c, html: '' }))
+      )
     );
-    const pages = await Promise.all(pagePromises);
 
+    const events = [];
     for (const p of pages) {
-      const cleanBody = (p.html || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
-      const fullText = cleanStr(`${p.rawTitle} ${cleanBody}`);
+      if (!p.html) continue;
 
-      let isHit = fullText.includes(cleanKeyword);
-      if (!isHit) {
-        if (keyword.includes('てるてる') && fullText.includes('てるてる')) isHit = true;
-        if (keyword.includes('ネコプラ') && fullText.includes('ネコプラ')) isHit = true;
-        if (keyword.includes('ジャポン') && fullText.includes('ジャポン')) isHit = true;
-        if (keyword.includes('真骨頂') && fullText.includes('真骨頂')) isHit = true;
-        if (keyword.includes('カタコト') && fullText.includes('カタコト')) isHit = true;
-      }
-
-      // Discard false positives where keyword is missing!
-      if (!isHit) {
+      // Strict check: verify keyword actually performs in the main event body (no footer/false positives)
+      if (!isIdolActuallyPerforming(p.html, cleanKeyword)) {
         continue;
       }
 
-      const pMatch = cleanBody.match(/出演[：:\s]*([^\n<]+)/i) || cleanBody.match(/ARTIST[S]?[：:\s]*([^\n<]+)/i);
-      let performers = [];
-      if (pMatch) {
-        performers = pMatch[1].split(/[\/／,、\n]/).map(s => s.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim()).filter(Boolean);
-      }
-      if (performers.length === 0) {
-        performers = [keyword.trim()];
-      }
-
-      const openMatch = cleanBody.match(/(?:OPEN|開場)[\s:：]*(\d{1,2}:\d{2})/i);
-      const startMatch = cleanBody.match(/(?:START|開演)[\s:：]*(\d{1,2}:\d{2})/i);
-
-      let tigetDates = extractDatesFromDateSegment(p.rawDate || '');
-      if (tigetDates.length <= 1) {
-        const jsonLdDates = extractJsonLdEventDates(p.html || '');
-        if (jsonLdDates.length > 1) tigetDates = jsonLdDates;
-      }
-      if (tigetDates.length === 0 && p.isoDate) tigetDates = [p.isoDate];
+      const parsed = parseTicketHtml(p.html, p.eventUrl);
+      const guaranteedPerformers = [...new Set([...(parsed.performers || []), cleanKeyword])];
 
       events.push(...buildDailyEventCopies({
         id: `tiget-${p.eventId}`,
         ticketId: p.eventId,
         site: 'TIGET',
-        title: p.rawTitle,
-        date: p.isoDate,
-        venue: p.rawArea || '都内ライブハウス',
-        url: `https://tiget.net/events/${p.eventId}`,
-        matchedGroup: keyword.trim(),
-        performers: performers,
-        openTime: openMatch ? openMatch[1] : '',
-        startTime: startMatch ? startMatch[1] : ''
-      }, tigetDates));
+        title: parsed.title,
+        date: parsed.date,
+        venue: parsed.venue,
+        url: p.eventUrl,
+        matchedGroup: cleanKeyword,
+        performers: guaranteedPerformers,
+        openTime: parsed.openTime,
+        startTime: parsed.startTime
+      }, parsed.dates));
     }
 
     return events;
@@ -681,7 +727,7 @@ async function searchTicketDive(keyword) {
         venue: parsed.venue,
         url: p.eventUrl,
         matchedGroup: keyword.trim(),
-        performers: parsed.performers.length > 0 ? parsed.performers : [keyword.trim()],
+        performers: [...new Set([...(parsed.performers || []), keyword.trim()])],
         openTime: parsed.openTime,
         startTime: parsed.startTime
       }, parsed.dates));
@@ -813,7 +859,7 @@ async function searchLivePocket(keyword) {
         venue: parsed.venue,
         url: page.url,
         matchedGroup: cleanKeyword,
-        performers: parsed.performers.length > 0 ? parsed.performers : [cleanKeyword],
+        performers: [...new Set([...(parsed.performers || []), cleanKeyword])],
         openTime: parsed.openTime,
         startTime: parsed.startTime
       }, parsed.dates));
@@ -845,7 +891,7 @@ async function searchLivePocket(keyword) {
           venue: parsed.venue,
           url: page.url,
           matchedGroup: cleanKeyword,
-          performers: parsed.performers.length > 0 ? parsed.performers : [cleanKeyword],
+          performers: [...new Set([...(parsed.performers || []), cleanKeyword])],
           openTime: parsed.openTime,
           startTime: parsed.startTime
         }, parsed.dates));
@@ -895,7 +941,7 @@ async function searchPayLove(keyword) {
         }
 
         const eventUrl = `https://paylove.org/events/${item.event_hash}`;
-        const performers = rawPerformers ? rawPerformers.split(',').map(s => s.trim()).filter(Boolean) : [keyword.trim()];
+        const performers = [...new Set([...(rawPerformers ? rawPerformers.split(',').map(s => s.trim()).filter(Boolean) : []), keyword.trim()])];
 
         let payLoveDates = [isoDate || today];
         if (isoDate && item.end_date) {
@@ -1355,6 +1401,8 @@ if (require.main === module) {
     extractDatesFromDateSegment,
     extractJsonLdEventDates,
     buildDailyEventCopies,
-    parseTicketHtml
+    parseTicketHtml,
+    searchTiget,
+    searchAllTicketSites
   };
 }
