@@ -227,6 +227,21 @@ function isIdolActuallyPerforming(htmlOrText, groupName) {
 }
 
 // Helper: Extract performers completely (handles large festivals without 400-char truncation)
+function isPerformerNoise(text) {
+  if (typeof text !== 'string') return true;
+  const s = text.trim();
+  if (s.length < 2 || s.length >= 45) return true;
+  if (/^\d+$/.test(s)) return true;
+  if (/^\d{1,2}\s*\([月火水木金土日]\)/.test(s)) return true;
+  if (/\d{1,2}:\d{2}\s*[〜~-]/.test(s)) return true;
+  if (/^\d{4}\s*年/.test(s)) return true;
+  if (/^\d{3,}\s+\S/.test(s)) return true;
+  if (/会場名で検索|チケット|ファストパス|前方エリア|一般エリア|写メ券|チェキ|ドリンク|\b1D\b|^\d+\s*ドリン|限定Tシャツ|定点映像|購入後|販売期間|受付期間|開催日時|公演日時|注意事項|お問い合わせ|お問合せ|整理番号|OPEN\s+\d|START\s+\d|※|https?:\/\/|ください|いたします|ございます|ません|なりません|お控え|ご遠慮|ご了承|禁止|ご注意|変更にな|返金|キャンセル|お客様|管理いただ|入場時|再入場|飲酒|出待ち|入り待ち|貴重品|お荷物/i.test(s)) {
+    return true;
+  }
+  return false;
+}
+
 function extractAllPerformers(html) {
   const list = new Set();
   const decodeEnt = (s) => (s || '')
@@ -235,7 +250,7 @@ function extractAllPerformers(html) {
     .replace(/&quot;/g, '"')
     .replace(/&nbsp;/g, ' ');
   const trimTailMeta = (s) => s
-    .replace(/(?:※順不同|会[\s　]*場[\s　]*[：:]|主[\s　]*催[\s　]*[：:]|料[\s　]*金[\s　]*[：:]|チケット[\s　]*[：:]|【(?:チケット|料金|入場|注意|会場|時間)).*$/i, '');
+    .replace(/(?:※順不同|会[\s　]*場[\s　]*[：:]|会場名で検索|主[\s　]*催[\s　]*[：:]|料[\s　]*金[\s　]*[：:]|チケット(?:情報)?[\s　]*[：:]|販売期間|受付期間|開催日時|公演日時|注意事項|お問い?合わせ|整理番号|【(?:チケット|料金|入場|注意|会場|時間|券種|販売)).*$/i, '');
 
   // 1. Check meta og:description / description (attribute-order independent, up to 6000 chars)
   const descCandidates = [
@@ -249,7 +264,7 @@ function extractAllPerformers(html) {
       let cleanText = trimTailMeta(pm[1]).replace(/【.*?】/g, ' ').replace(/\[.*?\]/g, ' ');
       cleanText.split(/[\/／,、・\t]/).forEach(s => {
         const c = s.replace(/["'<>]/g, '').trim();
-        if (c.length >= 2 && c.length < 45 && !c.includes('チケット') && !c.includes('入場')) list.add(c);
+        if (!isPerformerNoise(c)) list.add(c);
       });
     }
   }
@@ -265,24 +280,24 @@ function extractAllPerformers(html) {
         const perf = node.performer;
         if (Array.isArray(perf)) {
           perf.forEach(p => {
-            const name = typeof p === 'string' ? p : (p?.name || '');
-            if (name && name.trim().length >= 2) list.add(name.trim());
+            const name = (typeof p === 'string' ? p : (p?.name || '')).trim();
+            if (!isPerformerNoise(name)) list.add(name);
           });
         } else {
           const perfStr = perf?.name || perf || '';
           if (typeof perfStr === 'string' && perfStr) {
             perfStr.split(/[\/／,、]/).forEach(s => {
               const c = s.replace(/["'<>]/g, '').trim();
-              if (c.length >= 2) list.add(c);
+              if (!isPerformerNoise(c)) list.add(c);
             });
           }
         }
-        const desc = node.description || '';
-        const colonIdx = desc.lastIndexOf('：');
-        if (colonIdx !== -1) {
-          desc.slice(colonIdx + 1).split(/[\/／,、]/).forEach(s => {
-            const c = s.replace(/["'<>]/g, '').trim();
-            if (c.length >= 2 && c.length < 45) list.add(c);
+        const desc = typeof node.description === 'string' ? node.description : '';
+        const descPerfMatches = desc.matchAll(/(?:出[\s　]*演(?:者)?|ARTIST[S]?|CAST)[\s　]*[：:]\s*([^\n]{2,6000})/gi);
+        for (const dm of descPerfMatches) {
+          trimTailMeta(dm[1]).split(/[\/／,、・\t]/).forEach(s => {
+            const c = s.replace(/["'<>【】\[\]]/g, '').trim();
+            if (!isPerformerNoise(c)) list.add(c);
           });
         }
       }
@@ -294,7 +309,7 @@ function extractAllPerformers(html) {
   if (metaKw) {
     decodeEnt(metaKw).split(/[,、]/).forEach(s => {
       const c = s.replace(/["'<>]/g, '').trim();
-      if (c.length >= 2 && c.length < 45 && !c.includes('チケット') && !c.includes('ライブポケット')) list.add(c);
+      if (!isPerformerNoise(c) && !c.includes('ライブポケット')) list.add(c);
     });
   }
 
@@ -305,7 +320,7 @@ function extractAllPerformers(html) {
     const rawSection = trimTailMeta(decodeEnt(pm[1]).replace(/<[^>]+>/g, ' ').replace(/["'].*$/, ''));
     rawSection.split(/[\/／,、・\t]/).forEach(s => {
       const c = s.replace(/["'<>【】\[\]]/g, '').trim();
-      if (c.length >= 2 && c.length < 45 && !c.includes('チケット') && !c.includes('入場')) list.add(c);
+      if (!isPerformerNoise(c)) list.add(c);
     });
   }
 
@@ -1401,6 +1416,8 @@ if (require.main === module) {
     extractDatesFromDateSegment,
     extractJsonLdEventDates,
     buildDailyEventCopies,
+    isPerformerNoise,
+    extractAllPerformers,
     parseTicketHtml,
     searchTiget,
     searchAllTicketSites
