@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/20 1:54:24",
-  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
+  "syncedAt": "2026/12/20 1:56:39",
+  "lastAction": "12/20タイテ補完（5枠）",
   "totalGroups": 12,
   "totalEvents": 75,
   "groups": [
@@ -203,10 +203,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:05",
+          "liveEnd": "15:20",
+          "tokutenStart": "15:35",
+          "tokutenEnd": "16:25"
         }
       ]
     },
@@ -243,10 +243,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "11:50",
+          "liveEnd": "12:10",
+          "tokutenStart": "12:30",
+          "tokutenEnd": "13:30"
         }
       ]
     },
@@ -441,10 +441,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:40",
+          "liveEnd": "17:00",
+          "tokutenStart": "17:20",
+          "tokutenEnd": "18:20"
         }
       ]
     },
@@ -485,10 +485,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:30",
+          "liveEnd": "19:45",
+          "tokutenStart": "19:55",
+          "tokutenEnd": "20:45"
         }
       ]
     },
@@ -525,10 +525,10 @@
       "schedules": [
         {
           "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:50",
+          "liveEnd": "20:15",
+          "tokutenStart": "20:25",
+          "tokutenEnd": "21:25"
         }
       ]
     },
@@ -3151,7 +3151,7 @@
       "id": "tiget-547728",
       "title": "オトハレFes！湊町Jack Special",
       "date": "2027-01-23",
-      "venue": "なんばHatch／湊町リバープレイス 〜音が弾む・ココロ晴れる〜屋内×屋外 2会場サーキットイベント",
+      "venue": "なんばHatch／湊町リバープレイス 〜音���弾む・ココロ晴れる〜屋内×屋外 2会場サーキットイベント",
       "openTime": "12:00",
       "startTime": "12:40",
       "status": "considering",
