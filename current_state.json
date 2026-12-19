@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/19 23:02:28",
-  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
+  "syncedAt": "2026/12/19 23:15:19",
+  "lastAction": "イベント更新",
   "totalGroups": 12,
   "totalEvents": 87,
   "groups": [
@@ -546,7 +546,7 @@
     },
     {
       "id": "tiget-546376",
-      "title": "「ZEST SUPER LIVE」いつだって青い春。佐倉 ゆるか��誕祭",
+      "title": "「ZEST SUPER LIVE」いつだって青い春。佐倉 ゆるか生誕祭",
       "date": "2026-12-19",
       "venue": "秋葉原ZEST",
       "openTime": "16:00",
