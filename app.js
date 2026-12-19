@@ -1371,14 +1371,25 @@ https://tiget.net/events/sample-nov15`;
       return iso >= todayStr;
     });
 
-    if (activeEvents.length !== this.events.length) {
+    let performersCleaned = false;
+    activeEvents.forEach(ev => {
+      if (Array.isArray(ev.performers) && ev.performers.length > 0) {
+        const cleaned = this.cleanPerformersList(ev.performers);
+        if (cleaned.length !== ev.performers.length) {
+          ev.performers = cleaned;
+          performersCleaned = true;
+        }
+      }
+    });
+
+    if (activeEvents.length !== this.events.length || performersCleaned) {
       const removedCount = this.events.length - activeEvents.length;
       this.events = activeEvents;
       localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
       if (syncToCloud && this.isCloudSynced) {
-        this.syncStateWithAntigravity('誤検出イベント・過去イベントの自動健全化パージ');
+        this.syncStateWithAntigravity('誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ');
       }
-      if (notify) {
+      if (notify && removedCount > 0) {
         this.showToast(`誤検出・過去のライブ ${removedCount} 件を自動整理しました`, 'info');
       }
       return true;
@@ -1424,7 +1435,9 @@ https://tiget.net/events/sample-nov15`;
       });
 
       if (Array.isArray(ev.performers) && ev.performers.length > 0) {
-        existing.performers = [...new Set([...(existing.performers || []), ...ev.performers])];
+        existing.performers = this.cleanPerformersList([...(existing.performers || []), ...ev.performers]);
+      } else if (Array.isArray(existing.performers) && existing.performers.length > 0) {
+        existing.performers = this.cleanPerformersList(existing.performers);
       }
       if (ev.venue && (!existing.venue || existing.venue === '都内ライブハウス')) {
         existing.venue = ev.venue;
@@ -1466,7 +1479,7 @@ https://tiget.net/events/sample-nov15`;
         status: 'considering',
         url: ev.url,
         site: ev.site || 'チケットサイト',
-        performers: ev.performers || [],
+        performers: this.cleanPerformersList(ev.performers || []),
         notes: `${ev.site || 'チケットサイト'}連携 (${matchedGroups.map(g => g.name).join(', ')})`,
         schedules: schedules
       };
@@ -1666,14 +1679,71 @@ https://tiget.net/events/sample-nov15`;
     return indexed.map(item => item.slot);
   }
 
+  isPerformerNoise(text) {
+    if (typeof text !== 'string') return true;
+    const s = text.trim();
+    if (s.length < 2 || s.length >= 45) return true;
+    if (/^\d+$/.test(s)) return true;
+    if (/^\d{1,2}\s*\([月火水木金土日]\)/.test(s)) return true;
+    if (/\d{1,2}:\d{2}\s*[〜~-]/.test(s)) return true;
+    if (/^\d{4}\s*年/.test(s)) return true;
+    if (/^\d{3,}\s+\S/.test(s)) return true;
+    if (/会場名で検索|チケット|ファストパス|前方エリア|一般エリア|写メ券|チェキ|ドリンク|\b1D\b|^\d+\s*ドリン|限定Tシャツ|定点映像|購入後|販売期間|受付期間|開催日時|公演日時|注意事項|お問い合わせ|お問合せ|整理番号|OPEN\s+\d|START\s+\d|※|https?:\/\/|ください|いたします|ございます|ません|なりません|お控え|ご遠慮|ご了承|禁止|ご注意|変更にな|返金|キャンセル|お客様|管理いただ|入場時|再入場|飲酒|出待ち|入り待ち|貴重品|お荷物/i.test(s)) {
+      return true;
+    }
+    return false;
+  }
+
+  cleanPerformersList(list) {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    const seen = new Set();
+    for (const item of list) {
+      if (typeof item !== 'string') continue;
+      const trimmed = item.trim();
+      if (this.isPerformerNoise(trimmed)) continue;
+      if (!seen.has(trimmed)) {
+        seen.add(trimmed);
+        out.push(trimmed);
+      }
+    }
+    return out;
+  }
+
+  normalizePerformerKey(name) {
+    return String(name || '')
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s　\.\*＊☆♡♥!！?？・,、。\-–—_（）\(\)「」『』【】]/g, '');
+  }
+
   isSoloEvent(event) {
     if (!event || !event.title) return false;
     const schedCount = (event.schedules || []).length;
     if (schedCount !== 1) return false;
-    const multiPattern = /対バン|サーキット|フェス|FES|2マン|3マン|ツーマン|スリーマン/i;
+    const multiPattern = /対バン|サーキット|フェス|FES|2マン|3マン|ツーマン|スリーマン|SUPER\s*LIVE|SPライブ/i;
     if (multiPattern.test(event.title)) return false;
-    const soloPattern = /単独|ワンマン|ONE\s*-?\s*MAN|SOLO|定期公演|生誕祭|卒業公演|現体制終了|お披露目|無銭公演/i;
-    return soloPattern.test(event.title);
+    const soloPattern = /単独|ワンマン|ONE\s*-?\s*MAN|SOLO/i;
+    if (!soloPattern.test(event.title)) return false;
+
+    const cleanedPerformers = this.cleanPerformersList(event.performers || []);
+    if (cleanedPerformers.length > 0) {
+      const grp = this.getGroup(event.schedules[0].groupId);
+      const grpNorm = grp ? this.normalizePerformerKey(grp.name) : '';
+      const distinctKeys = new Set();
+      for (const p of cleanedPerformers) {
+        const pNorm = this.normalizePerformerKey(p);
+        if (!pNorm) continue;
+        if (grpNorm && (pNorm === grpNorm || pNorm.includes(grpNorm) || (grpNorm.length >= 4 && grpNorm.includes(pNorm)))) {
+          distinctKeys.add(grpNorm);
+        } else {
+          distinctKeys.add(pNorm);
+        }
+      }
+      if (distinctKeys.size > 1) return false;
+    }
+
+    return true;
   }
 
   analyzeTaite(event) {
@@ -1709,9 +1779,9 @@ https://tiget.net/events/sample-nov15`;
           }] : [];
           return {
             status: 'single',
-            headline: `単独公演 (${event.startTime} START)`,
+            headline: `${event.startTime} START`,
             badgeClass: 'type-good',
-            advice: `単独公演のため、開演時刻（START ${event.startTime}）がライブ開始時刻です。`,
+            advice: `開演時刻（START ${event.startTime}）をライブ開始時刻として表示しています。`,
             gaps: [],
             schedules: track
           };
@@ -1732,7 +1802,7 @@ https://tiget.net/events/sample-nov15`;
         status: schedules.length === 1 ? 'single' : 'none',
         headline: totalGroups >= 2 ? `推し${totalGroups}組出演（タイテ一部確定）` : '1組のみ出演',
         badgeClass: 'type-good',
-        advice: schedules.length === 1 ? '推しグループの単独出演または1組のみです' : '一部グループのタイムテーブルが未登録です',
+        advice: schedules.length === 1 ? '登録グループのうち1組のタイムテーブルが設定されています' : '一部グループのタイムテーブルが未登録です',
         gaps: [],
         schedules
       };
@@ -1989,7 +2059,7 @@ https://tiget.net/events/sample-nov15`;
       } else if (overlap.count === 1) {
         const grp = overlap.groups[0];
         if (grp && grp.rank === 'S') {
-          overlapBadgeHtml = `<span class="badge-overlap-normal">⭐ Sランク単独</span>`;
+          overlapBadgeHtml = `<span class="badge-overlap-normal">⭐ Sランク出演</span>`;
         }
       }
 
@@ -2021,7 +2091,7 @@ https://tiget.net/events/sample-nov15`;
         if (s.liveStart) {
           slotHtml = `${s.liveStart}〜${s.liveEnd || ''}`;
         } else if (isSolo && event.startTime) {
-          slotHtml = `<span style="color:var(--accent-cyan); font-weight:700;">${event.startTime}〜</span> <span style="font-size:10px; color:var(--text-muted);">(単独START)</span>`;
+          slotHtml = `<span style="color:var(--accent-cyan); font-weight:700;">${event.startTime}〜</span> <span style="font-size:10px; color:var(--text-muted);">(START)</span>`;
         }
         return `
           <div class="group-row-mini">
@@ -2312,10 +2382,10 @@ https://tiget.net/events/sample-nov15`;
       }
 
       const slotTimeLabel = sch.isSoloStartFallback
-        ? `出演: ${sch.liveStart}〜 (単独START)`
+        ? `出演: ${sch.liveStart}〜 (START)`
         : `出演: ${sch.liveStart}〜${sch.liveEnd || ''}`;
       const liveBlockLabel = sch.isSoloStartFallback
-        ? `単独ライブ (START ${sch.liveStart}〜)`
+        ? `ライブ (START ${sch.liveStart}〜)`
         : `ライブ (${sch.endMin - sch.startMin}分)`;
 
       return `
@@ -3016,7 +3086,7 @@ https://tiget.net/events/sample-nov15`;
             if (s.liveStart) {
               liveLabel = `ライブ: ${s.liveStart}〜${s.liveEnd || ''}`;
             } else if (isSolo && event.startTime) {
-              liveLabel = `ライブ: ${event.startTime}〜 (単独START)`;
+              liveLabel = `ライブ: ${event.startTime}〜 (START)`;
             }
             return `
               <div style="padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
