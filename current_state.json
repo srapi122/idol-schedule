@@ -1,8 +1,8 @@
 {
-  "syncedAt": "2026/12/19 8:53:50",
-  "lastAction": "イベント更新",
+  "syncedAt": "2026/12/19 9:06:30",
+  "lastAction": "イベント削除: 夢野かなちゃん生誕Tシャツ販売",
   "totalGroups": 12,
-  "totalEvents": 88,
+  "totalEvents": 87,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -999,30 +999,6 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "lp-kanahapibar",
-      "title": "夢野かなちゃん生誕Tシャツ販売",
-      "date": "2026-12-20",
-      "venue": "の指定場所にてLivePocketのQRコードをご提示ください。",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://livepocket.jp/e/kanahapibar",
-      "site": "LivePocket",
-      "performers": [
-        "アイテムはてるてるのみ"
-      ],
-      "notes": "LivePocket連携 (アイテムはてるてるのみ)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289628663",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
