@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026/12/20 1:56:39",
-  "lastAction": "12/20タイテ補完（5枠）",
+  "syncedAt": "2026/12/20 20:32:14",
+  "lastAction": "12/20タイテ補完（空欄化21枠再書き込み）",
   "totalGroups": 12,
   "totalEvents": 75,
   "groups": [
@@ -781,31 +781,31 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:10",
+          "liveEnd": "20:30",
+          "tokutenStart": "21:30",
+          "tokutenEnd": "22:30"
         },
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:25",
+          "liveEnd": "18:45",
+          "tokutenStart": "19:00",
+          "tokutenEnd": "20:00"
         },
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:40",
+          "liveEnd": "16:00",
+          "tokutenStart": "16:15",
+          "tokutenEnd": "17:15"
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:00",
+          "liveEnd": "17:20",
+          "tokutenStart": "17:30",
+          "tokutenEnd": "18:30"
         }
       ]
     },
@@ -917,10 +917,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289752960",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:25",
+          "liveEnd": "20:50",
+          "tokutenStart": "21:00",
+          "tokutenEnd": "22:40"
         }
       ]
     },
@@ -1000,10 +1000,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:55",
+          "liveEnd": "15:15",
+          "tokutenStart": "15:25",
+          "tokutenEnd": "16:35"
         }
       ]
     },
@@ -1107,31 +1107,31 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:00",
+          "liveEnd": "14:15",
+          "tokutenStart": "14:20",
+          "tokutenEnd": "15:20"
         },
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:05",
+          "liveEnd": "18:25",
+          "tokutenStart": "18:40",
+          "tokutenEnd": "19:40"
         },
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:25",
+          "liveEnd": "17:45",
+          "tokutenStart": "17:55",
+          "tokutenEnd": "18:55"
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:00",
+          "liveEnd": "15:15",
+          "tokutenStart": "15:25",
+          "tokutenEnd": "16:25"
         }
       ]
     },
@@ -1250,10 +1250,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:25",
+          "liveEnd": "16:45",
+          "tokutenStart": "16:55",
+          "tokutenEnd": "17:55"
         }
       ]
     },
@@ -1443,10 +1443,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289752960",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:40",
+          "liveEnd": "16:00",
+          "tokutenStart": "16:15",
+          "tokutenEnd": "17:15"
         }
       ]
     },
@@ -1472,10 +1472,10 @@
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:30",
+          "liveEnd": "19:55",
+          "tokutenStart": "20:30",
+          "tokutenEnd": "21:30"
         }
       ]
     },
@@ -1523,17 +1523,17 @@
       "schedules": [
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "13:45",
+          "liveEnd": "14:05",
+          "tokutenStart": "14:10",
+          "tokutenEnd": "15:10"
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "13:25",
+          "liveEnd": "13:45",
+          "tokutenStart": "14:10",
+          "tokutenEnd": "15:10"
         }
       ]
     },
@@ -1571,17 +1571,17 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:35",
+          "liveEnd": "14:55",
+          "tokutenStart": "16:00",
+          "tokutenEnd": "17:00"
         },
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "11:05",
+          "liveEnd": "11:25",
+          "tokutenStart": "11:40",
+          "tokutenEnd": "12:40"
         }
       ]
     },
@@ -1638,10 +1638,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:05",
+          "liveEnd": "20:30",
+          "tokutenStart": "20:30",
+          "tokutenEnd": "21:30"
         }
       ]
     },
@@ -1767,10 +1767,10 @@
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:50",
+          "liveEnd": "16:10",
+          "tokutenStart": "17:40",
+          "tokutenEnd": "18:50"
         }
       ]
     },
@@ -1962,10 +1962,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "12:30",
+          "liveEnd": "13:00",
+          "tokutenStart": "13:40",
+          "tokutenEnd": "14:50"
         }
       ]
     },
@@ -2092,10 +2092,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:30",
+          "liveEnd": "16:30",
+          "tokutenStart": "16:30",
+          "tokutenEnd": "18:30"
         }
       ]
     },
