@@ -1076,6 +1076,434 @@ async function crawlGroupNotices(groups) {
   return { events: discoveredEvents, logs };
 }
 
+// ==========================================
+// Server-Side State Merge & Optimistic Concurrency Helpers
+// ==========================================
+function normalizeDateIso(dateStr) {
+  if (!dateStr || typeof dateStr !== 'string') return '';
+  const m = dateStr.match(/(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})/);
+  if (!m) return '';
+  return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+}
+
+function hasNonEmptyTime(val) {
+  return typeof val === 'string' && val.trim() !== '';
+}
+
+function parseJstTimestamp(str) {
+  if (!str || typeof str !== 'string') return NaN;
+  const m = str.trim().match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (!m) return NaN;
+  const iso = `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}T${String(m[4]).padStart(2, '0')}:${m[5]}:${m[6] || '00'}+09:00`;
+  return Date.parse(iso);
+}
+
+function getStateTimestampMs(state) {
+  if (!state || typeof state !== 'object') return NaN;
+  if (state.syncedAtIso) {
+    const ms = Date.parse(state.syncedAtIso);
+    if (!Number.isNaN(ms)) return ms;
+  }
+  if (state.syncedAt) {
+    const ms = parseJstTimestamp(state.syncedAt);
+    if (!Number.isNaN(ms)) return ms;
+  }
+  return NaN;
+}
+
+function cleanPerformersArray(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of list) {
+    if (typeof item !== 'string') continue;
+    const trimmed = item.trim();
+    if (isPerformerNoise(trimmed)) continue;
+    if (!seen.has(trimmed)) {
+      seen.add(trimmed);
+      out.push(trimmed);
+    }
+  }
+  return out;
+}
+
+function mergeServerSchedules(existingSchedules, incomingSchedules) {
+  const timeFields = ['liveStart', 'liveEnd', 'tokutenStart', 'tokutenEnd'];
+  const exArr = Array.isArray(existingSchedules) ? existingSchedules : [];
+  const incArr = Array.isArray(incomingSchedules) ? incomingSchedules : [];
+
+  const exOccCount = new Map();
+  const exMap = new Map();
+  const exOrderedKeys = [];
+  exArr.forEach(slot => {
+    if (!slot || !slot.groupId) return;
+    const occ = exOccCount.get(slot.groupId) || 0;
+    exOccCount.set(slot.groupId, occ + 1);
+    const key = `${slot.groupId}__${occ}`;
+    exMap.set(key, slot);
+    exOrderedKeys.push(key);
+  });
+
+  const matchedExKeys = new Set();
+  const incOccCount = new Map();
+  const merged = incArr.map(incSlot => {
+    if (!incSlot || !incSlot.groupId) return incSlot;
+    const occ = incOccCount.get(incSlot.groupId) || 0;
+    incOccCount.set(incSlot.groupId, occ + 1);
+    const key = `${incSlot.groupId}__${occ}`;
+
+    const exSlot = exMap.get(key);
+    if (!exSlot) {
+      return { ...incSlot };
+    }
+
+    matchedExKeys.add(key);
+    const combined = { ...exSlot, ...incSlot };
+    timeFields.forEach(f => {
+      combined[f] = hasNonEmptyTime(incSlot[f])
+        ? incSlot[f].trim()
+        : (hasNonEmptyTime(exSlot[f]) ? exSlot[f].trim() : '');
+    });
+    return combined;
+  });
+
+  // Preserve any existing slots missing from incoming payload
+  exOrderedKeys.forEach(key => {
+    if (!matchedExKeys.has(key)) {
+      merged.push({ ...exMap.get(key) });
+    }
+  });
+
+  return merged;
+}
+
+function mergeServerEvents(existingEvents, incomingEvents, options = {}) {
+  const exArr = Array.isArray(existingEvents) ? existingEvents : [];
+  const incArr = Array.isArray(incomingEvents) ? incomingEvents : [];
+  const deletedIds = new Set(Array.isArray(options.deletedEventIds) ? options.deletedEventIds : []);
+  const allowDestructiveReplace = options.allowDestructiveReplace === true;
+  const allowExpiredPurge = options.allowExpiredPurge !== false;
+  const todayJST = options.todayJST || getTodayJST();
+
+  if (allowDestructiveReplace) {
+    return incArr.map(ev => {
+      if (!ev || typeof ev !== 'object') return ev;
+      if (Array.isArray(ev.performers)) {
+        return { ...ev, performers: cleanPerformersArray(ev.performers) };
+      }
+      return { ...ev };
+    });
+  }
+
+  const exById = new Map();
+  const exByUrlDate = new Map();
+  exArr.forEach((ev, idx) => {
+    if (!ev || typeof ev !== 'object') return;
+    if (ev.id) exById.set(ev.id, idx);
+    if (ev.url) {
+      const iso = normalizeDateIso(ev.date);
+      if (iso) exByUrlDate.set(`${ev.url}__${iso}`, idx);
+    }
+  });
+
+  const matchedExistingIndices = new Set();
+  const merged = [];
+
+  for (const incEv of incArr) {
+    if (!incEv || typeof incEv !== 'object') continue;
+    if (incEv.id && deletedIds.has(incEv.id)) continue;
+
+    const incUrlDateKey = incEv.url && normalizeDateIso(incEv.date)
+      ? `${incEv.url}__${normalizeDateIso(incEv.date)}`
+      : null;
+
+    let matchIdx = -1;
+    if (incEv.id && exById.has(incEv.id)) {
+      matchIdx = exById.get(incEv.id);
+    } else if (incUrlDateKey && exByUrlDate.has(incUrlDateKey)) {
+      matchIdx = exByUrlDate.get(incUrlDateKey);
+    }
+
+    if (matchIdx >= 0 && !matchedExistingIndices.has(matchIdx)) {
+      matchedExistingIndices.add(matchIdx);
+      const exEv = exArr[matchIdx];
+      const mergedPerformers = cleanPerformersArray([
+        ...(Array.isArray(exEv.performers) ? exEv.performers : []),
+        ...(Array.isArray(incEv.performers) ? incEv.performers : [])
+      ]);
+      const incHasCustomNote = typeof incEv.notes === 'string' && incEv.notes.trim() !== '' && !incEv.notes.includes('連携');
+      const exHasCustomNote = typeof exEv.notes === 'string' && exEv.notes.trim() !== '' && !exEv.notes.includes('連携');
+
+      merged.push({
+        ...exEv,
+        ...incEv,
+        openTime: hasNonEmptyTime(incEv.openTime) ? incEv.openTime.trim() : (hasNonEmptyTime(exEv.openTime) ? exEv.openTime.trim() : ''),
+        startTime: hasNonEmptyTime(incEv.startTime) ? incEv.startTime.trim() : (hasNonEmptyTime(exEv.startTime) ? exEv.startTime.trim() : ''),
+        venue: (incEv.venue && incEv.venue !== '都内ライブハウス') ? incEv.venue : (exEv.venue || incEv.venue || ''),
+        notes: incHasCustomNote ? incEv.notes : (exHasCustomNote ? exEv.notes : (incEv.notes || exEv.notes || '')),
+        performers: mergedPerformers,
+        schedules: mergeServerSchedules(exEv.schedules || [], incEv.schedules || [])
+      });
+    } else {
+      merged.push({
+        ...incEv,
+        performers: Array.isArray(incEv.performers) ? cleanPerformersArray(incEv.performers) : (incEv.performers || [])
+      });
+    }
+  }
+
+  // Preserve unmatched existing events (unless explicitly deleted or strictly expired before today JST)
+  exArr.forEach((exEv, idx) => {
+    if (matchedExistingIndices.has(idx)) return;
+    if (!exEv || typeof exEv !== 'object') return;
+    if (exEv.id && deletedIds.has(exEv.id)) return;
+    const iso = normalizeDateIso(exEv.date);
+    if (allowExpiredPurge && iso && iso < todayJST) return;
+    merged.push({ ...exEv });
+  });
+
+  return merged;
+}
+
+function mergeServerGroups(existingGroups, incomingGroups, options = {}) {
+  const exArr = Array.isArray(existingGroups) ? existingGroups : [];
+  const incArr = Array.isArray(incomingGroups) ? incomingGroups : [];
+  const deletedGroupIds = new Set(Array.isArray(options.deletedGroupIds) ? options.deletedGroupIds : []);
+
+  if (options.allowDestructiveReplace === true) {
+    return incArr.map(g => (g && typeof g === 'object' ? { ...g } : g));
+  }
+
+  const exById = new Map();
+  exArr.forEach((g, idx) => {
+    if (g && g.id) exById.set(g.id, idx);
+  });
+
+  const matchedExistingIndices = new Set();
+  const merged = [];
+
+  for (const incGrp of incArr) {
+    if (!incGrp || typeof incGrp !== 'object') continue;
+    if (incGrp.id && deletedGroupIds.has(incGrp.id)) continue;
+    if (incGrp.id && exById.has(incGrp.id)) {
+      const idx = exById.get(incGrp.id);
+      matchedExistingIndices.add(idx);
+      merged.push({ ...exArr[idx], ...incGrp });
+    } else {
+      merged.push({ ...incGrp });
+    }
+  }
+
+  exArr.forEach((exGrp, idx) => {
+    if (matchedExistingIndices.has(idx)) return;
+    if (!exGrp || typeof exGrp !== 'object') return;
+    if (exGrp.id && deletedGroupIds.has(exGrp.id)) return;
+    merged.push({ ...exGrp });
+  });
+
+  return merged;
+}
+
+function isSyncConflict(existingState, incomingBody) {
+  if (!existingState || !incomingBody || typeof incomingBody !== 'object') return false;
+  const exVersion = Number(existingState.version) || 0;
+  if (!exVersion && !existingState.syncedAt && !existingState.syncedAtIso) return false;
+
+  if (incomingBody.baseVersion !== undefined && incomingBody.baseVersion !== null && exVersion > 0) {
+    const baseVer = Number(incomingBody.baseVersion);
+    if (!Number.isNaN(baseVer) && baseVer < exVersion) {
+      return true;
+    }
+  }
+
+  if (incomingBody.baseSyncedAtIso && existingState.syncedAtIso) {
+    const baseMs = Date.parse(incomingBody.baseSyncedAtIso);
+    const exMs = Date.parse(existingState.syncedAtIso);
+    if (!Number.isNaN(baseMs) && !Number.isNaN(exMs) && baseMs < exMs) {
+      return true;
+    }
+  }
+
+  if (incomingBody.baseSyncedAt && existingState.syncedAt && incomingBody.baseSyncedAt !== existingState.syncedAt) {
+    const baseMs = parseJstTimestamp(incomingBody.baseSyncedAt);
+    const exMs = parseJstTimestamp(existingState.syncedAt);
+    if (!Number.isNaN(baseMs) && !Number.isNaN(exMs)) {
+      if (baseMs < exMs) return true;
+    } else {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function mergeServerState(existingState, incomingBody, options = {}) {
+  const prev = existingState && typeof existingState === 'object' ? existingState : {};
+  const inc = incomingBody && typeof incomingBody === 'object' ? incomingBody : {};
+  const mergedOptions = {
+    deletedEventIds: options.deletedEventIds !== undefined ? options.deletedEventIds : inc.deletedEventIds,
+    deletedGroupIds: options.deletedGroupIds !== undefined ? options.deletedGroupIds : inc.deletedGroupIds,
+    allowDestructiveReplace: options.allowDestructiveReplace !== undefined ? options.allowDestructiveReplace : inc.allowDestructiveReplace,
+    allowExpiredPurge: options.allowExpiredPurge !== undefined ? options.allowExpiredPurge : inc.allowExpiredPurge,
+    todayJST: options.todayJST
+  };
+
+  const groups = Array.isArray(inc.groups)
+    ? mergeServerGroups(prev.groups || [], inc.groups, mergedOptions)
+    : (Array.isArray(prev.groups) ? prev.groups : []);
+
+  const events = Array.isArray(inc.events)
+    ? mergeServerEvents(prev.events || [], inc.events, mergedOptions)
+    : (Array.isArray(prev.events) ? prev.events : []);
+
+  const now = new Date();
+  const nextVersion = (Number(prev.version) || 0) + 1;
+
+  return {
+    version: nextVersion,
+    syncedAt: now.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }),
+    syncedAtIso: now.toISOString(),
+    lastAction: inc.lastAction || '画面操作・データ更新',
+    totalGroups: groups.length,
+    totalEvents: events.length,
+    groups,
+    events
+  };
+}
+
+// GitHub Cloud Storage Sync Configuration (configured via Render Environment variable GITHUB_TOKEN)
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
+const GITHUB_OWNER = 'srapi122';
+const GITHUB_REPO = 'idol-schedule';
+const GITHUB_FILE = 'current_state.json';
+
+let hasHydratedFromGitHub = false;
+let stateMutationChain = Promise.resolve();
+let githubPushChain = Promise.resolve();
+let latestPendingGitHubPush = null;
+
+function githubApiRequest(apiPath, method, body = null) {
+  return new Promise((resolve, reject) => {
+    if (!GITHUB_TOKEN) return reject(new Error('GITHUB_TOKEN not configured'));
+    const options = {
+      hostname: 'api.github.com',
+      port: 443,
+      path: apiPath,
+      method: method,
+      headers: {
+        'User-Agent': 'Node-Idol-Cloud-Sync',
+        'Authorization': `Bearer ${GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    };
+    if (body) options.headers['Content-Type'] = 'application/json';
+
+    const req = https.request(options, (res) => {
+      let data = '';
+      res.on('data', chunk => data += chunk);
+      res.on('end', () => {
+        let parsed;
+        try { parsed = JSON.parse(data); } catch (e) { parsed = data; }
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          resolve(parsed);
+        } else {
+          reject(new Error(`GitHub API [${res.statusCode}]: ${typeof parsed === 'object' ? (parsed.message || JSON.stringify(parsed)) : parsed}`));
+        }
+      });
+    });
+    req.on('error', reject);
+    if (body) req.write(JSON.stringify(body));
+    req.end();
+  });
+}
+
+// Push state to GitHub repo asynchronously
+async function pushStateToGitHub(contentJsonStr, commitMsg = 'Update state via cloud sync') {
+  try {
+    const apiPath = `/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
+    let sha = undefined;
+    try {
+      const existing = await githubApiRequest(apiPath, 'GET');
+      if (existing && existing.sha) sha = existing.sha;
+    } catch (e) {}
+
+    const payload = {
+      message: commitMsg,
+      content: Buffer.from(contentJsonStr, 'utf8').toString('base64'),
+      branch: 'main'
+    };
+    if (sha) payload.sha = sha;
+    await githubApiRequest(apiPath, 'PUT', payload);
+    console.log('[GitHub Cloud Sync] current_state.json successfully committed to GitHub!');
+  } catch (err) {
+    console.error('[GitHub Cloud Sync] Push failed:', err.message);
+  }
+}
+
+// Serialize & coalesce GitHub commits so rapid POSTs never hit GitHub 409 SHA conflicts
+function queueGitHubPush(contentJsonStr, commitMsg = 'Update state via cloud sync') {
+  latestPendingGitHubPush = { contentJsonStr, commitMsg };
+  githubPushChain = githubPushChain.then(async () => {
+    if (!latestPendingGitHubPush) return;
+    const job = latestPendingGitHubPush;
+    latestPendingGitHubPush = null;
+    await pushStateToGitHub(job.contentJsonStr, job.commitMsg);
+  }).catch(() => {});
+  return githubPushChain;
+}
+
+// Load state from GitHub first on cold start (when GITHUB_TOKEN is configured) so Render restarts never resurrect stale baked-in JSON
+async function fetchCurrentState(forceGitHub = false) {
+  const localPath = path.join(__dirname, 'current_state.json');
+  let localData = null;
+
+  if (fs.existsSync(localPath)) {
+    try {
+      const parsedLocal = JSON.parse(fs.readFileSync(localPath, 'utf8'));
+      if (parsedLocal && (Array.isArray(parsedLocal.groups) || Array.isArray(parsedLocal.events))) {
+        localData = parsedLocal;
+      }
+    } catch (e) {}
+  }
+
+  const shouldQueryGitHub = (GITHUB_TOKEN && (!hasHydratedFromGitHub || forceGitHub)) || !localData;
+  if (shouldQueryGitHub && GITHUB_TOKEN) {
+    try {
+      const apiPath = `/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
+      const fileRes = await githubApiRequest(apiPath, 'GET');
+      if (fileRes && fileRes.content) {
+        const decoded = Buffer.from(fileRes.content, 'base64').toString('utf8');
+        const ghData = JSON.parse(decoded);
+        if (ghData && (Array.isArray(ghData.groups) || Array.isArray(ghData.events))) {
+          const ghVer = Number(ghData.version) || 0;
+          const localVer = Number(localData?.version) || 0;
+          const ghMs = getStateTimestampMs(ghData);
+          const localMs = getStateTimestampMs(localData);
+          const localIsNewer = Boolean(localData) && (
+            localVer > ghVer ||
+            (localVer === ghVer && !Number.isNaN(localMs) && !Number.isNaN(ghMs) && localMs > ghMs)
+          );
+          hasHydratedFromGitHub = true;
+          if (!localIsNewer) {
+            fs.writeFileSync(localPath, JSON.stringify(ghData, null, 2), 'utf8');
+            return ghData;
+          }
+          return localData;
+        }
+      }
+    } catch (err) {
+      console.log('[GitHub Cloud Sync] GitHub hydration unavailable, falling back to local state:', err.message);
+    }
+  }
+
+  if (localData) {
+    return localData;
+  }
+
+  return { version: 0, groups: [], events: [], totalGroups: 0, totalEvents: 0 };
+}
+
 // Request Handler
 const server = http.createServer(async (req, res) => {
   const parsedUrl = url.parse(req.url, true);
@@ -1193,151 +1621,84 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-// GitHub Cloud Storage Sync Configuration (configured via Render Environment variable GITHUB_TOKEN)
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
-const GITHUB_OWNER = 'srapi122';
-const GITHUB_REPO = 'idol-schedule';
-const GITHUB_FILE = 'current_state.json';
-
-function githubApiRequest(apiPath, method, body = null) {
-  return new Promise((resolve, reject) => {
-    if (!GITHUB_TOKEN) return reject(new Error('GITHUB_TOKEN not configured'));
-    const options = {
-      hostname: 'api.github.com',
-      port: 443,
-      path: apiPath,
-      method: method,
-      headers: {
-        'User-Agent': 'Node-Idol-Cloud-Sync',
-        'Authorization': `Bearer ${GITHUB_TOKEN}`,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
-    };
-    if (body) options.headers['Content-Type'] = 'application/json';
-
-    const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        let parsed;
-        try { parsed = JSON.parse(data); } catch (e) { parsed = data; }
-        if (res.statusCode >= 200 && res.statusCode < 300) {
-          resolve(parsed);
-        } else {
-          reject(new Error(`GitHub API [${res.statusCode}]: ${typeof parsed === 'object' ? (parsed.message || JSON.stringify(parsed)) : parsed}`));
-        }
-      });
-    });
-    req.on('error', reject);
-    if (body) req.write(JSON.stringify(body));
-    req.end();
-  });
-}
-
-// Push state to GitHub repo asynchronously
-async function pushStateToGitHub(contentJsonStr, commitMsg = 'Update state via cloud sync') {
-  try {
-    const apiPath = `/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
-    let sha = undefined;
-    try {
-      const existing = await githubApiRequest(apiPath, 'GET');
-      if (existing && existing.sha) sha = existing.sha;
-    } catch (e) {}
-
-    const payload = {
-      message: commitMsg,
-      content: Buffer.from(contentJsonStr, 'utf8').toString('base64'),
-      branch: 'main'
-    };
-    if (sha) payload.sha = sha;
-    await githubApiRequest(apiPath, 'PUT', payload);
-    console.log('[GitHub Cloud Sync] current_state.json successfully committed to GitHub!');
-  } catch (err) {
-    console.error('[GitHub Cloud Sync] Push failed:', err.message);
-  }
-}
-
-// Load state from local current_state.json (Single Source of Truth), fallback to GitHub if file missing
-async function fetchCurrentState() {
-  const localPath = path.join(__dirname, 'current_state.json');
-  if (fs.existsSync(localPath)) {
-    try {
-      const data = JSON.parse(fs.readFileSync(localPath, 'utf8'));
-      if (data && (Array.isArray(data.groups) || Array.isArray(data.events))) {
-        return data;
-      }
-    } catch (e) {}
-  }
-
-  // Fallback to GitHub only if local current_state.json does not exist
-  try {
-    const apiPath = `/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
-    const fileRes = await githubApiRequest(apiPath, 'GET');
-    if (fileRes && fileRes.content) {
-      const decoded = Buffer.from(fileRes.content, 'base64').toString('utf8');
-      const parsed = JSON.parse(decoded);
-      fs.writeFileSync(localPath, decoded, 'utf8');
-      return parsed;
-    }
-  } catch (err) {
-    console.log('[GitHub Cloud Sync] GitHub fallback unavailable, using empty state');
-  }
-
-  return { groups: [], events: [], totalGroups: 0, totalEvents: 0 };
-}
-
   // API 3: GET /api/state (Load shared cloud state with zero rollback)
   if ((pathname === '/api/state' || pathname === '/api/sync-state') && req.method === 'GET') {
     if (SYNC_TOKEN && SYNC_REQUIRE_READ_AUTH && !isAuthorizedSyncRequest(req)) {
-      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ success: false, authRequired: true, error: 'Unauthorized: 有効な同期トークンが必要です' }));
       return;
     }
     try {
       const cloudState = await fetchCurrentState();
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
-      res.end(JSON.stringify({ success: true, data: cloudState }));
+      const responseData = {
+        ...cloudState,
+        version: Number(cloudState.version) || 0
+      };
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ success: true, data: responseData }));
     } catch (err) {
-      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ success: false, error: err.message }));
     }
     return;
   }
 
-  // API 3: POST /api/sync-state (Save and push state immediately across all devices)
+  // API 3: POST /api/sync-state (Optimistic concurrency + server-side slot/event merge + serialized write)
   if ((pathname === '/api/sync-state' || pathname === '/api/state') && req.method === 'POST') {
     if (SYNC_TOKEN && !isAuthorizedSyncRequest(req)) {
-      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ success: false, authRequired: true, error: 'Unauthorized: 有効な同期トークンが必要です' }));
       return;
     }
     let body = '';
     req.on('data', chunk => { body += chunk; });
-    req.on('end', async () => {
-      try {
-        const state = JSON.parse(body || '{}');
-        const statePath = path.join(__dirname, 'current_state.json');
-        const formatted = {
-          syncedAt: new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }),
-          lastAction: state.lastAction || '画面操作・データ更新',
-          totalGroups: (state.groups || []).length,
-          totalEvents: (state.events || []).length,
-          groups: state.groups || [],
-          events: state.events || []
-        };
-        const jsonStr = JSON.stringify(formatted, null, 2);
-        fs.writeFileSync(statePath, jsonStr, 'utf8');
+    req.on('end', () => {
+      stateMutationChain = stateMutationChain.then(async () => {
+        try {
+          const state = JSON.parse(body || '{}');
+          const statePath = path.join(__dirname, 'current_state.json');
+          const existingState = await fetchCurrentState();
 
-        // Asynchronously commit to GitHub repo as background backup
-        pushStateToGitHub(jsonStr, `Sync: ${state.lastAction || 'Device sync'}`).catch(() => {});
+          if (isSyncConflict(existingState, state)) {
+            res.writeHead(409, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({
+              success: false,
+              conflict: true,
+              error: 'Conflict: サーバー側に新しい状態があります。最新状態を取得してマージしてください。',
+              currentVersion: Number(existingState.version) || 0,
+              currentSyncedAt: existingState.syncedAt || '',
+              currentSyncedAtIso: existingState.syncedAtIso || '',
+              data: {
+                ...existingState,
+                version: Number(existingState.version) || 0
+              }
+            }));
+            return;
+          }
 
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ success: true, message: 'State synced immediately' }));
-      } catch (err) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ success: false, error: err.message }));
-      }
+          const formatted = mergeServerState(existingState, state);
+          const jsonStr = JSON.stringify(formatted, null, 2);
+          fs.writeFileSync(statePath, jsonStr, 'utf8');
+
+          // Asynchronously commit to GitHub repo (serialized/coalesced to avoid SHA conflicts)
+          if (GITHUB_TOKEN) {
+            queueGitHubPush(jsonStr, `Sync: ${formatted.lastAction || 'Device sync'}`).catch(() => {});
+          }
+
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({
+            success: true,
+            message: 'State synced immediately',
+            version: formatted.version,
+            syncedAt: formatted.syncedAt,
+            syncedAtIso: formatted.syncedAtIso,
+            data: formatted
+          }));
+        } catch (err) {
+          res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ success: false, error: err.message }));
+        }
+      }).catch(() => {});
     });
     return;
   }
@@ -1395,8 +1756,12 @@ async function fetchCurrentState() {
     }
 
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const headers = { 'Content-Type': contentType };
+    if (ext === '.js' || ext === '.css' || ext === '.html') {
+      headers['Cache-Control'] = 'no-cache';
+    }
 
-    res.writeHead(200, { 'Content-Type': contentType });
+    res.writeHead(200, headers);
     fs.createReadStream(filePath).pipe(res);
   });
 });
@@ -1420,6 +1785,11 @@ if (require.main === module) {
     extractAllPerformers,
     parseTicketHtml,
     searchTiget,
-    searchAllTicketSites
+    searchAllTicketSites,
+    mergeServerSchedules,
+    mergeServerEvents,
+    mergeServerGroups,
+    mergeServerState,
+    isSyncConflict
   };
 }
