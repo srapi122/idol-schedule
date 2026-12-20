@@ -199,6 +199,11 @@ class IdolRadarApp {
   constructor() {
     this.isCloudSynced = false;
     this.hasPromptedToken = false;
+    this.lastSyncedVersion = null;
+    this.lastSyncedAt = null;
+    this.lastSyncedAtIso = null;
+    this.cloudSyncPromise = null;
+    this.pendingSyncOptions = null;
     this.hasLocalGroups = (localStorage.getItem(STORAGE_KEY_GROUPS) !== null);
     this.groups = this.loadGroups();
     this.events = this.loadEvents();
@@ -460,38 +465,93 @@ class IdolRadarApp {
     return needsRender;
   }
 
+  recordCloudVersion(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.version !== undefined && data.version !== null) {
+      const v = Number(data.version);
+      if (!Number.isNaN(v)) this.lastSyncedVersion = v;
+    }
+    if (data.syncedAt) this.lastSyncedAt = data.syncedAt;
+    if (data.syncedAtIso) this.lastSyncedAtIso = data.syncedAtIso;
+  }
+
   async syncFromCloud() {
-    try {
-      const res = await fetch('/api/state', {
-        headers: this.getAuthHeaders()
-      });
+    if (this.cloudSyncPromise) {
+      return this.cloudSyncPromise;
+    }
 
-      if (res.status === 401) {
-        this.isCloudSynced = false;
-        this.updateSyncTokenStatus('err', '認証が必要です');
-        this.showToast('クラウド同期にはトークン設定が必要です（推し設定タブで設定）', 'normal');
-        return;
+    this.cloudSyncPromise = (async () => {
+      try {
+        const res = await fetch('/api/state', {
+          cache: 'no-store',
+          headers: this.getAuthHeaders()
+        });
+
+        if (res.status === 401) {
+          this.isCloudSynced = false;
+          this.updateSyncTokenStatus('err', '認証が必要です');
+          this.showToast('クラウド同期にはトークン設定が必要です（推し設定タブで設定）', 'normal');
+          return false;
+        }
+
+        if (!res.ok) return false;
+
+        const result = await res.json();
+        const data = result.data || result;
+        this.recordCloudVersion(data);
+        this.isCloudSynced = true;
+        const hasToken = Boolean(this.getSyncToken());
+        this.updateSyncTokenStatus(hasToken ? 'ok' : 'unset', hasToken ? '設定済み・認証OK' : '未設定');
+
+        const pending = this.pendingSyncOptions;
+        this.pendingSyncOptions = null;
+
+        let needsRender = false;
+        if (pending && pending.allowDestructiveReplace) {
+          // Explicit destructive action queued before initial cloud load: keep user's intended state
+          needsRender = true;
+        } else {
+          needsRender = this.applyCloudStateData(data);
+          if (pending) {
+            if (pending.deletedEventIds && pending.deletedEventIds.size > 0) {
+              this.events = this.events.filter(e => !pending.deletedEventIds.has(e.id));
+              localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
+              needsRender = true;
+            }
+            if (pending.deletedGroupIds && pending.deletedGroupIds.size > 0) {
+              this.groups = this.groups.filter(g => !pending.deletedGroupIds.has(g.id));
+              localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(this.groups));
+              needsRender = true;
+            }
+          }
+        }
+
+        // Automatically clean non-relevant events or expired events after sync
+        const cleaned = this.cleanInvalidEvents(false, !pending);
+        if (cleaned) {
+          needsRender = true;
+        }
+
+        if (needsRender && typeof this.render === 'function') {
+          this.render();
+        }
+
+        if (pending) {
+          await this.syncStateWithAntigravity(pending.action || 'データ同期', {
+            deletedEventIds: pending.deletedEventIds ? [...pending.deletedEventIds] : [],
+            deletedGroupIds: pending.deletedGroupIds ? [...pending.deletedGroupIds] : [],
+            allowDestructiveReplace: Boolean(pending.allowDestructiveReplace)
+          });
+        }
+        return true;
+      } catch (e) {
+        return false;
+      } finally {
+        this.cloudSyncPromise = null;
       }
+    })();
 
-      if (!res.ok) return;
-
-      const result = await res.json();
-      const data = result.data || result;
-      this.isCloudSynced = true;
-      const hasToken = Boolean(this.getSyncToken());
-      this.updateSyncTokenStatus(hasToken ? 'ok' : 'unset', hasToken ? '設定済み・認証OK' : '未設定');
-
-      let needsRender = this.applyCloudStateData(data);
-
-      // Automatically clean non-relevant events or expired events after sync
-      if (this.cleanInvalidEvents(false, true)) {
-        needsRender = true;
-      }
-
-      if (needsRender) {
-        this.render();
-      }
-    } catch (e) {}
+    return this.cloudSyncPromise;
   }
 
   deleteEvent(eventId) {
@@ -504,8 +564,8 @@ class IdolRadarApp {
     this.render();
     this.showToast(`「${target.title}」を削除しました`);
 
-    // Immediately push new state to cloud so server and all devices stay in sync
-    this.syncStateWithAntigravity(`イベント削除: ${target.title}`);
+    // Immediately push new state to cloud with explicit deletedEventIds
+    this.syncStateWithAntigravity(`イベント削除: ${target.title}`, { deletedEventIds: [eventId] });
   }
 
   loadGroups() {
@@ -517,9 +577,9 @@ class IdolRadarApp {
     }
   }
 
-  saveGroups(action = '推しグループ更新') {
+  saveGroups(action = '推しグループ更新', options = {}) {
     localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(this.groups));
-    this.syncStateWithAntigravity(action);
+    return this.syncStateWithAntigravity(action, options);
   }
 
   loadEvents() {
@@ -531,21 +591,71 @@ class IdolRadarApp {
     }
   }
 
-  saveEvents(action = 'イベント更新') {
+  saveEvents(action = 'イベント更新', options = {}) {
     localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
-    this.syncStateWithAntigravity(action);
+    return this.syncStateWithAntigravity(action, options);
   }
 
-  async syncStateWithAntigravity(action = 'データ同期', isRetry = false) {
+  async syncStateWithAntigravity(action = 'データ同期', optionsOrRetry = {}) {
+    const opts = (typeof optionsOrRetry === 'boolean')
+      ? { isRetry: optionsOrRetry, conflictRetries: 0 }
+      : (optionsOrRetry || {});
+    const isRetry = Boolean(opts.isRetry);
+    const conflictRetries = Number(opts.conflictRetries) || 0;
+    const deletedEventIds = Array.isArray(opts.deletedEventIds) ? opts.deletedEventIds.filter(Boolean) : [];
+    const deletedGroupIds = Array.isArray(opts.deletedGroupIds) ? opts.deletedGroupIds.filter(Boolean) : [];
+    const allowDestructiveReplace = Boolean(opts.allowDestructiveReplace);
+
+    // Centralized hard guard: NEVER POST before initial cloud load completes!
+    if (!this.isCloudSynced) {
+      if (!this.pendingSyncOptions) {
+        this.pendingSyncOptions = {
+          action,
+          deletedEventIds: new Set(),
+          deletedGroupIds: new Set(),
+          allowDestructiveReplace: false
+        };
+      }
+      this.pendingSyncOptions.action = action;
+      deletedEventIds.forEach(id => this.pendingSyncOptions.deletedEventIds.add(id));
+      deletedGroupIds.forEach(id => this.pendingSyncOptions.deletedGroupIds.add(id));
+      if (allowDestructiveReplace) this.pendingSyncOptions.allowDestructiveReplace = true;
+      if (!this.cloudSyncPromise) {
+        this.syncFromCloud();
+      }
+      return false;
+    }
+
     try {
+      const payload = {
+        groups: this.groups,
+        events: this.events,
+        lastAction: action
+      };
+      if (this.lastSyncedVersion !== undefined && this.lastSyncedVersion !== null) {
+        payload.baseVersion = this.lastSyncedVersion;
+      }
+      if (this.lastSyncedAt) {
+        payload.baseSyncedAt = this.lastSyncedAt;
+      }
+      if (this.lastSyncedAtIso) {
+        payload.baseSyncedAtIso = this.lastSyncedAtIso;
+      }
+      if (deletedEventIds.length > 0) {
+        payload.deletedEventIds = deletedEventIds;
+      }
+      if (deletedGroupIds.length > 0) {
+        payload.deletedGroupIds = deletedGroupIds;
+      }
+      if (allowDestructiveReplace) {
+        payload.allowDestructiveReplace = true;
+      }
+
       const res = await fetch('/api/sync-state', {
         method: 'POST',
+        cache: 'no-store',
         headers: this.getAuthHeaders({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify({
-          groups: this.groups,
-          events: this.events,
-          lastAction: action
-        })
+        body: JSON.stringify(payload)
       });
 
       if (res.status === 401) {
@@ -555,14 +665,80 @@ class IdolRadarApp {
           const entered = window.prompt('クラウド保存用の同期トークン（SYNC_TOKEN）を入力してください：');
           if (entered && entered.trim()) {
             this.setSyncToken(entered.trim());
-            return this.syncStateWithAntigravity(action, true);
+            return this.syncStateWithAntigravity(action, { ...opts, isRetry: true });
           }
         }
         this.showToast('同期トークン未設定/不一致のためクラウド保存できませんでした', 'normal');
         return false;
       }
 
+      if (res.status === 409) {
+        let latestData = null;
+        try {
+          const conflictRes = await res.json();
+          if (conflictRes && conflictRes.data) {
+            latestData = conflictRes.data;
+          }
+        } catch (e) {}
+
+        if (!latestData) {
+          try {
+            const getRes = await fetch('/api/state', {
+              cache: 'no-store',
+              headers: this.getAuthHeaders()
+            });
+            if (getRes.ok) {
+              const getJson = await getRes.json();
+              latestData = getJson.data || getJson;
+            }
+          } catch (e) {}
+        }
+
+        if (latestData) {
+          this.recordCloudVersion(latestData);
+          if (!allowDestructiveReplace) {
+            this.applyCloudStateData(latestData);
+            if (deletedEventIds.length > 0) {
+              const delEvSet = new Set(deletedEventIds);
+              this.events = this.events.filter(e => !delEvSet.has(e.id));
+              localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
+            }
+            if (deletedGroupIds.length > 0) {
+              const delGrpSet = new Set(deletedGroupIds);
+              this.groups = this.groups.filter(g => !delGrpSet.has(g.id));
+              localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(this.groups));
+            }
+            if (typeof this.render === 'function') {
+              this.render();
+            }
+          }
+
+          if (conflictRetries < 2) {
+            return this.syncStateWithAntigravity(action, {
+              ...opts,
+              conflictRetries: conflictRetries + 1
+            });
+          }
+        }
+
+        this.showToast('他端末と同時更新が競合しました。最新データを読み込み直しました。', 'normal');
+        return false;
+      }
+
       if (res.ok) {
+        try {
+          const okRes = await res.json();
+          this.recordCloudVersion(okRes);
+          if (okRes && okRes.data) {
+            this.recordCloudVersion(okRes.data);
+            if (!allowDestructiveReplace) {
+              const changed = this.applyCloudStateData(okRes.data);
+              if (changed && typeof this.render === 'function') {
+                this.render();
+              }
+            }
+          }
+        } catch (e) {}
         const hasToken = Boolean(this.getSyncToken());
         this.updateSyncTokenStatus(hasToken ? 'ok' : 'unset', hasToken ? '設定済み・認証OK' : '未設定');
         return true;
@@ -850,12 +1026,13 @@ https://tiget.net/events/sample-nov15`;
             const data = JSON.parse(event.target.result);
             if (data.groups && Array.isArray(data.groups)) {
               this.groups = data.groups;
-              this.saveGroups();
+              localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(this.groups));
             }
             if (data.events && Array.isArray(data.events)) {
               this.events = data.events;
-              this.saveEvents();
+              localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
             }
+            this.syncStateWithAntigravity('バックアップからデータ復元', { allowDestructiveReplace: true });
             this.render();
             this.showToast('バックアップから推しデータを復元しました！', 'success');
           } catch (err) {
@@ -873,7 +1050,7 @@ https://tiget.net/events/sample-nov15`;
       btnDeleteAllEvents.addEventListener('click', () => {
         if (confirm('登録されているすべてのイベントを削除しますか？（推しグループ設定は残ります）')) {
           this.events = [];
-          this.saveEvents();
+          this.saveEvents('全イベント削除', { allowDestructiveReplace: true });
           this.render();
           this.showToast('すべてのイベントを削除しました', 'pink');
         }
@@ -887,8 +1064,9 @@ https://tiget.net/events/sample-nov15`;
         if (confirm('イベントも推しグループも全削除して、完全なまっさら（空）の状態にしますか？')) {
           this.events = [];
           this.groups = [];
-          this.saveEvents();
-          this.saveGroups();
+          localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
+          localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(this.groups));
+          this.syncStateWithAntigravity('全データクリア', { allowDestructiveReplace: true });
           this.render();
           this.showToast('全データをクリアしました。ご自身の推しを登録してください！', 'pink');
         }
@@ -901,8 +1079,9 @@ https://tiget.net/events/sample-nov15`;
         if (confirm('サンプルのデモデータ（かすてら等）を読み込みますか？')) {
           this.groups = [...DEFAULT_GROUPS];
           this.events = [...SAMPLE_EVENTS];
-          this.saveGroups();
-          this.saveEvents();
+          localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(this.groups));
+          localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(this.events));
+          this.syncStateWithAntigravity('デモデータ読み込み', { allowDestructiveReplace: true });
           this.render();
           this.showToast('サンプルデモデータを読み込みました');
         }
@@ -982,10 +1161,9 @@ https://tiget.net/events/sample-nov15`;
             this.cleanInvalidEvents();
 
             if (addedCount > 0 || mergedGroupCount > 0) {
-              this.saveEvents();
+              this.saveEvents('自動巡回より実在チケット追加・複数推し統合');
               this.render();
               this.showToast(`チケットサイトから実在ライブを検知！ (新規: ${addedCount}件, 複数推し出演統合: ${mergedGroupCount}件)`, 'success');
-              this.syncStateWithAntigravity('自動巡回より実在チケット追加・複数推し統合');
             } else {
               this.showToast(data.events && data.events.length > 0 ? '検知されたライブは全て登録済みです' : '直近のチケット販売イベントはありませんでした', 'pink');
             }
@@ -1490,11 +1668,10 @@ https://tiget.net/events/sample-nov15`;
     this.events.sort((a, b) => this.compareEventsByDateAndStartTime(a, b, 'asc'));
 
     if (triggerRender) {
-      this.saveEvents();
+      this.saveEvents('チケットサイトからライブを追加・グループ統合');
       this.render();
       const count = matchedGroups.length;
       this.showToast(`「${ev.title}」（推し${count}組出演）を追加・更新しました！`, 'success');
-      this.syncStateWithAntigravity('チケットサイトからライブを追加・グループ統合');
     }
   }
 
@@ -2523,7 +2700,7 @@ https://tiget.net/events/sample-nov15`;
       card.querySelector('.btn-del-grp').addEventListener('click', () => {
         if (confirm(`「${group.name}」を推しリストから削除しますか？`)) {
           this.groups = this.groups.filter(g => g.id !== group.id);
-          this.saveGroups();
+          this.saveGroups(`グループ削除: ${group.name}`, { deletedGroupIds: [group.id] });
           this.render();
           this.showToast('グループを削除しました');
         }
