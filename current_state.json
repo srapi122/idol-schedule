@@ -1,9 +1,9 @@
 {
-  "version": 2,
-  "syncedAt": "2026/12/21 3:22:10",
-  "syncedAtIso": "2026-12-20T18:22:10.288Z",
-  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
-  "totalGroups": 12,
+  "version": 3,
+  "syncedAt": "2026/12/21 3:23:33",
+  "syncedAtIso": "2026-12-20T18:23:33.890Z",
+  "lastAction": "推しグループ更新",
+  "totalGroups": 13,
   "totalEvents": 76,
   "groups": [
     {
@@ -100,6 +100,14 @@
       "twitter": "",
       "rank": "A",
       "color": "#a855f7",
+      "memo": ""
+    },
+    {
+      "id": "grp-1797791013325",
+      "name": "おやすみセカイ",
+      "twitter": "",
+      "rank": "B",
+      "color": "#ff2a85",
       "memo": ""
     }
   ],
@@ -2230,7 +2238,8 @@
         "スキトオルアオ",
         "tune time capsule",
         "matatabi",
-        "会場側基準に従います"
+        "会場側基準に従います",
+        "始発待ちアン��ーグラウンド"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -3072,7 +3081,8 @@
         "変更",
         "傷害等を起こされた場合",
         "当事者間で問題を解決していただきます",
-        "グットクルー"
+        "グットクルー",
+        "傷害等���起こされた場合"
       ],
       "notes": "TIGET連携 (グットクルー)",
       "schedules": [
