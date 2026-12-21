@@ -1,8 +1,8 @@
 {
-  "version": 3,
-  "syncedAt": "2026/12/21 3:23:33",
-  "syncedAtIso": "2026-12-20T18:23:33.890Z",
-  "lastAction": "推しグループ更新",
+  "version": 4,
+  "syncedAt": "2026/12/21 20:28:45",
+  "syncedAtIso": "2026-12-21T11:28:45.453Z",
+  "lastAction": "タイテ補完 2026-12-21",
   "totalGroups": 13,
   "totalEvents": 76,
   "groups": [
@@ -390,10 +390,10 @@
       "schedules": [
         {
           "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:05",
+          "liveEnd": "20:30",
+          "tokutenStart": "21:30",
+          "tokutenEnd": "22:30"
         }
       ]
     },
@@ -995,10 +995,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:15",
+          "liveEnd": "19:40",
+          "tokutenStart": "19:45",
+          "tokutenEnd": "20:45"
         }
       ]
     },
@@ -1745,10 +1745,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:15",
+          "liveEnd": "19:45",
+          "tokutenStart": "20:00",
+          "tokutenEnd": "21:30"
         }
       ]
     },
@@ -1819,10 +1819,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "12:15",
+          "liveEnd": "12:40",
+          "tokutenStart": "12:45",
+          "tokutenEnd": "13:45"
         },
         {
           "groupId": "grp-1792289674377",
@@ -1931,10 +1931,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:40",
+          "liveEnd": "20:20",
+          "tokutenStart": "20:30",
+          "tokutenEnd": "22:00"
         }
       ]
     },
