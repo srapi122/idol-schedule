@@ -1,10 +1,10 @@
 {
-  "version": 6,
-  "syncedAt": "2026/12/23 16:04:24",
-  "syncedAtIso": "2026-12-23T07:04:24.033Z",
-  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
+  "version": 7,
+  "syncedAt": "2026/12/23 16:05:23",
+  "syncedAtIso": "2026-12-23T07:05:23.733Z",
+  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
   "totalGroups": 13,
-  "totalEvents": 69,
+  "totalEvents": 88,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -113,6 +113,41 @@
   ],
   "events": [
     {
+      "id": "td-idolegion155",
+      "title": "『NEO IDOLEGION FREELIVE Vol.155』クリスマススペシャル🎄",
+      "date": "2026-12-23",
+      "venue": "DHNoA",
+      "openTime": "13:35",
+      "startTime": "13:50",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/idolegion155",
+      "site": "TicketDive",
+      "performers": [
+        "アズラ＝メレク",
+        "ARA IDOL LAB",
+        "Elfleur",
+        "おやすみセカイ",
+        "傾奇隊",
+        "神崎零",
+        "キミリセット",
+        "煌きメリー☆ボップ",
+        "CrazyFantasy",
+        "THAT",
+        "IyamSgx8OqjL1ISGDVfB",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により"
+      ],
+      "notes": "TicketDive連携 (おやすみセカイ)",
+      "schedules": [
+        {
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-kyunpani_photo_vol5",
       "title": "きゅんぱに！クリスマス撮影会",
       "date": "2026-12-24",
@@ -135,6 +170,31 @@
       "schedules": [
         {
           "groupId": "grp-1792826937667",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-kataban_shuffle1224",
+      "title": "KATACOTO＊BANK単独公演vol.54〜歌割シャッフル編〜",
+      "date": "2026-12-24",
+      "venue": "SPACE UENO",
+      "openTime": "",
+      "startTime": "17:55",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/kataban_shuffle1224",
+      "site": "TicketDive",
+      "performers": [
+        "KATACOTO＊BANK",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TicketDive連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -174,6 +234,31 @@
       ]
     },
     {
+      "id": "td-kataban_christmaseve1224",
+      "title": "KATACOTO＊BANK単独公演vol.55〜クリスマスイブ サンタクロース編〜",
+      "date": "2026-12-24",
+      "venue": "SPACE UENO",
+      "openTime": "",
+      "startTime": "20:00",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/kataban_christmaseve1224",
+      "site": "TicketDive",
+      "performers": [
+        "KATACOTO＊BANK",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TicketDive連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-Hb8sdKExgnkm0C",
       "title": "Xmas合同��ェキ会",
       "date": "2026-12-24",
@@ -207,6 +292,34 @@
         },
         {
           "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-AfV4ShRakhxO20",
+      "title": "緊急開催！クリスマスイヴLIVE",
+      "date": "2026-12-24",
+      "venue": "渋谷VIDENT",
+      "openTime": "",
+      "startTime": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/AfV4ShRakhxO20",
+      "site": "TicketDive",
+      "performers": [
+        "なんキニ！",
+        "ハレとハレ！",
+        "Bibbidi Chu",
+        "オカシリゾート",
+        "アオハルブレイブ"
+      ],
+      "notes": "TicketDive連携 (アオハルブレイブ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289697131",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -293,7 +406,9 @@
         "キミと青春をもっと",
         "きゅんぱに！",
         "a class=",
-        "GWlN6E9na83uClqmrUY8"
+        "GWlN6E9na83uClqmrUY8",
+        "遠藤えみり(Claire♡Dolls)",
+        "遠藤えみり(Claire♡Dolls)          div class="
       ],
       "notes": "TicketDive連携 (きゅんぱに！, アオハルブレイブ)",
       "schedules": [
@@ -647,6 +762,41 @@
       ]
     },
     {
+      "id": "td-1226_kma",
+      "title": "LOVE IZ DOLL浜辺ひかり生誕祭2026",
+      "date": "2026-12-26",
+      "venue": "KMA パラダイスホール",
+      "openTime": "11:20",
+      "startTime": "11:50",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/1226_kma",
+      "site": "TicketDive",
+      "performers": [
+        "浜辺ひかり",
+        "LOVE IZ DOLL",
+        "にっぽんワチャチャ",
+        "道玄坂69",
+        "強くてにゅーげーむ",
+        "ミニワチャ",
+        "ぶっとび！パンデミック",
+        "メルクマールメルマール",
+        "PURE MORPH",
+        "Re:Yu",
+        "My Criminal Lovers",
+        "おやすみセカイ"
+      ],
+      "notes": "TicketDive連携 (おやすみセカイ)",
+      "schedules": [
+        {
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "tiget-546232",
       "title": "あいどるたまし〜 Vol.6 ♡彼女がサンタになったら編♡",
       "date": "2026-12-26",
@@ -704,9 +854,25 @@
         "#&lt;Performer:0x00007ff6ecb9eed0&gt;",
         "#&lt;Performer:0x00007ff6ecb9ede0&gt;",
         "#&lt;Performer:0x00007ff6ecb9ecf0&gt;",
-        "#&lt;Performer:0x00007ff6ecb9ebb0&gt;"
+        "#&lt;Performer:0x00007ff6ecb9ebb0&gt;",
+        "#&lt;Performer:0x00007f7bdb7ec2d8&gt;",
+        "#&lt;Performer:0x00007f7bdb7f3f88&gt;",
+        "#&lt;Performer:0x00007f7bdb7f3b50&gt;",
+        "#&lt;Performer:0x00007f7bdb7f39c0&gt;",
+        "#&lt;Performer:0x00007f7bdb7f34e8&gt;",
+        "#&lt;Performer:0x00007f7bdb7f3268&gt;",
+        "#&lt;Performer:0x00007f7bdb7f2f98&gt;",
+        "#&lt;Performer:0x00007f7bdb7f2a98&gt;",
+        "#&lt;Performer:0x00007f7bdb7f2598&gt;",
+        "#&lt;Performer:0x00007f7bdb7f1d28&gt;",
+        "#&lt;Performer:0x00007f7bdb7f13a0&gt;",
+        "#&lt;Performer:0x00007f7bdb7f1030&gt;",
+        "#&lt;Performer:0x00007f7bdb7f0978&gt;",
+        "#&lt;Performer:0x00007f7bdb7f00b8&gt;",
+        "#&lt;Performer:0x00007f7bdb7f7570&gt;",
+        "#&lt;Performer:0x00007f7bdb7f73e0&gt;"
       ],
-      "notes": "TIGET連携 (アオハルブレイブ)",
+      "notes": "TIGET連携 (アオハルブレイブ, おやすみセカイ)",
       "schedules": [
         {
           "groupId": "grp-1792289697131",
@@ -714,6 +880,13 @@
           "liveEnd": "19:40",
           "tokutenStart": "19:45",
           "tokutenEnd": "20:45"
+        },
+        {
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1030,7 +1203,8 @@
         "rewrite",
         "Maison*lily",
         "dream pochette",
-        "『アイコノクラズム』"
+        "『アイコノクラズム』",
+        "びびっとキュート"
       ],
       "notes": "PayLove連携 (アオハルブレイブ)",
       "schedules": [
@@ -1040,6 +1214,48 @@
           "liveEnd": "20:30",
           "tokutenStart": "20:30",
           "tokutenEnd": "21:30"
+        }
+      ]
+    },
+    {
+      "id": "tiget-548968",
+      "title": "「FUTURE: SUPER LIVE」氷のオルゴール☆モーニングパーク編",
+      "date": "2026-12-27",
+      "venue": "大塚FUTURE: ----------------------------------------",
+      "openTime": "08:45",
+      "startTime": "09:00",
+      "status": "considering",
+      "url": "https://tiget.net/events/548968",
+      "site": "TIGET",
+      "performers": [
+        "ファンタジア〜 chocolat d",
+        "純情のアフィリア",
+        "Next☆Rico",
+        "Hey!Say!♡Reviver",
+        "チキータ",
+        "スターリットストーリー",
+        "NORMIL",
+        "AOSTARIA",
+        "Re:INCARNATION",
+        "HEAVENLY",
+        "このアイドルはフィクションです。",
+        "KATACOTO＊BANK",
+        "KATA☆CHU",
+        "SHINKA↑",
+        "虹色幻想曲〜プリズム",
+        "ファンタジア〜",
+        "chocolat d",
+        "NORMiL",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TIGET連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
       ]
     },
@@ -1117,6 +1333,63 @@
       "schedules": [
         {
           "groupId": "grp-1792826937667",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "lp-iprime_15",
+      "title": "『IDOL PRIME powered by gekimori vol.15』【前売券12/27（日）20:00迄販売予定】",
+      "date": "2026-12-27",
+      "venue": "日暮里ネコシアター",
+      "openTime": "",
+      "startTime": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/iprime_15",
+      "site": "LivePocket",
+      "performers": [
+        "アズラ＝メレク",
+        "ADMIRAL×BANQUET",
+        "antares",
+        "生まれつきヒロイン",
+        "音羽柚凪",
+        "おやすみセカイ",
+        "キミリセット",
+        "SHiroFraiN",
+        "新世界ギルドール",
+        "SukiZuna",
+        "青春のフロンティア",
+        "Sepiacode",
+        "TwinQ",
+        "ﾃﾞｨﾃﾞｨｽｺｯｺ!!【DDS!!】",
+        "天使に恋してっ♡",
+        "にちようびのきしかいせい",
+        "ノベルノア",
+        "ビーバイユー",
+        "ぴぅきゅーん",
+        "ビビラビ",
+        "向日葵プリンセス",
+        "まかろんぱぁてぃ",
+        "まだ",
+        "何色でもない。",
+        "瞬きのネビュラ",
+        "MofruRock",
+        "ゆにきゅーと",
+        "代々木女子音楽院",
+        "リボンクロック",
+        "にゃんすきっ♡？",
+        "ゎんみゅー♡？",
+        "ばっきゅん！",
+        "SUPER REPLiCA",
+        "zamurai.tokyo"
+      ],
+      "notes": "LivePocket連携 (おやすみセカイ)",
+      "schedules": [
+        {
+          "groupId": "grp-1797791013325",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1418,6 +1691,39 @@
       ]
     },
     {
+      "id": "td-cbZK7cr8abSj85",
+      "title": "年忘れ",
+      "date": "2026-12-30",
+      "venue": "渋谷VIDENT",
+      "openTime": "",
+      "startTime": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/cbZK7cr8abSj85",
+      "site": "TicketDive",
+      "performers": [
+        "ネコプラpixx.",
+        "Falench.",
+        "SUPER JYAPON"
+      ],
+      "notes": "TicketDive連携 (Falench., SUPER JYAPON)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "12:15",
+          "liveEnd": "12:40",
+          "tokutenStart": "12:45",
+          "tokutenEnd": "13:45"
+        },
+        {
+          "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "lp-shibuya-1230",
       "title": "Falench.単独公演『2026忘年会』",
       "date": "2026-12-30",
@@ -1516,39 +1822,6 @@
       ]
     },
     {
-      "id": "td-cbZK7cr8abSj85",
-      "title": "年忘れ",
-      "date": "2026-12-30",
-      "venue": "渋谷VIDENT",
-      "openTime": "",
-      "startTime": "",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/cbZK7cr8abSj85",
-      "site": "TicketDive",
-      "performers": [
-        "ネコプラpixx.",
-        "Falench.",
-        "SUPER JYAPON"
-      ],
-      "notes": "TicketDive連携 (Falench., SUPER JYAPON)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "12:15",
-          "liveEnd": "12:40",
-          "tokutenStart": "12:45",
-          "tokutenEnd": "13:45"
-        },
-        {
-          "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
       "id": "td-katabanoneman_reborninthesky1231",
       "title": "KATACOTO＊BANKワンマンライブ〜Reborn in the Sky〜",
       "date": "2026-12-31",
@@ -1592,6 +1865,30 @@
       "schedules": [
         {
           "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-t1T4w16PgMXUD7TTPuuF",
+      "title": "アオノシグナル -新年SP- 着物撮影会in鎌倉",
+      "date": "2027-01-02",
+      "venue": "鎌倉",
+      "openTime": "13:00",
+      "startTime": "13:10",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/t1T4w16PgMXUD7TTPuuF",
+      "site": "TicketDive",
+      "performers": [
+        "アオノシグナル"
+      ],
+      "notes": "TicketDive連携 (アオノシグナル)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289423712",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1654,6 +1951,125 @@
       ]
     },
     {
+      "id": "td-EtoileNEWYEAR2027",
+      "title": "Etoile NEW YEAR 2027 DAY1 / DAY2",
+      "date": "2027-01-05",
+      "venue": "上野恩賜公園 野外ステージ / 上野AL-TEMA",
+      "openTime": "12:20",
+      "startTime": "12:40",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/EtoileNEWYEAR2027",
+      "site": "TicketDive",
+      "performers": [
+        "KIDULT.",
+        "ATARAYO",
+        "Ange Mellow",
+        "WinkU",
+        "操り絶望少女",
+        "おやすみセカイ",
+        "キグルミ",
+        "セツナソウ",
+        "天空のシラバス",
+        "天使突抜ニ読ミ",
+        "DRAWCY",
+        "にとくり。",
+        "ひなてん！",
+        "pureran story",
+        "FIRST DREAM",
+        "PALE NOCTURNE",
+        "Bright Charm",
+        "Mavie＆Co.",
+        "MASK OF GODDESS",
+        "LAST PiECE",
+        "リンカ",
+        "林檎を齧った僕たちは。",
+        "ルートプリュフォール",
+        "縷々",
+        "レッスントゥミー",
+        "わんだふるぱれーど！",
+        "ARLEY×EARLY",
+        "iCONiQ",
+        "AiliceNoa",
+        "@youuuuu!!!",
+        "あもるてぃえ",
+        "EverAfter",
+        "OTOMICHI",
+        "KimiTrial",
+        "Jewelry Palette",
+        "すてねこキャッツ",
+        "青春のフロンティア",
+        "チルミチル",
+        "天使の羽衣",
+        "Tool to",
+        "東京CuteCute",
+        "Drug&Drop",
+        "DREAMING MONSTER",
+        "なんキニ！",
+        "Noreco",
+        "HIGH SPIRITS",
+        "pipia",
+        "Blüme",
+        "BrainBeat",
+        "miao",
+        "Maison*Lily",
+        "melnoir",
+        "UNION×CARAT",
+        "LitMelt",
+        "LiVREAL",
+        "REMIC",
+        "リルアムール",
+        "LumiDay",
+        "Red Radiance",
+        "Remi Belle",
+        "CURE",
+        "span cl",
+        "div class=",
+        "業-カルマ-",
+        "KiDULT.",
+        "spiralia",
+        "ぴぅきゅーん",
+        "カリスマめんざいふっ！"
+      ],
+      "notes": "TicketDive連携 (おやすみセカイ)",
+      "schedules": [
+        {
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-KOBEidolport0105",
+      "title": "KOBE IDOLPORT-HAPPY NEW YEAR!!-",
+      "date": "2027-01-05",
+      "venue": "神戸HarborStudio",
+      "openTime": "18:45",
+      "startTime": "19:10",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/KOBEidolport0105",
+      "site": "TicketDive",
+      "performers": [
+        "POLARIS",
+        "グットクルー",
+        "すーぱーぷーばぁー!!",
+        "スイモアマイモン！",
+        "POLARiS"
+      ],
+      "notes": "TicketDive連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-lub_tune_0107",
       "title": "ネクスタリア定期公演「Luv-Tune」TRACK.08",
       "date": "2027-01-07",
@@ -1664,6 +2080,67 @@
       "url": "https://ticketdive.com/event/lub_tune_0107",
       "site": "TicketDive",
       "performers": [
+        "ネクスタリア"
+      ],
+      "notes": "TicketDive連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "lp-gekirev_23",
+      "title": "ゲキモリ！〜REVIVAL〜 vol.23【前売券1/8（金）20:00迄販売予定】",
+      "date": "2027-01-08",
+      "venue": "渋谷 VIDENT",
+      "openTime": "15:40",
+      "startTime": "16:00",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/gekirev_23",
+      "site": "LivePocket",
+      "performers": [
+        "おやすみセカイ",
+        "菅原ひな",
+        "Charmpal Link",
+        "ドキドキハキミノセイ",
+        "ときめきのHoneyPalette",
+        "仲川ちせ（強がりセンセーション）",
+        "はいどーも！テラスマです！",
+        "Mill Project",
+        "TJP",
+        "NØVEL",
+        "キミとバグノイズ",
+        "zamurai.tokyo"
+      ],
+      "notes": "LivePocket連携 (おやすみセカイ)",
+      "schedules": [
+        {
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-kpKtbGomxbQZTiHps8Qp",
+      "title": "Viva☆LIVE",
+      "date": "2027-01-08",
+      "venue": "池袋 SOUND PEACE",
+      "openTime": "18:45",
+      "startTime": "19:00",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/kpKtbGomxbQZTiHps8Qp",
+      "site": "TicketDive",
+      "performers": [
+        "KissBee",
+        "踊れ！神風",
         "ネクスタリア"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
@@ -1890,6 +2367,64 @@
       ]
     },
     {
+      "id": "td-BTB_0109_Veats",
+      "title": "BEAT THE BEAT",
+      "date": "2027-01-09",
+      "venue": "Veats Shibuya",
+      "openTime": "11:00",
+      "startTime": "11:20",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/BTB_0109_Veats",
+      "site": "TicketDive",
+      "performers": [
+        "アオノシグナル",
+        "君と見るそら",
+        "シンデレラ宣言！",
+        "Toi Toi Toi",
+        "NEVER END ROLL",
+        "フューチャーサイダー",
+        "Root mimi"
+      ],
+      "notes": "TicketDive連携 (アオノシグナル)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289423712",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-nonchimaDebutLive",
+      "title": "♡ のんちま デビューライブ ♡",
+      "date": "2027-01-09",
+      "venue": "新宿motion",
+      "openTime": "16:00",
+      "startTime": "16:30",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/nonchimaDebutLive",
+      "site": "TicketDive",
+      "performers": [
+        "のんちま",
+        "LECIEL",
+        "にゃんすきっ♡？",
+        "おやすみセカイ",
+        "ぴぅきゅーん"
+      ],
+      "notes": "TicketDive連携 (おやすみセカイ)",
+      "schedules": [
+        {
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "tiget-545614",
       "title": "アイドル道場-DAY2-",
       "date": "2027-01-10",
@@ -2085,6 +2620,31 @@
       ]
     },
     {
+      "id": "lp-vident0110",
+      "title": "Falench.単独公演『Falench.4才&2027新年会いっしょにお祝い会』",
+      "date": "2027-01-10",
+      "venue": "渋谷VIDENT",
+      "openTime": "",
+      "startTime": "19:15",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/vident0110",
+      "site": "LivePocket",
+      "performers": [
+        "Falench.",
+        "酒気帯びでの入場はお断り。"
+      ],
+      "notes": "LivePocket連携 (Falench.)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-rea_happybirthday0110",
       "title": "月城れあ生誕祭2027〜れあとにゃんだふるぱーてぃー♡〜",
       "date": "2027-01-10",
@@ -2242,6 +2802,37 @@
       "schedules": [
         {
           "groupId": "grp-1792289806064",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-mysta_0112",
+      "title": "My Starry Diary『兎月うたう 生誕祭』",
+      "date": "2027-01-12",
+      "venue": "GOTANDA G6",
+      "openTime": "18:00",
+      "startTime": "18:25",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/mysta_0112",
+      "site": "TicketDive",
+      "performers": [
+        "My Starry Diary",
+        "ゆにきゅーと",
+        "TEARS-ティアーズ-",
+        "きゅんぱに！",
+        "Lunaria",
+        "金澤茉里香（踊れ！神風）",
+        "永宮よる",
+        "LuNaria"
+      ],
+      "notes": "TicketDive連携 (きゅんぱに！)",
+      "schedules": [
+        {
+          "groupId": "grp-1792826937667",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -2435,6 +3026,92 @@
         },
         {
           "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "lp-rui_hapiba2027",
+      "title": "るいALEX生誕祭2027",
+      "date": "2027-01-16",
+      "venue": "DHNoA",
+      "openTime": "10:40",
+      "startTime": "11:00",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/rui_hapiba2027",
+      "site": "LivePocket",
+      "performers": [
+        "SUPER JYAPON        ▼備考",
+        "酒気帯びでの入場はお断り。",
+        "飲食物の持ち込みNG",
+        "SUPER JYAPON"
+      ],
+      "notes": "LivePocket連携 (SUPER JYAPON)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-habafes-collection",
+      "title": "HABAFES COLLECTION 2027 Winter",
+      "date": "2027-01-16",
+      "venue": "テレビ大阪1階多目的ホール",
+      "openTime": "11:30",
+      "startTime": "12:00",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/habafes-collection",
+      "site": "TicketDive",
+      "performers": [
+        "SKE48",
+        "anemoreel",
+        "大阪24区ガールズ",
+        "カラフルスクリーム",
+        "感情線は時をこえて",
+        "キューハチパーセント！",
+        "グットクルー",
+        "GREAT MONKEYS",
+        "サクヤコノハナ",
+        "新章 大阪☆春夏秋冬",
+        "すーぱーぷーばぁー!!",
+        "宇宙♾️プラネクシア",
+        "WT☆Egret",
+        "tune time capsule",
+        "HIGH SPY DOLL",
+        "fille mimi",
+        "ほくりくアイドル部",
+        "POLARiS",
+        "脳内パステル",
+        "HKT48",
+        "あおぞらをキミに",
+        "おちゃメンタル☆パーティー",
+        "COzMICぱれーど",
+        "SPRISE",
+        "W.ダブルヴィー",
+        "手羽先センセーション",
+        "にぃよん！",
+        "NEO BREAK",
+        "#PANnana-パンダの指は実は7本ある。-",
+        "+Alpha",
+        "Merry Mellow",
+        "ワッツ◎さーくる",
+        "div class=",
+        "17 Sun  開催！",
+        "＜Day 1＞",
+        "となります。"
+      ],
+      "notes": "TicketDive連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -3032,9 +3709,62 @@
         "フューチャーサイダー",
         "FRESH CHARM",
         "Poppin",
-        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により"
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "DYf4I7W9IJayESVsW3Gj",
+        "ice-nuts",
+        "f397MfeJFyz4E8Qm2ESe",
+        "ai*ai",
+        "image",
+        "Kitty_z",
+        "君と青",
+        "逆転ねこぱんちっ！",
+        "クマリデパート",
+        "SHAKEBE",
+        "シークレットシャノワール",
+        "silent drop",
+        "彗星♩dropTune°",
+        "宙色シンドローム",
+        "東京CuteCute",
+        "New Crown",
+        "ParaLulu",
+        "星合いのライラック",
+        "mahoroba",
+        "ミスティア！",
+        "Miluμ!",
+        "MOMENT COLLECTION",
+        "LOVE 9 LOVE",
+        "LYSLIY",
+        "Lumi→A",
+        "LEVEL7",
+        "WASURENA",
+        "One Last Bloom",
+        "あいすなっつ",
+        "アイテムはてるてるのみ",
+        "AQA",
+        "ウザ好き！",
+        "ESTLINK☆",
+        "Coloration",
+        "Coloraiton",
+        "Gekk_o",
+        "このアイドルはフィクションです。",
+        "Secret Pinky",
+        "玉響storage",
+        "Tool to",
+        "Palpitink",
+        "BUNGEE GUM.",
+        "vVibe!",
+        "MiiS",
+        "ミライズ",
+        "ミルフィオーレ",
+        "メモワールパルファム",
+        "MORE*",
+        "ラビットビット",
+        "ラフティア",
+        "Rea Lis",
+        "ルートプリュフォール",
+        "LUNARISE"
       ],
-      "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, ネクスタリア, びっくえんじぇる)",
+      "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, ネクスタリア, びっくえんじぇる, アイテムはてるてるのみ)",
       "schedules": [
         {
           "groupId": "grp-1792289326921",
@@ -3066,6 +3796,61 @@
         },
         {
           "groupId": "grp-1792289806064",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-t-idol-squall_12",
+      "title": "TOKYO IDOL SQUALL Vol.12",
+      "date": "2027-01-30",
+      "venue": "恵比寿 Viblue",
+      "openTime": "11:00",
+      "startTime": "11:10",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/t-idol-squall_12",
+      "site": "TicketDive",
+      "performers": [
+        "IVY",
+        "あいすなっつ",
+        "アオハルブレイブ",
+        "思い出とプレゼント",
+        "キミトサクハナ",
+        "再生のルクトゥミー",
+        "PSYRO",
+        "しろくまいんど",
+        "透明な栞",
+        "はいどーも！テラスマです！",
+        "PATI PATI CANDY...☆",
+        "HERO CHARM",
+        "ヒトノユメ",
+        "FLAPSTAR",
+        "Blüme",
+        "Varia Noise.",
+        "Mavie＆Co.",
+        "Misty Syrena",
+        "MiDi ON!",
+        "むーぷり",
+        "LAST PiECE",
+        "ripple link",
+        "Lily",
+        "a class=",
+        "4FdVKlWPsCoNy2y3Cuds"
+      ],
+      "notes": "TicketDive連携 (アオハルブレイブ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289697131",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
