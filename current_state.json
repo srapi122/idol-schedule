@@ -1,10 +1,10 @@
 {
-  "version": 7,
-  "syncedAt": "2026/12/23 16:05:23",
-  "syncedAtIso": "2026-12-23T07:05:23.733Z",
-  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
+  "version": 8,
+  "syncedAt": "2026/12/23 16:05:42",
+  "syncedAtIso": "2026-12-23T07:05:42.174Z",
+  "lastAction": "イベント削除: Xmas合同��ェキ会",
   "totalGroups": 13,
-  "totalEvents": 88,
+  "totalEvents": 87,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -251,47 +251,6 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
-    {
-      "id": "td-Hb8sdKExgnkm0C",
-      "title": "Xmas合同��ェキ会",
-      "date": "2026-12-24",
-      "venue": "グレイドパーク 新宿駅前",
-      "openTime": "",
-      "startTime": "",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/Hb8sdKExgnkm0C",
-      "site": "TicketDive",
-      "performers": [
-        "SUPER JYAPON",
-        "ネコプラpixx.",
-        "Falench.",
-        "ぶっとび！パンデミック",
-        "PiRiRi",
-        "有頂天メリー",
-        "Lって何のLですか？",
-        "LittleSignal",
-        "BANKURUWASE!!",
-        "ユイツムニ",
-        "月とソーダ"
-      ],
-      "notes": "TicketDive連携 (Falench., SUPER JYAPON)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        },
-        {
-          "groupId": "grp-1792289674377",
           "liveStart": "",
           "liveEnd": "",
           "tokutenStart": "",
@@ -1449,7 +1408,7 @@
     },
     {
       "id": "td-plasai_1228DAY3",
-      "title": "『プラ祭超年末SP!!~最終日~』",
+      "title": "『プラ祭超��末SP!!~最終日~』",
       "date": "2026-12-28",
       "venue": "梅田amHALL",
       "openTime": "9:00",
@@ -4000,7 +3959,8 @@
         "アオノシグナル",
         "sp",
         "Name__QVRvS",
-        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により"
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "君と見るそ��"
       ],
       "notes": "TicketDive連携 (アオノシグナル, ネクスタリア)",
       "schedules": [
