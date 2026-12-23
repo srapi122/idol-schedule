@@ -1,8 +1,8 @@
 {
-  "version": 8,
-  "syncedAt": "2026/12/23 16:05:42",
-  "syncedAtIso": "2026-12-23T07:05:42.174Z",
-  "lastAction": "イベント削除: Xmas合同��ェキ会",
+  "version": 9,
+  "syncedAt": "2026/12/23 20:30:58",
+  "syncedAtIso": "2026-12-23T11:30:58.835Z",
+  "lastAction": "タイテ補完 2026-12-23: 13枠",
   "totalGroups": 13,
   "totalEvents": 87,
   "groups": [
@@ -195,10 +195,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:05",
+          "liveEnd": "18:35",
+          "tokutenStart": "18:40",
+          "tokutenEnd": "19:30"
         }
       ]
     },
@@ -251,10 +251,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:10",
+          "liveEnd": "20:50",
+          "tokutenStart": "21:00",
+          "tokutenEnd": "22:00"
         }
       ]
     },
@@ -279,10 +279,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:25",
+          "liveEnd": "19:50",
+          "tokutenStart": "21:10",
+          "tokutenEnd": "22:10"
         }
       ]
     },
@@ -508,24 +508,24 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "09:55",
+          "liveEnd": "10:15",
+          "tokutenStart": "10:55",
+          "tokutenEnd": "11:55"
         },
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "10:35",
+          "liveEnd": "10:55",
+          "tokutenStart": "10:55",
+          "tokutenEnd": "11:55"
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "10:15",
+          "liveEnd": "10:35",
+          "tokutenStart": "10:55",
+          "tokutenEnd": "11:55"
         }
       ]
     },
@@ -662,10 +662,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:00",
+          "liveEnd": "17:20",
+          "tokutenStart": "18:10",
+          "tokutenEnd": "19:10"
         }
       ]
     },
@@ -748,10 +748,10 @@
       "schedules": [
         {
           "groupId": "grp-1797791013325",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:00",
+          "liveEnd": "14:20",
+          "tokutenStart": "14:30",
+          "tokutenEnd": "15:30"
         }
       ]
     },
@@ -842,10 +842,10 @@
         },
         {
           "groupId": "grp-1797791013325",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:55",
+          "liveEnd": "19:15",
+          "tokutenStart": "19:20",
+          "tokutenEnd": "20:20"
         }
       ]
     },
@@ -1349,10 +1349,10 @@
       "schedules": [
         {
           "groupId": "grp-1797791013325",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "10:20",
+          "liveEnd": "10:40",
+          "tokutenStart": "10:50",
+          "tokutenEnd": "11:50"
         }
       ]
     },
@@ -1558,10 +1558,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "13:30",
+          "liveEnd": "13:50",
+          "tokutenStart": "14:00",
+          "tokutenEnd": "15:00"
         }
       ]
     },
@@ -1993,10 +1993,10 @@
       "schedules": [
         {
           "groupId": "grp-1797791013325",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:50",
+          "liveEnd": "16:10",
+          "tokutenStart": "16:40",
+          "tokutenEnd": "17:40"
         }
       ]
     },
@@ -2021,10 +2021,10 @@
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:25",
+          "liveEnd": "20:50",
+          "tokutenStart": "21:00",
+          "tokutenEnd": "22:10"
         }
       ]
     },
@@ -2291,7 +2291,8 @@
         "Meltiadoll",
         "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
         "KATACOTO*BANK",
-        "思い出とプレゼント"
+        "思い出とプレゼント",
+        "シークレットシャ���ワール"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, KATACOTO*BANK)",
       "schedules": [
@@ -2965,7 +2966,8 @@
         "Name__QVRvS",
         "CsPqtpMyJK2PjIwgUgz8",
         "SVhUjsu2hT5ThLGTGcuq",
-        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により"
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
+        "出演＆特典会時���はメンバーの体調不良やスケジュールの都合等の理由により"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル, ネクスタリア)",
       "schedules": [
