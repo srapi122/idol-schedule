@@ -1,8 +1,8 @@
 {
-  "version": 10,
-  "syncedAt": "2026/12/25 10:12:21",
-  "syncedAtIso": "2026-12-25T01:12:21.348Z",
-  "lastAction": "前日以前の過去イベント自動消去",
+  "version": 11,
+  "syncedAt": "2026/12/25 20:37:21",
+  "syncedAtIso": "2026-12-25T11:37:21.599Z",
+  "lastAction": "タイテ補完 2026-12-25 (6枠)",
   "totalGroups": 13,
   "totalEvents": 81,
   "groups": [
@@ -880,10 +880,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:10",
+          "liveEnd": "20:25",
+          "tokutenStart": "20:40",
+          "tokutenEnd": "21:30"
         }
       ]
     },
@@ -1037,10 +1037,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:40",
+          "liveEnd": "18:55",
+          "tokutenStart": "19:05",
+          "tokutenEnd": "19:55"
         }
       ]
     },
@@ -1211,24 +1211,24 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:55",
+          "liveEnd": "19:15",
+          "tokutenStart": "19:20",
+          "tokutenEnd": "20:20"
         },
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:45",
+          "liveEnd": "16:05",
+          "tokutenStart": "16:10",
+          "tokutenEnd": "17:10"
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:05",
+          "liveEnd": "16:25",
+          "tokutenStart": "16:30",
+          "tokutenEnd": "17:30"
         }
       ]
     },
@@ -1933,10 +1933,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:00",
+          "liveEnd": "19:25",
+          "tokutenStart": "20:20",
+          "tokutenEnd": "21:00"
         }
       ]
     },
