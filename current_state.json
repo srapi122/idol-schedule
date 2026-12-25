@@ -1,10 +1,10 @@
 {
-  "version": 11,
-  "syncedAt": "2026/12/25 20:37:21",
-  "syncedAtIso": "2026-12-25T11:37:21.599Z",
-  "lastAction": "タイテ補完 2026-12-25 (6枠)",
+  "version": 12,
+  "syncedAt": "2026/12/26 8:46:21",
+  "syncedAtIso": "2026-12-25T23:46:21.676Z",
+  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
   "totalGroups": 13,
-  "totalEvents": 81,
+  "totalEvents": 77,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -56,7 +56,7 @@
     },
     {
       "id": "grp-1792289727807",
-      "name": "ネクスタリ���",
+      "name": "ネクスタリア",
       "twitter": "nextaria_info",
       "rank": "B",
       "color": "#a855f7",
@@ -113,205 +113,6 @@
   ],
   "events": [
     {
-      "id": "tiget-544112",
-      "title": "GIRLS BE AMBITIOUS!  vol.10 Xmas SP",
-      "date": "2026-12-25",
-      "venue": "白金高輪SELENE STUDIO SELENE b2 セレネ GIRLS BE AMBITIOUS",
-      "openTime": "11:00",
-      "startTime": "11:30",
-      "status": "considering",
-      "url": "https://tiget.net/events/544112",
-      "site": "TIGET",
-      "performers": [
-        "スクリーンショットでの横流しなど",
-        "主催者が不正と判断した方法での購入が発覚した場合",
-        "TIGET",
-        "チゲット",
-        "予約",
-        "取り置き",
-        "販売",
-        "購入",
-        "プラットフォーム",
-        "grabss",
-        "グラブス",
-        "イベント",
-        "ライブ",
-        "予約フォーム",
-        "予約受付フォーム",
-        "アイマイ！",
-        "レギュレーションに準ずります。",
-        "様にお願い申し上げます。",
-        "アオノシグナル"
-      ],
-      "notes": "TIGET連携 (アオノシグナル)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289423712",
-          "liveStart": "14:55",
-          "liveEnd": "15:15",
-          "tokutenStart": "15:25",
-          "tokutenEnd": "16:35"
-        }
-      ]
-    },
-    {
-      "id": "td-yokofes_1225",
-      "title": "横FesｰヨコフェスｰXmas SP！",
-      "date": "2026-12-25",
-      "venue": "中野坂上S.U.B",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/yokofes_1225",
-      "site": "TicketDive",
-      "performers": [
-        "Lunaria",
-        "踊れ！神風",
-        "My Starry Diary",
-        "TERIOS",
-        "neOen",
-        "尾崎ヒカル",
-        "CoTei",
-        "有頂天メリー！",
-        "愛情たっぷり♡おまじなーる♪",
-        "Rociena",
-        "LOVE IT’S",
-        "GrrrDoll",
-        "WinkU",
-        "ココロモノローグ",
-        "アオハルブレイブ",
-        "大スッキ♡新党！",
-        "8ANGEL",
-        "8DOLL",
-        "Claire♡Dolls",
-        "蓋然性オルトイズム",
-        "ひとつキラリ",
-        "ルートプリュフォール",
-        "メモワールパルファム",
-        "キミと青春をもっと",
-        "きゅんぱに！",
-        "a class=",
-        "GWlN6E9na83uClqmrUY8",
-        "遠藤えみり(Claire♡Dolls)",
-        "遠藤えみり(Claire♡Dolls)          div class="
-      ],
-      "notes": "TicketDive連携 (きゅんぱに！, アオハルブレイブ)",
-      "schedules": [
-        {
-          "groupId": "grp-1792826937667",
-          "liveStart": "13:40",
-          "liveEnd": "14:00",
-          "tokutenStart": "14:05",
-          "tokutenEnd": "15:05"
-        },
-        {
-          "groupId": "grp-1792289697131",
-          "liveStart": "14:00",
-          "liveEnd": "14:20",
-          "tokutenStart": "14:25",
-          "tokutenEnd": "15:25"
-        }
-      ]
-    },
-    {
-      "id": "td-livegymXmasLIVE",
-      "title": "ライブジム Xmas LIVE",
-      "date": "2026-12-25",
-      "venue": "渋谷VIDENT",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/livegymXmasLIVE",
-      "site": "TicketDive",
-      "performers": [
-        "ラビットビット",
-        "kimikara（きみから）",
-        "Aproof",
-        "Lって何のLですか？",
-        "LittleSignal",
-        "mahoroba",
-        "君と青",
-        "Blueberry Girls",
-        "SHAKEBE",
-        "Poppin",
-        "Poppin&#x27; Parade",
-        "Lily wonder",
-        "THE EUPHORIA",
-        "SUPER JYAPON",
-        "ネコプラpixx.",
-        "アイテムはてるてるのみ",
-        "Falench.",
-        "ぶっとび！パンデミック",
-        "PHiZZ",
-        "CAL&amp;RES",
-        "なう♡すとれーじ",
-        "KATA☆CHU",
-        "KATACOTO＊BANK",
-        "BUNGEE GUM.",
-        "LAST PiECE",
-        "Name__QVRvS",
-        "KATACOTO*BANK"
-      ],
-      "notes": "TicketDive連携 (KATACOTO*BANK, SUPER JYAPON, アイテムはてるてるのみ, Falench.)",
-      "schedules": [
-        {
-          "groupId": "grp-1792288011098",
-          "liveStart": "14:00",
-          "liveEnd": "14:15",
-          "tokutenStart": "14:20",
-          "tokutenEnd": "15:20"
-        },
-        {
-          "groupId": "grp-1792289674377",
-          "liveStart": "15:00",
-          "liveEnd": "15:15",
-          "tokutenStart": "15:25",
-          "tokutenEnd": "16:25"
-        },
-        {
-          "groupId": "grp-1792289628663",
-          "liveStart": "17:25",
-          "liveEnd": "17:45",
-          "tokutenStart": "17:55",
-          "tokutenEnd": "18:55"
-        },
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "18:05",
-          "liveEnd": "18:25",
-          "tokutenStart": "18:40",
-          "tokutenEnd": "19:40"
-        }
-      ]
-    },
-    {
-      "id": "td-KOBEidolport1215",
-      "title": "KOBE IDOLPORT",
-      "date": "2026-12-25",
-      "venue": "神戸HarborStudio",
-      "openTime": "18:45",
-      "startTime": "19:10",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/KOBEidolport1215",
-      "site": "TicketDive",
-      "performers": [
-        "グットクルー",
-        "tune time capsule",
-        "スイモアマイモン！",
-        "Merry Mellow"
-      ],
-      "notes": "TicketDive連携 (グットクルー)",
-      "schedules": [
-        {
-          "groupId": "grp-1796882175546",
-          "liveStart": "20:25",
-          "liveEnd": "20:50",
-          "tokutenStart": "21:00",
-          "tokutenEnd": "22:10"
-        }
-      ]
-    },
-    {
       "id": "lp-ninespice1226",
       "title": "すこフェス Day19",
       "date": "2026-12-26",
@@ -340,16 +141,16 @@
           "tokutenEnd": "11:55"
         },
         {
-          "groupId": "grp-1792289628663",
-          "liveStart": "10:35",
-          "liveEnd": "10:55",
+          "groupId": "grp-1792289674377",
+          "liveStart": "10:15",
+          "liveEnd": "10:35",
           "tokutenStart": "10:55",
           "tokutenEnd": "11:55"
         },
         {
-          "groupId": "grp-1792289674377",
-          "liveStart": "10:15",
-          "liveEnd": "10:35",
+          "groupId": "grp-1792289628663",
+          "liveStart": "10:35",
+          "liveEnd": "10:55",
           "tokutenStart": "10:55",
           "tokutenEnd": "11:55"
         }
@@ -437,7 +238,8 @@
         "MOMENT COLLECTION",
         "めろばぐ",
         "めろでぃーぷれいす",
-        "Name__QVRvS"
+        "Name__QVRvS",
+        "わんふぁす���"
       ],
       "notes": "TicketDive連携 (ネクスタリア)",
       "schedules": [
@@ -1210,13 +1012,6 @@
       "notes": "TicketDive連携 (Falench., アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
         {
-          "groupId": "grp-1792289326921",
-          "liveStart": "18:55",
-          "liveEnd": "19:15",
-          "tokutenStart": "19:20",
-          "tokutenEnd": "20:20"
-        },
-        {
           "groupId": "grp-1792289628663",
           "liveStart": "15:45",
           "liveEnd": "16:05",
@@ -1229,6 +1024,13 @@
           "liveEnd": "16:25",
           "tokutenStart": "16:30",
           "tokutenEnd": "17:30"
+        },
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "18:55",
+          "liveEnd": "19:15",
+          "tokutenStart": "19:20",
+          "tokutenEnd": "20:20"
         }
       ]
     },
@@ -1587,7 +1389,8 @@
         "変更",
         "先着販売の代金の支払いが完了した時点もしくは抽選の結果当選し",
         "動作保証環境の端末をご持参いただき",
-        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
+        "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に",
+        "ロ��イン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
       ],
       "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
@@ -3263,7 +3066,8 @@
         "傷害等を起こされた場合",
         "当事者間で問題を解決していただきます",
         "グットクルー",
-        "傷害等���起こされた場合"
+        "傷害等���起こされた場合",
+        "傷��等���起こされた場合"
       ],
       "notes": "TIGET連携 (グットクルー)",
       "schedules": [
