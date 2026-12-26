@@ -65,6 +65,9 @@
             <button class="chip" data-filter="status-going">
               <span class="chip-emoji">🎫</span> 参戦予定
             </button>
+            <button class="chip" data-filter="taite-uninvestigated">
+              <span class="chip-emoji">🔍</span> 未調査のみ
+            </button>
           </div>
 
           <!-- Search & Date Bar -->
@@ -647,6 +650,20 @@
               <input type="time" id="evStart">
             </div>
           </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="evTicketDeadline">前売チケット締切</label>
+              <input type="datetime-local" id="evTicketDeadline">
+            </div>
+            <div class="form-group">
+              <label for="evTaiteConfirmedAt">タイテ未公表確認日</label>
+              <div class="taite-confirm-input-row">
+                <input type="date" id="evTaiteConfirmedAt">
+                <button type="button" class="btn-mini-inline" id="btnSetTaiteConfirmedToday">今日</button>
+                <button type="button" class="btn-mini-inline" id="btnClearTaiteConfirmed">解除</button>
+              </div>
+            </div>
+          </div>
           <div class="form-group">
             <label>参戦意向ステータス</label>
             <div class="status-radio-group">
@@ -677,7 +694,7 @@
           </div>
 
           <div class="form-group">
-            <label>出演推しグループとタイテ設定：</label>
+            <label>出演推しグループとタイテ設定（同グループの複数枠も追加可）：</label>
             <div id="eventGroupsFormContainer" class="event-groups-form-container">
               <!-- Checkboxes for registered groups + time inputs -->
             </div>
