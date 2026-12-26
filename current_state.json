@@ -1,8 +1,8 @@
 {
-  "version": 12,
-  "syncedAt": "2026/12/26 8:46:21",
-  "syncedAtIso": "2026-12-25T23:46:21.676Z",
-  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
+  "version": 13,
+  "syncedAt": "2026/12/26 20:42:03",
+  "syncedAtIso": "2026-12-26T11:42:03.444Z",
+  "lastAction": "タイテ補完 2026-12-26: 1/9 KAWAII PARTY CIRCUIT アオノシグナル/SUPER JYAPON、1/9 BEAT THE BEAT アオノシグナル",
   "totalGroups": 13,
   "totalEvents": 77,
   "groups": [
@@ -1935,17 +1935,17 @@
         },
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:15",
+          "liveEnd": "17:35",
+          "tokutenStart": "17:45",
+          "tokutenEnd": "18:45"
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:10",
+          "liveEnd": "19:30",
+          "tokutenStart": "20:00",
+          "tokutenEnd": "21:00"
         },
         {
           "groupId": "grp-1792288011098",
@@ -1979,10 +1979,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "11:20",
+          "liveEnd": "11:45",
+          "tokutenStart": "11:50",
+          "tokutenEnd": "12:50"
         }
       ]
     },
@@ -2908,7 +2908,8 @@
         "Remi Belle",
         "Lunaria",
         "a class=",
-        "Name__QVRvS"
+        "Name__QVRvS",
+        "アオハルブレ��ブ"
       ],
       "notes": "TicketDive連携 (アオハルブレイブ, きゅんぱに！)",
       "schedules": [
