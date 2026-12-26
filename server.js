@@ -466,6 +466,102 @@ function extractJsonLdEventDates(html) {
   return extractJsonLdEventMeta(html).dates;
 }
 
+// Helper: Extract ticket sales deadline (前売締切) as 'YYYY-MM-DDTHH:MM' in JST
+function formatJstIsoDateTimeFromDate(dt) {
+  if (!(dt instanceof Date) || Number.isNaN(dt.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).formatToParts(dt);
+  const map = {};
+  parts.forEach(p => { map[p.type] = p.value; });
+  const hh = map.hour === '24' ? '00' : map.hour;
+  return `${map.year}-${map.month}-${map.day}T${hh}:${map.minute}`;
+}
+
+function buildValidatedDeadline(yearStr, monthStr, dayStr, timeStr, eventDate) {
+  const month = Number(monthStr);
+  const day = Number(dayStr);
+  const [hStr, mStr] = (timeStr || '').split(':');
+  const hour = Number(hStr);
+  const minute = Number(mStr);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+    return '';
+  }
+  const evIso = normalizeDateIso(eventDate || '');
+  let year = yearStr ? Number(yearStr) : (evIso ? Number(evIso.slice(0, 4)) : new Date().getFullYear());
+  if (!yearStr && evIso) {
+    const evMonth = Number(evIso.slice(5, 7));
+    if (month > evMonth + 2) year -= 1; // e.g., Dec sales for Jan event
+  }
+  const dIso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  if (evIso) {
+    const diffDays = (Date.parse(`${dIso}T00:00:00Z`) - Date.parse(`${evIso}T00:00:00Z`)) / 86400000;
+    if (diffDays > 1) return ''; // reject deadline far after event date
+  }
+  return `${dIso}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+}
+
+function extractTicketDeadline(html, eventDate = '') {
+  if (!html || typeof html !== 'string') return '';
+
+  // 1. Check JSON-LD Event.offers.validThrough
+  const jsonLdMatches = html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi);
+  for (const m of jsonLdMatches) {
+    try {
+      const data = JSON.parse(m[1]);
+      const nodes = Array.isArray(data) ? data : [data];
+      for (const node of nodes) {
+        if (!node || typeof node !== 'object') continue;
+        const offers = node.offers;
+        const offerList = Array.isArray(offers) ? offers : (offers ? [offers] : []);
+        for (const offer of offerList) {
+          const validThrough = offer && offer.validThrough;
+          if (typeof validThrough === 'string' && validThrough.trim()) {
+            const dt = new Date(validThrough.trim());
+            const formatted = formatJstIsoDateTimeFromDate(dt);
+            if (formatted) {
+              const evIso = normalizeDateIso(eventDate || '');
+              const dIso = formatted.slice(0, 10);
+              if (!evIso || (Date.parse(`${dIso}T00:00:00Z`) - Date.parse(`${evIso}T00:00:00Z`)) / 86400000 <= 1) {
+                return formatted;
+              }
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  const plainText = cleanMainHtml(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+
+  // 2. Explicit deadline lines
+  const explicitMatch = plainText.match(/(?:前売(?:販売)?締切|販売終了|受付終了|申込締切)[：:\s]*(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})(?:日)?(?:\s*[（(][月火水木金土日][）)])?\s*(\d{1,2}:\d{2})/);
+  if (explicitMatch) {
+    const res = buildValidatedDeadline(explicitMatch[1], explicitMatch[2], explicitMatch[3], explicitMatch[4], eventDate);
+    if (res) return res;
+  }
+
+  // 3. Sales / application period ranges ("販売期間 12/01 20:00 〜 12/26 23:59")
+  const rangeMatch = plainText.match(/(?:販売期間|受付期間|前売(?:販売)?(?:期間|締切)|チケット販売|一般販売)[^。\n]{0,90}?[〜~～-]\s*(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})(?:日)?(?:\s*[（(][月火水木金土日][）)])?\s*(\d{1,2}:\d{2})/);
+  if (rangeMatch) {
+    const res = buildValidatedDeadline(rangeMatch[1], rangeMatch[2], rangeMatch[3], rangeMatch[4], eventDate);
+    if (res) return res;
+  }
+
+  return '';
+}
+
 // Helper: Expand a parsed event into per-day copies when it spans multiple dates
 function buildDailyEventCopies(baseEvent, dates) {
   const uniqueDates = [...new Set((Array.isArray(dates) && dates.length > 0 ? dates : [baseEvent.date]).filter(Boolean))].sort();
@@ -614,6 +710,7 @@ function parseTicketHtml(html, ticketUrl) {
 
   // Robust performers extraction
   const performers = extractAllPerformers(html);
+  const ticketDeadline = extractTicketDeadline(html, date);
 
   return {
     title: title || 'チケットサイト連携ライブ',
@@ -622,6 +719,7 @@ function parseTicketHtml(html, ticketUrl) {
     venue: venue || '都内ライブハウス',
     openTime: openTime || '',
     startTime: startTime || '',
+    ticketDeadline: ticketDeadline || '',
     performers,
     url: ticketUrl
   };
@@ -1164,6 +1262,14 @@ function mergeServerSchedules(existingSchedules, incomingSchedules) {
         ? incSlot[f].trim()
         : (hasNonEmptyTime(exSlot[f]) ? exSlot[f].trim() : '');
     });
+    const mergedStage = hasNonEmptyTime(incSlot.stage)
+      ? incSlot.stage.trim()
+      : (hasNonEmptyTime(exSlot.stage) ? exSlot.stage.trim() : '');
+    if (mergedStage) {
+      combined.stage = mergedStage;
+    } else {
+      delete combined.stage;
+    }
     return combined;
   });
 
@@ -1181,9 +1287,18 @@ function mergeServerEvents(existingEvents, incomingEvents, options = {}) {
   const exArr = Array.isArray(existingEvents) ? existingEvents : [];
   const incArr = Array.isArray(incomingEvents) ? incomingEvents : [];
   const deletedIds = new Set(Array.isArray(options.deletedEventIds) ? options.deletedEventIds : []);
+  const clearTicketDeadlineIds = new Set(Array.isArray(options.clearTicketDeadlineEventIds) ? options.clearTicketDeadlineEventIds : []);
+  const clearTaiteConfirmedIds = new Set(Array.isArray(options.clearTaiteConfirmedEventIds) ? options.clearTaiteConfirmedEventIds : []);
   const allowDestructiveReplace = options.allowDestructiveReplace === true;
   const allowExpiredPurge = options.allowExpiredPurge !== false;
   const todayJST = options.todayJST || getTodayJST();
+
+  const pickLaterIsoDate = (a, b) => {
+    const isoA = normalizeDateIso(a);
+    const isoB = normalizeDateIso(b);
+    if (isoA && isoB) return isoB >= isoA ? isoB : isoA;
+    return isoB || isoA || '';
+  };
 
   if (allowDestructiveReplace) {
     return incArr.map(ev => {
@@ -1233,6 +1348,21 @@ function mergeServerEvents(existingEvents, incomingEvents, options = {}) {
       ]);
       const incHasCustomNote = typeof incEv.notes === 'string' && incEv.notes.trim() !== '' && !incEv.notes.includes('連携');
       const exHasCustomNote = typeof exEv.notes === 'string' && exEv.notes.trim() !== '' && !exEv.notes.includes('連携');
+      const evId = incEv.id || exEv.id || '';
+
+      let mergedDeadline = '';
+      if (!clearTicketDeadlineIds.has(evId)) {
+        mergedDeadline = hasNonEmptyTime(incEv.ticketDeadline)
+          ? incEv.ticketDeadline.trim()
+          : (hasNonEmptyTime(exEv.ticketDeadline) ? exEv.ticketDeadline.trim() : '');
+      }
+
+      let mergedTaiteConfirmed = '';
+      if (!clearTaiteConfirmedIds.has(evId)) {
+        const incConfirmed = incEv.taiteUnannouncedConfirmedAt || incEv.taiteCheckedAt || '';
+        const exConfirmed = exEv.taiteUnannouncedConfirmedAt || exEv.taiteCheckedAt || '';
+        mergedTaiteConfirmed = pickLaterIsoDate(exConfirmed, incConfirmed);
+      }
 
       merged.push({
         ...exEv,
@@ -1241,6 +1371,8 @@ function mergeServerEvents(existingEvents, incomingEvents, options = {}) {
         startTime: hasNonEmptyTime(incEv.startTime) ? incEv.startTime.trim() : (hasNonEmptyTime(exEv.startTime) ? exEv.startTime.trim() : ''),
         venue: (incEv.venue && incEv.venue !== '都内ライブハウス') ? incEv.venue : (exEv.venue || incEv.venue || ''),
         notes: incHasCustomNote ? incEv.notes : (exHasCustomNote ? exEv.notes : (incEv.notes || exEv.notes || '')),
+        ticketDeadline: mergedDeadline,
+        taiteUnannouncedConfirmedAt: mergedTaiteConfirmed,
         performers: mergedPerformers,
         schedules: mergeServerSchedules(exEv.schedules || [], incEv.schedules || [])
       });
@@ -1343,6 +1475,8 @@ function mergeServerState(existingState, incomingBody, options = {}) {
   const mergedOptions = {
     deletedEventIds: options.deletedEventIds !== undefined ? options.deletedEventIds : inc.deletedEventIds,
     deletedGroupIds: options.deletedGroupIds !== undefined ? options.deletedGroupIds : inc.deletedGroupIds,
+    clearTicketDeadlineEventIds: options.clearTicketDeadlineEventIds !== undefined ? options.clearTicketDeadlineEventIds : inc.clearTicketDeadlineEventIds,
+    clearTaiteConfirmedEventIds: options.clearTaiteConfirmedEventIds !== undefined ? options.clearTaiteConfirmedEventIds : inc.clearTaiteConfirmedEventIds,
     allowDestructiveReplace: options.allowDestructiveReplace !== undefined ? options.allowDestructiveReplace : inc.allowDestructiveReplace,
     allowExpiredPurge: options.allowExpiredPurge !== undefined ? options.allowExpiredPurge : inc.allowExpiredPurge,
     todayJST: options.todayJST
@@ -1784,6 +1918,7 @@ if (require.main === module) {
     isPerformerNoise,
     extractAllPerformers,
     parseTicketHtml,
+    extractTicketDeadline,
     searchTiget,
     searchAllTicketSites,
     mergeServerSchedules,
