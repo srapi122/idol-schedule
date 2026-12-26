@@ -2161,7 +2161,6 @@ input[type="color"] {
   font-weight: 700;
   padding: 2px 7px;
   border-radius: var(--radius-pill);
-  text-decoration: line-through;
   white-space: nowrap;
 }
 
