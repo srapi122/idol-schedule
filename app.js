@@ -370,6 +370,12 @@ class IdolRadarApp {
       timeFields.forEach(f => {
         combined[f] = hasVal(localSlot[f]) ? localSlot[f] : (hasVal(cloudSlot[f]) ? cloudSlot[f] : '');
       });
+      const mergedStage = hasVal(localSlot.stage) ? localSlot.stage.trim() : (hasVal(cloudSlot.stage) ? cloudSlot.stage.trim() : '');
+      if (mergedStage) {
+        combined.stage = mergedStage;
+      } else {
+        delete combined.stage;
+      }
       return combined;
     });
 
@@ -435,12 +441,28 @@ class IdolRadarApp {
         const cloudUrlDateKey = cloudEv.url ? `${cloudEv.url}__${this.normalizeDateStr(cloudEv.date)}` : null;
         const localMatch = localEventMap.get(cloudEv.id) || (cloudUrlDateKey ? localEventMap.get(cloudUrlDateKey) : null);
         if (localMatch) {
+          const localConfirmed = localMatch.taiteUnannouncedConfirmedAt || localMatch.taiteCheckedAt || '';
+          const cloudConfirmed = cloudEv.taiteUnannouncedConfirmedAt || cloudEv.taiteCheckedAt || '';
+          const localIso = localConfirmed ? this.normalizeDateStr(localConfirmed) : '';
+          const cloudIso = cloudConfirmed ? this.normalizeDateStr(cloudConfirmed) : '';
+          let mergedConfirmed = '';
+          if (localIso && localIso !== '9999-99-99' && cloudIso && cloudIso !== '9999-99-99') {
+            mergedConfirmed = cloudIso >= localIso ? cloudIso : localIso;
+          } else if (cloudIso && cloudIso !== '9999-99-99') {
+            mergedConfirmed = cloudIso;
+          } else if (localIso && localIso !== '9999-99-99') {
+            mergedConfirmed = localIso;
+          }
+          const cloudDeadline = (cloudEv.ticketDeadline || '').trim();
+          const localDeadline = (localMatch.ticketDeadline || '').trim();
           return {
             ...cloudEv,
             // Preserve user's manual status change (e.g. going)
             status: (localMatch.status && localMatch.status !== 'considering') ? localMatch.status : cloudEv.status,
             // Preserve user's manual custom notes (exclude auto-generated tags)
             notes: (localMatch.notes && !localMatch.notes.includes('連携')) ? localMatch.notes : cloudEv.notes,
+            ticketDeadline: cloudDeadline || localDeadline || '',
+            taiteUnannouncedConfirmedAt: mergedConfirmed,
             // Slot & field-level merge: fill empty local fields from cloud, keep non-empty local values & slots
             schedules: this.mergeEventSchedules(localMatch.schedules || [], cloudEv.schedules || [])
           };
@@ -540,6 +562,8 @@ class IdolRadarApp {
           await this.syncStateWithAntigravity(pending.action || 'データ同期', {
             deletedEventIds: pending.deletedEventIds ? [...pending.deletedEventIds] : [],
             deletedGroupIds: pending.deletedGroupIds ? [...pending.deletedGroupIds] : [],
+            clearTicketDeadlineEventIds: pending.clearTicketDeadlineEventIds ? [...pending.clearTicketDeadlineEventIds] : [],
+            clearTaiteConfirmedEventIds: pending.clearTaiteConfirmedEventIds ? [...pending.clearTaiteConfirmedEventIds] : [],
             allowDestructiveReplace: Boolean(pending.allowDestructiveReplace)
           });
         }
@@ -604,6 +628,8 @@ class IdolRadarApp {
     const conflictRetries = Number(opts.conflictRetries) || 0;
     const deletedEventIds = Array.isArray(opts.deletedEventIds) ? opts.deletedEventIds.filter(Boolean) : [];
     const deletedGroupIds = Array.isArray(opts.deletedGroupIds) ? opts.deletedGroupIds.filter(Boolean) : [];
+    const clearTicketDeadlineEventIds = Array.isArray(opts.clearTicketDeadlineEventIds) ? opts.clearTicketDeadlineEventIds.filter(Boolean) : [];
+    const clearTaiteConfirmedEventIds = Array.isArray(opts.clearTaiteConfirmedEventIds) ? opts.clearTaiteConfirmedEventIds.filter(Boolean) : [];
     const allowDestructiveReplace = Boolean(opts.allowDestructiveReplace);
 
     // Centralized hard guard: NEVER POST before initial cloud load completes!
@@ -613,12 +639,16 @@ class IdolRadarApp {
           action,
           deletedEventIds: new Set(),
           deletedGroupIds: new Set(),
+          clearTicketDeadlineEventIds: new Set(),
+          clearTaiteConfirmedEventIds: new Set(),
           allowDestructiveReplace: false
         };
       }
       this.pendingSyncOptions.action = action;
       deletedEventIds.forEach(id => this.pendingSyncOptions.deletedEventIds.add(id));
       deletedGroupIds.forEach(id => this.pendingSyncOptions.deletedGroupIds.add(id));
+      clearTicketDeadlineEventIds.forEach(id => this.pendingSyncOptions.clearTicketDeadlineEventIds.add(id));
+      clearTaiteConfirmedEventIds.forEach(id => this.pendingSyncOptions.clearTaiteConfirmedEventIds.add(id));
       if (allowDestructiveReplace) this.pendingSyncOptions.allowDestructiveReplace = true;
       if (!this.cloudSyncPromise) {
         this.syncFromCloud();
@@ -646,6 +676,12 @@ class IdolRadarApp {
       }
       if (deletedGroupIds.length > 0) {
         payload.deletedGroupIds = deletedGroupIds;
+      }
+      if (clearTicketDeadlineEventIds.length > 0) {
+        payload.clearTicketDeadlineEventIds = clearTicketDeadlineEventIds;
+      }
+      if (clearTaiteConfirmedEventIds.length > 0) {
+        payload.clearTaiteConfirmedEventIds = clearTaiteConfirmedEventIds;
       }
       if (allowDestructiveReplace) {
         payload.allowDestructiveReplace = true;
@@ -904,6 +940,22 @@ class IdolRadarApp {
     if (btnApplyPaste) {
       btnApplyPaste.addEventListener('click', () => {
         this.applyPasteTextToEventForm();
+      });
+    }
+
+    const btnSetTaiteToday = document.getElementById('btnSetTaiteConfirmedToday');
+    if (btnSetTaiteToday) {
+      btnSetTaiteToday.addEventListener('click', () => {
+        const el = document.getElementById('evTaiteConfirmedAt');
+        if (el) el.value = this.getTodayStr();
+      });
+    }
+
+    const btnClearTaite = document.getElementById('btnClearTaiteConfirmed');
+    if (btnClearTaite) {
+      btnClearTaite.addEventListener('click', () => {
+        const el = document.getElementById('evTaiteConfirmedAt');
+        if (el) el.value = '';
       });
     }
 
@@ -1626,6 +1678,9 @@ https://tiget.net/events/sample-nov15`;
       if (ev.startTime && !existing.startTime) {
         existing.startTime = ev.startTime;
       }
+      if (ev.ticketDeadline && !existing.ticketDeadline) {
+        existing.ticketDeadline = this.normalizeTicketDeadline(ev.ticketDeadline);
+      }
       if (ev.url && !existing.url) existing.url = ev.url;
 
       const groupNames = existing.schedules.map(s => {
@@ -1654,6 +1709,8 @@ https://tiget.net/events/sample-nov15`;
         venue: ev.venue || '都内ライブハウス',
         openTime: ev.openTime || '',
         startTime: ev.startTime || '',
+        ticketDeadline: ev.ticketDeadline ? this.normalizeTicketDeadline(ev.ticketDeadline) : '',
+        taiteUnannouncedConfirmedAt: '',
         status: 'considering',
         url: ev.url,
         site: ev.site || 'チケットサイト',
@@ -1729,12 +1786,164 @@ https://tiget.net/events/sample-nov15`;
     return this.groups.find(g => g.id === groupId);
   }
 
-  // Calculate Overlap score for an event
+  escapeHtmlAttr(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  formatShortDate(dateStr) {
+    const iso = this.normalizeDateStr(dateStr);
+    if (!iso || iso === '9999-99-99') return '';
+    return `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
+  }
+
+  normalizeTicketDeadline(val) {
+    if (!val || typeof val !== 'string') return '';
+    const trimmed = val.trim();
+    if (!trimmed) return '';
+    // Direct YYYY-MM-DDTHH:MM or YYYY-MM-DD HH:MM or YYYY/MM/DD HH:MM
+    const m = trimmed.match(/^(\d{4})[年\/-](\d{1,2})[月\/-](\d{1,2})(?:日)?[T\s]+(\d{1,2}):(\d{2})(?::\d{2})?$/);
+    if (m) {
+      const mm = Number(m[2]);
+      const dd = Number(m[3]);
+      const hh = Number(m[4]);
+      const min = Number(m[5]);
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31 && hh >= 0 && hh <= 23 && min >= 0 && min <= 59) {
+        return `${m[1]}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}T${String(hh).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+      }
+      return '';
+    }
+    // ISO with timezone (e.g. Z or +09:00)
+    const dt = new Date(trimmed);
+    if (!Number.isNaN(dt.getTime())) {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Tokyo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(dt);
+      const map = {};
+      parts.forEach(p => { map[p.type] = p.value; });
+      const hh = map.hour === '24' ? '00' : map.hour;
+      return `${map.year}-${map.month}-${map.day}T${hh}:${map.minute}`;
+    }
+    return '';
+  }
+
+  getTicketDeadlineInfo(event, nowMs = Date.now()) {
+    if (!event || !event.ticketDeadline) return null;
+    const normalized = this.normalizeTicketDeadline(event.ticketDeadline);
+    if (!normalized) return null;
+
+    const targetMs = Date.parse(`${normalized}:00+09:00`);
+    if (Number.isNaN(targetMs)) return null;
+
+    const diffMs = targetMs - nowMs;
+    const mm = Number(normalized.slice(5, 7));
+    const dd = Number(normalized.slice(8, 10));
+    const timePart = normalized.slice(11, 16);
+    const shortDateTime = `${mm}/${dd} ${timePart}`;
+
+    let status = 'normal';
+    let remainingText = '';
+    let badgeClass = 'badge-deadline-normal';
+
+    if (diffMs < 0) {
+      status = 'expired';
+      remainingText = '締切済';
+      badgeClass = 'badge-deadline-expired';
+    } else if (diffMs <= 24 * 3600000) {
+      status = 'urgent';
+      const totalMins = Math.max(1, Math.ceil(diffMs / 60000));
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      remainingText = hrs > 0 ? `あと${hrs}h${mins > 0 ? `${mins}m` : ''}` : `あと${mins}分`;
+      badgeClass = event.status === 'skip' ? 'badge-deadline-normal' : 'badge-deadline-urgent';
+    } else if (diffMs <= 72 * 3600000) {
+      status = 'soon';
+      const hrs = Math.ceil(diffMs / 3600000);
+      const days = Math.floor(hrs / 24);
+      const remHrs = hrs % 24;
+      remainingText = days >= 1 ? `あと${days}日${remHrs > 0 ? `${remHrs}h` : ''}` : `あと${hrs}h`;
+      badgeClass = event.status === 'skip' ? 'badge-deadline-normal' : 'badge-deadline-soon';
+    } else {
+      status = 'normal';
+      const days = Math.ceil(diffMs / 86400000);
+      remainingText = `あと${days}日`;
+      badgeClass = 'badge-deadline-normal';
+    }
+
+    const shortLabel = status === 'expired'
+      ? `前売締切済 (${shortDateTime})`
+      : `前売締切 ${shortDateTime} (${remainingText})`;
+    const detailLabel = status === 'expired'
+      ? `前売締切終了 (${shortDateTime})`
+      : `前売締切: ${shortDateTime}（${remainingText}）`;
+
+    return {
+      status,
+      deadline: normalized,
+      shortDateTime,
+      remainingText,
+      shortLabel,
+      detailLabel,
+      badgeClass
+    };
+  }
+
+  getScheduleDisplayTag(event, slot, sortedSchedules = null) {
+    if (!slot) return '';
+    const stageText = (slot.stage || '').trim();
+    if (stageText) return stageText;
+    const list = Array.isArray(sortedSchedules) ? sortedSchedules : this.sortEventSchedules(event?.schedules || []);
+    const sameGroupSlots = list.filter(s => s && s.groupId === slot.groupId);
+    if (sameGroupSlots.length >= 2) {
+      const idx = sameGroupSlots.indexOf(slot);
+      if (idx >= 0) return `${idx + 1}枠目`;
+    }
+    return '';
+  }
+
+  setEventTaiteConfirmed(eventId, dateStr) {
+    const idx = this.events.findIndex(e => e.id === eventId);
+    if (idx < 0) return false;
+    const ev = this.events[idx];
+    const normalized = dateStr ? this.normalizeDateStr(dateStr) : '';
+    const cleanDate = (normalized && normalized !== '9999-99-99') ? normalized : '';
+    const opts = {};
+    if (!cleanDate && ev.taiteUnannouncedConfirmedAt) {
+      opts.clearTaiteConfirmedEventIds = [ev.id];
+    }
+    this.events[idx] = {
+      ...ev,
+      taiteUnannouncedConfirmedAt: cleanDate
+    };
+    this.saveEvents(
+      cleanDate ? `タイテ未公表確認済 (${cleanDate}): ${ev.title}` : `タイテ確認解除（未調査へ）: ${ev.title}`,
+      opts
+    );
+    this.render();
+    this.showToast(
+      cleanDate ? `未公表確認済（${this.formatShortDate(cleanDate)}）に設定しました` : '未調査に戻しました',
+      'success'
+    );
+    return true;
+  }
+
+  // Calculate Overlap score for an event (deduplicates groupIds so 1 group x 2 slots = 1 group!)
   calculateOverlap(event) {
-    const groupIds = (event.schedules || []).map(s => s.groupId);
-    const eventGroups = groupIds.map(id => this.getGroup(id)).filter(Boolean);
+    const rawSchedules = Array.isArray(event?.schedules) ? event.schedules : [];
+    const uniqueGroupIds = [...new Set(rawSchedules.map(s => s && s.groupId).filter(Boolean))];
+    const eventGroups = uniqueGroupIds.map(id => this.getGroup(id)).filter(Boolean);
     
     const count = eventGroups.length;
+    const slotCount = rawSchedules.length;
     const hasRankS = eventGroups.some(g => g.rank === 'S');
     const hasRankA = eventGroups.some(g => g.rank === 'A');
     const hasRankB = eventGroups.some(g => g.rank === 'B');
@@ -1744,6 +1953,7 @@ https://tiget.net/events/sample-nov15`;
 
     return {
       count,
+      slotCount,
       groups: eventGroups,
       hasRankS,
       hasRankA,
@@ -1924,8 +2134,9 @@ https://tiget.net/events/sample-nov15`;
   }
 
   analyzeTaite(event) {
-    const totalGroups = (event.schedules || []).length;
-    const schedules = (event.schedules || [])
+    const rawSchedules = Array.isArray(event?.schedules) ? event.schedules : [];
+    const totalGroups = new Set(rawSchedules.map(s => s && s.groupId).filter(Boolean)).size;
+    const schedules = rawSchedules
       .map(s => ({
         ...s,
         group: this.getGroup(s.groupId),
@@ -1941,7 +2152,7 @@ https://tiget.net/events/sample-nov15`;
       if (this.isSoloEvent(event) && event.startTime) {
         const startMin = this.timeToMinutes(event.startTime);
         if (startMin !== null) {
-          const s0 = event.schedules[0];
+          const s0 = rawSchedules[0];
           const grp = this.getGroup(s0.groupId);
           const track = grp ? [{
             ...s0,
@@ -1964,11 +2175,25 @@ https://tiget.net/events/sample-nov15`;
           };
         }
       }
+      const confirmedAt = event?.taiteUnannouncedConfirmedAt || '';
+      if (confirmedAt) {
+        const shortConfirmed = this.formatShortDate(confirmedAt) || confirmedAt;
+        return {
+          status: 'unannounced',
+          taiteState: 'confirmed',
+          headline: totalGroups >= 2 ? `推し${totalGroups}組出演（${shortConfirmed}未公表確認済）` : `未公表確認済 (${shortConfirmed})`,
+          badgeClass: 'type-gap',
+          advice: `${confirmedAt} 時点でタイムテーブル未公表を確認済みです。最新情報が公表されたら「タイテ貼付」や編集画面から登録できます。`,
+          gaps: [],
+          schedules: []
+        };
+      }
       return {
         status: 'unannounced',
-        headline: totalGroups >= 2 ? `推し${totalGroups}組出演（タイテ未発表）` : (totalGroups === 1 ? 'タイテ未発表（出演のみ確定）' : 'タイテ未登録'),
+        taiteState: 'uninvestigated',
+        headline: totalGroups >= 2 ? `推し${totalGroups}組出演（タイテ未調査）` : (totalGroups === 1 ? 'タイテ未調査（出演のみ確定）' : 'タイテ未登録'),
         badgeClass: 'type-gap',
-        advice: 'チケット情報から出演は確定していますが、各グループの個別タイテ（出演時間）は未発表です。イベント詳細の「タイテ貼付」や「告知テキストコピペ解析」から登録できます。',
+        advice: 'タイムテーブルはまだ未調査です。調べた結果まだ未公表だった場合は、イベント詳細から「未公表確認済」にマークできます。',
         gaps: [],
         schedules: []
       };
@@ -2124,6 +2349,8 @@ https://tiget.net/events/sample-nov15`;
       list = list.filter(e => this.calculateOverlap(e).hasRankS);
     } else if (this.activeFilter === 'status-going') {
       list = list.filter(e => e.status === 'going');
+    } else if (this.activeFilter === 'taite-uninvestigated') {
+      list = list.filter(e => this.analyzeTaite(e).status === 'unannounced' && !e.taiteUnannouncedConfirmedAt);
     }
 
     // Search query
@@ -2249,8 +2476,19 @@ https://tiget.net/events/sample-nov15`;
       } else if (verdict.status === 'wide-gap') {
         taiteBadgeHtml = `<span class="badge-gap-warn">⏳ 離れすぎ(${verdict.gaps[0]?.diff || ''}分)</span>`;
       } else if (verdict.status === 'unannounced') {
-        taiteBadgeHtml = `<span class="badge-god-taite" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.18); color:var(--text-muted);">⏳ タイテ未発表</span>`;
+        if (event.taiteUnannouncedConfirmedAt) {
+          const shortConf = this.formatShortDate(event.taiteUnannouncedConfirmedAt) || event.taiteUnannouncedConfirmedAt;
+          taiteBadgeHtml = `<span class="badge-taite-confirmed">📋 未公表確認済 (${shortConf})</span>`;
+        } else {
+          taiteBadgeHtml = `<span class="badge-taite-uninvestigated">🔍 タイテ未調査</span>`;
+        }
       }
+
+      // Ticket sales deadline badge
+      const deadlineInfo = this.getTicketDeadlineInfo(event);
+      const deadlineBadgeHtml = deadlineInfo
+        ? `<span class="${deadlineInfo.badgeClass}" title="前売チケット販売締切: ${deadlineInfo.deadline.replace('T', ' ')}">${deadlineInfo.shortLabel}</span>`
+        : '';
 
       // Status tag
       const statusLabels = {
@@ -2259,12 +2497,17 @@ https://tiget.net/events/sample-nov15`;
         skip: '🙅 見送り'
       };
 
-      // Groups mini preview (ordered by performance time)
+      // Groups mini preview (ordered by performance time; supports multiple slots per group)
       const isSolo = this.isSoloEvent(event);
-      const groupsPreviewHtml = this.sortEventSchedules(event.schedules || []).map(s => {
+      const sortedPreviewSchedules = this.sortEventSchedules(event.schedules || []);
+      const shortConfirmedPreview = event.taiteUnannouncedConfirmedAt ? this.formatShortDate(event.taiteUnannouncedConfirmedAt) : '';
+      const groupsPreviewHtml = sortedPreviewSchedules.map(s => {
         const grp = this.getGroup(s.groupId);
         if (!grp) return '';
-        let slotHtml = '<span style="color:var(--text-dim); font-size:11px;">タイテ未発表</span>';
+        const slotTag = this.getScheduleDisplayTag(event, s, sortedPreviewSchedules);
+        let slotHtml = shortConfirmedPreview
+          ? `<span style="color:var(--text-muted); font-size:11px;">未公表確認済 (${shortConfirmedPreview})</span>`
+          : '<span style="color:var(--text-dim); font-size:11px;">未調査</span>';
         if (s.liveStart) {
           slotHtml = `${s.liveStart}〜${s.liveEnd || ''}`;
         } else if (isSolo && event.startTime) {
@@ -2276,6 +2519,7 @@ https://tiget.net/events/sample-nov15`;
               <span class="group-color-dot" style="background:${grp.color};"></span>
               <span class="group-rank-badge rank-${grp.rank}">${grp.rank}</span>
               <span class="group-name-text">${grp.name}</span>
+              ${slotTag ? `<span class="slot-stage-chip">${this.escapeHtmlAttr(slotTag)}</span>` : ''}
             </div>
             <span class="group-slot-time">
               ${slotHtml}
@@ -2308,6 +2552,7 @@ https://tiget.net/events/sample-nov15`;
             ${todayBadgeHtml}
             ${overlapBadgeHtml}
             ${taiteBadgeHtml}
+            ${deadlineBadgeHtml}
             <button type="button" class="btn-del-single-event" title="このイベントを削除">&times;</button>
           </div>
         </div>
@@ -2498,19 +2743,21 @@ https://tiget.net/events/sample-nov15`;
   populateVerdictSelector() {
     this.taiteEventSelect.innerHTML = '';
     
-    // Sort events: multi-group events first
+    // Sort events: unique multi-group events first, tiebreak by total slot count
     const sorted = [...this.events].sort((a, b) => {
-      const countA = (a.schedules || []).length;
-      const countB = (b.schedules || []).length;
-      return countB - countA;
+      const ovA = this.calculateOverlap(a);
+      const ovB = this.calculateOverlap(b);
+      if (ovB.count !== ovA.count) return ovB.count - ovA.count;
+      return ovB.slotCount - ovA.slotCount;
     });
 
     sorted.forEach(ev => {
       const opt = document.createElement('option');
       opt.value = ev.id;
-      const count = (ev.schedules || []).length;
+      const ov = this.calculateOverlap(ev);
       const timeStr = ev.startTime ? ` ${ev.startTime}〜` : '';
-      opt.textContent = `${ev.date.slice(5)}${timeStr} 『${ev.title}』 (${count}組出演)`;
+      const countLabel = ov.slotCount > ov.count ? `${ov.count}組 / ${ov.slotCount}枠` : `${ov.count}組出演`;
+      opt.textContent = `${ev.date.slice(5)}${timeStr} 『${ev.title}』 (${countLabel})`;
       this.taiteEventSelect.appendChild(opt);
     });
 
@@ -2558,6 +2805,7 @@ https://tiget.net/events/sample-nov15`;
         `;
       }
 
+      const slotTag = this.getScheduleDisplayTag(event, sch, verdict.schedules);
       const slotTimeLabel = sch.isSoloStartFallback
         ? `出演: ${sch.liveStart}〜 (START)`
         : `出演: ${sch.liveStart}〜${sch.liveEnd || ''}`;
@@ -2572,6 +2820,7 @@ https://tiget.net/events/sample-nov15`;
               <span class="group-color-dot" style="background:${grp.color};"></span>
               ${grp.name}
               <span class="group-rank-badge rank-${grp.rank}">${grp.rank}</span>
+              ${slotTag ? `<span class="slot-stage-chip">${this.escapeHtmlAttr(slotTag)}</span>` : ''}
             </span>
             <span class="group-slot-time">${slotTimeLabel}</span>
           </div>
@@ -2951,47 +3200,87 @@ https://tiget.net/events/sample-nov15`;
       return { liveStart, liveEnd, tokutenStart, tokutenEnd };
     };
 
-    // 5. Matched Groups & Taite extraction (single-line AND multi-line)
+    // 4.5 Ticket sales deadline extraction (前売締切 / 販売期間〜)
+    let ticketDeadline = '';
+    const inferDeadlineDateTime = (yearStr, monthStr, dayStr, timeStr) => {
+      const mm = Number(monthStr);
+      const dd = Number(dayStr);
+      const [hStr, minStr] = (timeStr || '').split(':');
+      const hh = Number(hStr);
+      const min = Number(minStr);
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31 || hh < 0 || hh > 23 || min < 0 || min > 59) return '';
+      let yr = yearStr ? Number(yearStr) : Number((date || this.getTodayStr()).slice(0, 4));
+      if (!yearStr && date) {
+        const evM = Number(date.slice(5, 7));
+        if (mm > evM + 2) yr -= 1;
+      }
+      return `${yr}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}T${String(hh).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+    };
+    const explicitDl = normRaw.match(/(?:前売(?:販売)?締切|販売終了|受付終了|申込締切)[：:\s]*(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})(?:日)?(?:\s*\([月火水木金土日]\))?\s*(\d{1,2}:\d{2})/);
+    if (explicitDl) {
+      ticketDeadline = inferDeadlineDateTime(explicitDl[1], explicitDl[2], explicitDl[3], explicitDl[4]);
+    } else {
+      const rangeDl = normRaw.match(/(?:販売期間|受付期間|前売(?:販売)?(?:期間|締切)|チケット販売)[^\n]{0,80}?[〜~～-]\s*(?:(202\d)[年/.-])?(\d{1,2})[月/.-](\d{1,2})(?:日)?(?:\s*\([月火水木金土日]\))?\s*(\d{1,2}:\d{2})/);
+      if (rangeDl) {
+        ticketDeadline = inferDeadlineDateTime(rangeDl[1], rangeDl[2], rangeDl[3], rangeDl[4]);
+      }
+    }
+
+    // 5. Matched Groups & Taite extraction (single-line, multi-line, AND multiple slots per group!)
     const schedules = [];
     this.groups.forEach(group => {
       const regexes = this.getGroupRegexes(group.name);
       if (regexes.length === 0 || !regexes.some(r => r.test(normRaw))) return;
 
-      let liveStart = '';
-      let liveEnd = '';
-      let tokutenStart = '';
-      let tokutenEnd = '';
+      const groupSlots = [];
+      const pushOrMergeSlot = (slot) => {
+        const hasAnyTime = Boolean(slot.liveStart || slot.liveEnd || slot.tokutenStart || slot.tokutenEnd);
+        if (!hasAnyTime) return;
+        const dup = groupSlots.find(s =>
+          s.liveStart === slot.liveStart &&
+          s.liveEnd === slot.liveEnd &&
+          s.tokutenStart === slot.tokutenStart &&
+          s.tokutenEnd === slot.tokutenEnd
+        );
+        if (dup) return;
+        // If there is an existing slot missing tokutenStart and the new slot only has tokutenStart, merge into it
+        if (!slot.liveStart && !slot.liveEnd && (slot.tokutenStart || slot.tokutenEnd)) {
+          const waiting = groupSlots.find(s => !s.tokutenStart);
+          if (waiting) {
+            if (!waiting.tokutenStart) waiting.tokutenStart = slot.tokutenStart;
+            if (!waiting.tokutenEnd) waiting.tokutenEnd = slot.tokutenEnd;
+            return;
+          }
+        }
+        groupSlots.push({ groupId: group.id, ...slot });
+      };
 
       for (let i = 0; i < normLines.length; i++) {
         const line = normLines[i];
         if (!regexes.some(r => r.test(line))) continue;
 
-        const sameLineParsed = extractTimesFromLine(line, true);
-        if (!liveStart && sameLineParsed.liveStart) {
-          liveStart = sameLineParsed.liveStart;
-          liveEnd = sameLineParsed.liveEnd;
-        } else if (!liveEnd && sameLineParsed.liveEnd) {
-          liveEnd = sameLineParsed.liveEnd;
-        }
-        if (!tokutenStart && sameLineParsed.tokutenStart) {
-          tokutenStart = sameLineParsed.tokutenStart;
-          tokutenEnd = sameLineParsed.tokutenEnd;
-        } else if (!tokutenEnd && sameLineParsed.tokutenEnd) {
-          tokutenEnd = sameLineParsed.tokutenEnd;
-        }
-
-        // Check if this line is just a multi-group lineup list (e.g. "■出演: A / B")
         const matchingGroupsOnLine = this.groups.filter(g => this.getGroupRegexes(g.name).some(r => r.test(line)));
         const isLineupHeader = matchingGroupsOnLine.length >= 2 || /(?:^|\s)[■◆●]?\s*出演/i.test(line);
+
+        let liveStart = '';
+        let liveEnd = '';
+        let tokutenStart = '';
+        let tokutenEnd = '';
+
+        const sameLineParsed = extractTimesFromLine(line, true);
+        if (sameLineParsed.liveStart) liveStart = sameLineParsed.liveStart;
+        if (sameLineParsed.liveEnd) liveEnd = sameLineParsed.liveEnd;
+        if (sameLineParsed.tokutenStart) tokutenStart = sameLineParsed.tokutenStart;
+        if (sameLineParsed.tokutenEnd) tokutenEnd = sameLineParsed.tokutenEnd;
 
         if (!isLineupHeader && (!liveStart || !tokutenStart)) {
           for (let j = i + 1; j <= Math.min(i + 3, normLines.length - 1); j++) {
             const nextLine = normLines[j];
-            // Stop if next line belongs to another registered group
             const hitsOtherGroup = this.groups.some(
               other => other.id !== group.id && this.getGroupRegexes(other.name).some(r => r.test(nextLine))
             );
-            if (hitsOtherGroup) break;
+            const hitsSameGroup = regexes.some(r => r.test(nextLine));
+            if (hitsOtherGroup || hitsSameGroup) break;
 
             const subParsed = extractTimesFromLine(nextLine, false);
             if (!liveStart && subParsed.liveStart) {
@@ -3006,16 +3295,20 @@ https://tiget.net/events/sample-nov15`;
           }
         }
 
-        if (liveStart && tokutenStart) break;
+        pushOrMergeSlot({ liveStart, liveEnd, tokutenStart, tokutenEnd });
       }
 
-      schedules.push({
-        groupId: group.id,
-        liveStart,
-        liveEnd,
-        tokutenStart,
-        tokutenEnd
-      });
+      if (groupSlots.length > 0) {
+        groupSlots.forEach(s => schedules.push(s));
+      } else {
+        schedules.push({
+          groupId: group.id,
+          liveStart: '',
+          liveEnd: '',
+          tokutenStart: '',
+          tokutenEnd: ''
+        });
+      }
     });
 
     // Standalone times fallback (useful when pasting a solo live schedule without repeating group name)
@@ -3041,6 +3334,7 @@ https://tiget.net/events/sample-nov15`;
       venue,
       openTime,
       startTime,
+      ticketDeadline,
       hasTitle,
       hasDate,
       hasVenue,
@@ -3090,6 +3384,22 @@ https://tiget.net/events/sample-nov15`;
       }
     }
 
+    if (hasVal(parsed.ticketDeadline)) {
+      const normDl = this.normalizeTicketDeadline(parsed.ticketDeadline);
+      if (normDl) {
+        if (hasVal(updatedEvent.ticketDeadline) && this.normalizeTicketDeadline(updatedEvent.ticketDeadline) !== normDl) {
+          conflicts.push(`前売締切(${updatedEvent.ticketDeadline})`);
+          if (overwriteExisting) {
+            updatedEvent.ticketDeadline = normDl;
+            appliedCount++;
+          }
+        } else if (!hasVal(updatedEvent.ticketDeadline)) {
+          updatedEvent.ticketDeadline = normDl;
+          appliedCount++;
+        }
+      }
+    }
+
     let sourceSchedules = Array.isArray(parsed.schedules) ? parsed.schedules : [];
     if (
       sourceSchedules.length === 0 &&
@@ -3107,20 +3417,47 @@ https://tiget.net/events/sample-nov15`;
       tokutenEnd: '特典会終了'
     };
 
+    // Match slots by `${groupId}__${occurrence}` so multiple slots per group stay distinct!
+    const existingByGroupOcc = new Map();
+    const exOccCounts = new Map();
+    updatedEvent.schedules.forEach(s => {
+      if (!s || !s.groupId) return;
+      const occ = exOccCounts.get(s.groupId) || 0;
+      exOccCounts.set(s.groupId, occ + 1);
+      existingByGroupOcc.set(`${s.groupId}__${occ}`, s);
+    });
+
+    const srcOccCounts = new Map();
+    const srcTotals = new Map();
     sourceSchedules.forEach(ps => {
+      if (ps && ps.groupId) srcTotals.set(ps.groupId, (srcTotals.get(ps.groupId) || 0) + 1);
+    });
+
+    sourceSchedules.forEach(ps => {
+      if (!ps || !ps.groupId) return;
+      const occ = srcOccCounts.get(ps.groupId) || 0;
+      srcOccCounts.set(ps.groupId, occ + 1);
+      const key = `${ps.groupId}__${occ}`;
+
       const grp = this.getGroup(ps.groupId);
       const grpName = grp ? grp.name : ps.groupId;
-      let existing = updatedEvent.schedules.find(s => s.groupId === ps.groupId);
+      const occSuffix = (srcTotals.get(ps.groupId) > 1 || (exOccCounts.get(ps.groupId) || 0) > 1) ? `[${occ + 1}枠目]` : '';
+      let existing = existingByGroupOcc.get(key);
       if (!existing) {
         existing = { groupId: ps.groupId, liveStart: '', liveEnd: '', tokutenStart: '', tokutenEnd: '' };
+        if (hasVal(ps.stage)) existing.stage = ps.stage.trim();
         updatedEvent.schedules.push(existing);
+        existingByGroupOcc.set(key, existing);
+        appliedCount++;
+      } else if (hasVal(ps.stage) && !hasVal(existing.stage)) {
+        existing.stage = ps.stage.trim();
         appliedCount++;
       }
 
       ['liveStart', 'liveEnd', 'tokutenStart', 'tokutenEnd'].forEach(field => {
         if (!hasVal(ps[field])) return;
         if (hasVal(existing[field]) && existing[field] !== ps[field]) {
-          conflicts.push(`${grpName}の${fieldLabels[field]}(${existing[field]})`);
+          conflicts.push(`${grpName}${occSuffix}の${fieldLabels[field]}(${existing[field]})`);
           if (overwriteExisting) {
             existing[field] = ps[field];
             appliedCount++;
@@ -3150,20 +3487,28 @@ https://tiget.net/events/sample-nov15`;
     const parsed = this.parseNoticeText(text);
     const evOpenEl = document.getElementById('evOpen');
     const evStartEl = document.getElementById('evStart');
+    const evDeadlineEl = document.getElementById('evTicketDeadline');
 
     const checkedGroupIds = [];
     const currentSchedules = [];
-    this.groups.forEach(grp => {
-      const chk = document.getElementById(`chk_${grp.id}`);
+    const cardEls = Array.from(document.querySelectorAll('#eventGroupsFormContainer .group-slot-input-card'));
+    cardEls.forEach(card => {
+      const gid = card.dataset.groupId;
+      const chk = card.querySelector(`#chk_${gid}`);
       if (chk && chk.checked) {
-        checkedGroupIds.push(grp.id);
-        const grid = document.getElementById(`timesGrid_${grp.id}`);
-        currentSchedules.push({
-          groupId: grp.id,
-          liveStart: grid.querySelector('.inp-live-start').value,
-          liveEnd: grid.querySelector('.inp-live-end').value,
-          tokutenStart: grid.querySelector('.inp-toku-start').value,
-          tokutenEnd: grid.querySelector('.inp-toku-end').value
+        checkedGroupIds.push(gid);
+        const blocks = Array.from(card.querySelectorAll('.slot-entry-block'));
+        blocks.forEach(block => {
+          const stage = block.querySelector('.inp-slot-stage')?.value.trim() || '';
+          const slot = {
+            groupId: gid,
+            liveStart: block.querySelector('.inp-live-start')?.value || '',
+            liveEnd: block.querySelector('.inp-live-end')?.value || '',
+            tokutenStart: block.querySelector('.inp-toku-start')?.value || '',
+            tokutenEnd: block.querySelector('.inp-toku-end')?.value || ''
+          };
+          if (stage) slot.stage = stage;
+          currentSchedules.push(slot);
         });
       }
     });
@@ -3172,6 +3517,7 @@ https://tiget.net/events/sample-nov15`;
     const currentFormState = {
       openTime: evOpenEl ? evOpenEl.value : '',
       startTime: evStartEl ? evStartEl.value : '',
+      ticketDeadline: evDeadlineEl ? evDeadlineEl.value : '',
       schedules: currentSchedules
     };
 
@@ -3188,18 +3534,32 @@ https://tiget.net/events/sample-nov15`;
 
     if (evOpenEl) evOpenEl.value = updated.openTime || '';
     if (evStartEl) evStartEl.value = updated.startTime || '';
+    if (evDeadlineEl && updated.ticketDeadline) evDeadlineEl.value = this.normalizeTicketDeadline(updated.ticketDeadline);
 
+    // Group updated slots by groupId and render every slot into the card
+    const slotsByGroup = new Map();
     updated.schedules.forEach(s => {
-      const chk = document.getElementById(`chk_${s.groupId}`);
-      const grid = document.getElementById(`timesGrid_${s.groupId}`);
-      if (chk && grid) {
-        chk.checked = true;
-        grid.classList.remove('disabled');
-        grid.querySelector('.inp-live-start').value = s.liveStart || '';
-        grid.querySelector('.inp-live-end').value = s.liveEnd || '';
-        grid.querySelector('.inp-toku-start').value = s.tokutenStart || '';
-        grid.querySelector('.inp-toku-end').value = s.tokutenEnd || '';
+      if (!s || !s.groupId) return;
+      if (!slotsByGroup.has(s.groupId)) slotsByGroup.set(s.groupId, []);
+      slotsByGroup.get(s.groupId).push(s);
+    });
+
+    slotsByGroup.forEach((slotArr, gid) => {
+      const card = document.querySelector(`#eventGroupsFormContainer .group-slot-input-card[data-group-id="${gid}"]`);
+      if (!card) return;
+      const chk = card.querySelector(`#chk_${gid}`);
+      const listEl = card.querySelector('.group-slots-list');
+      const addBtn = card.querySelector('.btn-add-group-slot');
+      if (chk) chk.checked = true;
+      if (listEl) {
+        listEl.classList.remove('disabled');
+        listEl.innerHTML = '';
+        slotArr.forEach((s, idx) => {
+          listEl.appendChild(this.createGroupSlotEntryElement(card, s, idx, slotArr.length));
+        });
+        this.refreshGroupSlotCardIndices(card);
       }
+      if (addBtn) addBtn.disabled = false;
     });
 
     const matchedCount = updated.schedules.length;
@@ -3225,8 +3585,32 @@ https://tiget.net/events/sample-nov15`;
     const overlap = this.calculateOverlap(event);
     const verdict = this.analyzeTaite(event);
     const isSolo = this.isSoloEvent(event);
+    const deadlineInfo = this.getTicketDeadlineInfo(event);
+    const sortedModalSchedules = this.sortEventSchedules(event.schedules || []);
+    const shortConfModal = event.taiteUnannouncedConfirmedAt ? this.formatShortDate(event.taiteUnannouncedConfirmedAt) : '';
+    const todayIso = this.getTodayStr();
 
     document.getElementById('modalEventTitle').textContent = event.title;
+
+    const taiteCheckBarHtml = (verdict.status === 'unannounced' || event.taiteUnannouncedConfirmedAt)
+      ? `
+        <div class="taite-check-bar">
+          <span>
+            ${event.taiteUnannouncedConfirmedAt
+              ? `📋 <strong>未公表確認済</strong>（${event.taiteUnannouncedConfirmedAt} 時点）`
+              : `🔍 タイムテーブル未調査`}
+          </span>
+          <div class="taite-check-bar-actions">
+            ${!event.taiteUnannouncedConfirmedAt
+              ? `<button type="button" class="btn-mini-inline" id="btnMarkTaiteConfirmed">📋 未公表確認済にする（今日）</button>`
+              : `
+                ${event.taiteUnannouncedConfirmedAt < todayIso ? `<button type="button" class="btn-mini-inline" id="btnUpdateTaiteConfirmedToday">今日に更新</button>` : ''}
+                <button type="button" class="btn-mini-inline" id="btnResetTaiteUninvestigated">未調査に戻す</button>
+              `}
+          </div>
+        </div>
+      `
+      : '';
 
     const body = document.getElementById('modalEventBody');
     body.innerHTML = `
@@ -3234,9 +3618,14 @@ https://tiget.net/events/sample-nov15`;
         <div style="font-size:16px; font-weight:800; color:var(--accent-cyan); margin-bottom:4px;">
           📅 ${event.date} ＠ ${event.venue}
         </div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom: 8px;">
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom: 6px;">
           OPEN ${event.openTime || '未定'} / START ${event.startTime || '未定'}
         </div>
+        ${deadlineInfo ? `
+          <div style="margin-bottom:8px;">
+            <span class="${deadlineInfo.badgeClass}">${deadlineInfo.detailLabel}</span>
+          </div>
+        ` : ''}
         ${event.url ? `
           <a href="${event.url}" target="_blank" rel="noopener noreferrer" class="btn-ticket-hero">
             🎫 チケ発ページを開く (${event.site || 'チケット公式'}) ↗
@@ -3244,7 +3633,7 @@ https://tiget.net/events/sample-nov15`;
         ` : ''}
       </div>
 
-      <div class="radar-summary-card" style="margin-bottom:14px;">
+      <div class="radar-summary-card" style="margin-bottom:10px;">
         <div style="font-size:13px; font-weight:800; color:#fff; margin-bottom:2px;">
           ${verdict.headline}
         </div>
@@ -3253,13 +3642,16 @@ https://tiget.net/events/sample-nov15`;
         </div>
       </div>
 
+      ${taiteCheckBarHtml}
+
       <div style="margin-bottom:14px;">
         <h4 style="font-size:13px; font-weight:700; color:#fff; margin-bottom:8px;">出演推しグループ＆タイムテーブル</h4>
         <div class="event-groups-preview">
-          ${this.sortEventSchedules(event.schedules || []).map(s => {
+          ${sortedModalSchedules.map(s => {
             const grp = this.getGroup(s.groupId);
             if (!grp) return '';
-            let liveLabel = 'ライブ: 未定';
+            const slotTag = this.getScheduleDisplayTag(event, s, sortedModalSchedules);
+            let liveLabel = shortConfModal ? `未公表確認済 (${shortConfModal})` : 'ライブ: 未調査';
             if (s.liveStart) {
               liveLabel = `ライブ: ${s.liveStart}〜${s.liveEnd || ''}`;
             } else if (isSolo && event.startTime) {
@@ -3267,13 +3659,14 @@ https://tiget.net/events/sample-nov15`;
             }
             return `
               <div style="padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-weight:700; color:#fff; display:flex; align-items:center; gap:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span style="font-weight:700; color:#fff; display:flex; align-items:center; gap:6px; min-width:0;">
                     <span class="group-color-dot" style="background:${grp.color}"></span>
                     ${grp.name}
                     <span class="group-rank-badge rank-${grp.rank}">${grp.rank}</span>
+                    ${slotTag ? `<span class="slot-stage-chip">${this.escapeHtmlAttr(slotTag)}</span>` : ''}
                   </span>
-                  <span style="font-family:var(--font-mono); font-size:12px; color:var(--accent-cyan);">
+                  <span style="font-family:var(--font-mono); font-size:12px; color:var(--accent-cyan); white-space:nowrap;">
                     ${liveLabel}
                   </span>
                 </div>
@@ -3297,6 +3690,28 @@ https://tiget.net/events/sample-nov15`;
         </div>
       ` : ''}
     `;
+
+    const btnMark = document.getElementById('btnMarkTaiteConfirmed');
+    if (btnMark) {
+      btnMark.addEventListener('click', () => {
+        this.setEventTaiteConfirmed(event.id, this.getTodayStr());
+        this.openEventDetailModal(event.id);
+      });
+    }
+    const btnUpdateToday = document.getElementById('btnUpdateTaiteConfirmedToday');
+    if (btnUpdateToday) {
+      btnUpdateToday.addEventListener('click', () => {
+        this.setEventTaiteConfirmed(event.id, this.getTodayStr());
+        this.openEventDetailModal(event.id);
+      });
+    }
+    const btnResetUninv = document.getElementById('btnResetTaiteUninvestigated');
+    if (btnResetUninv) {
+      btnResetUninv.addEventListener('click', () => {
+        this.setEventTaiteConfirmed(event.id, '');
+        this.openEventDetailModal(event.id);
+      });
+    }
 
     const footer = document.getElementById('modalEventFooter');
     footer.innerHTML = `
@@ -3368,6 +3783,57 @@ https://tiget.net/events/sample-nov15`;
     this.render();
   }
 
+  createGroupSlotEntryElement(slotCard, slotData = {}, index = 0, totalCount = 1) {
+    const block = document.createElement('div');
+    block.className = 'slot-entry-block';
+    block.innerHTML = `
+      <div class="slot-entry-header">
+        <span class="slot-entry-idx">${index + 1}枠目</span>
+        <input type="text" class="inp-slot-stage" placeholder="ステージ/枠名 (任意)" value="${this.escapeHtmlAttr(slotData?.stage || '')}">
+        <button type="button" class="btn-remove-group-slot" title="この枠を削除" style="${totalCount > 1 ? '' : 'display:none;'}">&times;</button>
+      </div>
+      <div class="slot-times-grid">
+        <div class="sub-field">
+          <label>出番 (開始)</label>
+          <input type="time" class="inp-live-start" value="${slotData?.liveStart || ''}">
+        </div>
+        <div class="sub-field">
+          <label>出番 (終了)</label>
+          <input type="time" class="inp-live-end" value="${slotData?.liveEnd || ''}">
+        </div>
+        <div class="sub-field">
+          <label>特典会 (開始)</label>
+          <input type="time" class="inp-toku-start" value="${slotData?.tokutenStart || ''}">
+        </div>
+        <div class="sub-field">
+          <label>特典会 (終了)</label>
+          <input type="time" class="inp-toku-end" value="${slotData?.tokutenEnd || ''}">
+        </div>
+      </div>
+    `;
+    const btnRemove = block.querySelector('.btn-remove-group-slot');
+    if (btnRemove) {
+      btnRemove.addEventListener('click', () => {
+        const listEl = slotCard.querySelector('.group-slots-list');
+        if (!listEl || listEl.querySelectorAll('.slot-entry-block').length <= 1) return;
+        block.remove();
+        this.refreshGroupSlotCardIndices(slotCard);
+      });
+    }
+    return block;
+  }
+
+  refreshGroupSlotCardIndices(slotCard) {
+    const blocks = Array.from(slotCard.querySelectorAll('.slot-entry-block'));
+    const multi = blocks.length > 1;
+    blocks.forEach((b, idx) => {
+      const idxEl = b.querySelector('.slot-entry-idx');
+      if (idxEl) idxEl.textContent = `${idx + 1}枠目`;
+      const remBtn = b.querySelector('.btn-remove-group-slot');
+      if (remBtn) remBtn.style.display = multi ? '' : 'none';
+    });
+  }
+
   openEventFormModal(event = null, options = {}) {
     const isExisting = Boolean(event && event.id && this.events.some(e => e.id === event.id));
     document.getElementById('modalEventFormTitle').textContent = event ? 'イベント編集' : '新規イベント登録';
@@ -3381,6 +3847,14 @@ https://tiget.net/events/sample-nov15`;
     document.getElementById('evVenue').value = event ? event.venue : '';
     document.getElementById('evOpen').value = event ? (event.openTime || '') : '';
     document.getElementById('evStart').value = event ? (event.startTime || '') : '';
+    const evDeadlineEl = document.getElementById('evTicketDeadline');
+    if (evDeadlineEl) {
+      evDeadlineEl.value = (event && event.ticketDeadline) ? this.normalizeTicketDeadline(event.ticketDeadline) : '';
+    }
+    const evTaiteConfEl = document.getElementById('evTaiteConfirmedAt');
+    if (evTaiteConfEl) {
+      evTaiteConfEl.value = (event && event.taiteUnannouncedConfirmedAt) ? this.normalizeDateStr(event.taiteUnannouncedConfirmedAt) : '';
+    }
     document.getElementById('evUrl').value = event ? (event.url || '') : '';
     document.getElementById('evNotes').value = event ? (event.notes || '') : '';
 
@@ -3393,17 +3867,17 @@ https://tiget.net/events/sample-nov15`;
     const radio = document.querySelector(`input[name="evStatus"][value="${status}"]`);
     if (radio) radio.checked = true;
 
-    // Render group slot selection inside form
+    // Render group slot selection inside form (supports MULTIPLE slots per group!)
     const container = document.getElementById('eventGroupsFormContainer');
     container.innerHTML = '';
 
     const existingSchedules = event ? (event.schedules || []) : [];
     const sortedSchedules = this.sortEventSchedules(existingSchedules);
-    const scheduleByGroupId = new Map();
+    const schedulesByGroupId = new Map();
     sortedSchedules.forEach(s => {
-      if (s && s.groupId && !scheduleByGroupId.has(s.groupId)) {
-        scheduleByGroupId.set(s.groupId, s);
-      }
+      if (!s || !s.groupId) return;
+      if (!schedulesByGroupId.has(s.groupId)) schedulesByGroupId.set(s.groupId, []);
+      schedulesByGroupId.get(s.groupId).push(s);
     });
 
     // Display checked (performing) groups first in performance-time order, then unchecked groups
@@ -3424,48 +3898,55 @@ https://tiget.net/events/sample-nov15`;
     });
 
     orderedGroups.forEach(grp => {
-      const matchSchedule = scheduleByGroupId.get(grp.id);
-      const isChecked = Boolean(matchSchedule);
+      const groupSlots = schedulesByGroupId.get(grp.id) || [];
+      const isChecked = groupSlots.length > 0;
+      const slotsToRender = isChecked ? groupSlots : [{ liveStart: '', liveEnd: '', tokutenStart: '', tokutenEnd: '' }];
 
       const slotCard = document.createElement('div');
       slotCard.className = 'group-slot-input-card';
+      slotCard.dataset.groupId = grp.id;
       slotCard.innerHTML = `
         <div class="slot-toggle-row">
-          <input type="checkbox" id="chk_${grp.id}" value="${grp.id}" ${isChecked ? 'checked' : ''}>
-          <label for="chk_${grp.id}" style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:0;">
-            <span class="group-color-dot" style="background:${grp.color}"></span>
-            <strong>${grp.name}</strong>
-            <span class="group-rank-badge rank-${grp.rank}">${grp.rank}</span>
-          </label>
+          <div class="slot-toggle-label">
+            <input type="checkbox" id="chk_${grp.id}" value="${grp.id}" ${isChecked ? 'checked' : ''}>
+            <label for="chk_${grp.id}" style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:0;">
+              <span class="group-color-dot" style="background:${grp.color}"></span>
+              <strong>${grp.name}</strong>
+              <span class="group-rank-badge rank-${grp.rank}">${grp.rank}</span>
+            </label>
+          </div>
+          <button type="button" class="btn-add-group-slot" ${isChecked ? '' : 'disabled'}>＋ 枠を追加</button>
         </div>
-        <div class="slot-times-grid ${isChecked ? '' : 'disabled'}" id="timesGrid_${grp.id}">
-          <div class="sub-field">
-            <label>出番 (開始)</label>
-            <input type="time" class="inp-live-start" value="${matchSchedule?.liveStart || ''}">
-          </div>
-          <div class="sub-field">
-            <label>出番 (終了)</label>
-            <input type="time" class="inp-live-end" value="${matchSchedule?.liveEnd || ''}">
-          </div>
-          <div class="sub-field">
-            <label>特典会 (開始)</label>
-            <input type="time" class="inp-toku-start" value="${matchSchedule?.tokutenStart || ''}">
-          </div>
-          <div class="sub-field">
-            <label>特典会 (終了)</label>
-            <input type="time" class="inp-toku-end" value="${matchSchedule?.tokutenEnd || ''}">
-          </div>
-        </div>
+        <div class="group-slots-list ${isChecked ? '' : 'disabled'}"></div>
       `;
 
+      const listEl = slotCard.querySelector('.group-slots-list');
+      slotsToRender.forEach((slotData, idx) => {
+        listEl.appendChild(this.createGroupSlotEntryElement(slotCard, slotData, idx, slotsToRender.length));
+      });
+      this.refreshGroupSlotCardIndices(slotCard);
+
       const chk = slotCard.querySelector(`#chk_${grp.id}`);
-      const grid = slotCard.querySelector(`#timesGrid_${grp.id}`);
+      const addBtn = slotCard.querySelector('.btn-add-group-slot');
       chk.addEventListener('change', () => {
         if (chk.checked) {
-          grid.classList.remove('disabled');
+          listEl.classList.remove('disabled');
+          addBtn.disabled = false;
         } else {
-          grid.classList.add('disabled');
+          listEl.classList.add('disabled');
+          addBtn.disabled = true;
         }
+      });
+
+      addBtn.addEventListener('click', () => {
+        chk.checked = true;
+        listEl.classList.remove('disabled');
+        addBtn.disabled = false;
+        const newBlock = this.createGroupSlotEntryElement(slotCard, {}, listEl.children.length, listEl.children.length + 1);
+        listEl.appendChild(newBlock);
+        this.refreshGroupSlotCardIndices(slotCard);
+        const startInp = newBlock.querySelector('.inp-live-start');
+        if (startInp) startInp.focus();
       });
 
       container.appendChild(slotCard);
@@ -3489,33 +3970,58 @@ https://tiget.net/events/sample-nov15`;
     const venue = document.getElementById('evVenue').value.trim();
     const openTime = document.getElementById('evOpen').value;
     const startTime = document.getElementById('evStart').value;
+    const rawDeadline = document.getElementById('evTicketDeadline')?.value || '';
+    const ticketDeadline = this.normalizeTicketDeadline(rawDeadline);
+    let taiteUnannouncedConfirmedAt = document.getElementById('evTaiteConfirmedAt')?.value || '';
     const status = document.querySelector('input[name="evStatus"]:checked')?.value || 'considering';
     const url = document.getElementById('evUrl').value.trim();
     const notes = document.getElementById('evNotes').value.trim();
 
-    // Gather selected groups and their times
+    // Gather ALL checked group slots (supports multiple slots per group!)
     const schedules = [];
-    this.groups.forEach(grp => {
-      const chk = document.getElementById(`chk_${grp.id}`);
-      if (chk && chk.checked) {
-        const grid = document.getElementById(`timesGrid_${grp.id}`);
-        const liveStart = grid.querySelector('.inp-live-start').value;
-        const liveEnd = grid.querySelector('.inp-live-end').value;
-        const tokutenStart = grid.querySelector('.inp-toku-start').value;
-        const tokutenEnd = grid.querySelector('.inp-toku-end').value;
-
-        schedules.push({
-          groupId: grp.id,
+    const cardEls = Array.from(document.querySelectorAll('#eventGroupsFormContainer .group-slot-input-card'));
+    cardEls.forEach(card => {
+      const gid = card.dataset.groupId;
+      const chk = card.querySelector(`#chk_${gid}`);
+      if (!chk || !chk.checked) return;
+      const blocks = Array.from(card.querySelectorAll('.slot-entry-block'));
+      blocks.forEach(block => {
+        const stage = block.querySelector('.inp-slot-stage')?.value.trim() || '';
+        const liveStart = block.querySelector('.inp-live-start')?.value || '';
+        const liveEnd = block.querySelector('.inp-live-end')?.value || '';
+        const tokutenStart = block.querySelector('.inp-toku-start')?.value || '';
+        const tokutenEnd = block.querySelector('.inp-toku-end')?.value || '';
+        const slot = {
+          groupId: gid,
           liveStart,
           liveEnd,
           tokutenStart,
           tokutenEnd
-        });
-      }
+        };
+        if (stage) slot.stage = stage;
+        schedules.push(slot);
+      });
     });
 
     const sortedSchedules = this.sortEventSchedules(schedules);
+    const hasAnyTime = sortedSchedules.some(s => s.liveStart || s.tokutenStart);
+    if (hasAnyTime) {
+      // Automatically clear unannounced confirmation once timetable times are entered
+      taiteUnannouncedConfirmedAt = '';
+    }
+
     const existingIndex = this.events.findIndex(e => e.id === id);
+    const syncOpts = {};
+    if (existingIndex >= 0) {
+      const prevEv = this.events[existingIndex];
+      if (prevEv.ticketDeadline && !ticketDeadline) {
+        syncOpts.clearTicketDeadlineEventIds = [id];
+      }
+      if (prevEv.taiteUnannouncedConfirmedAt && !taiteUnannouncedConfirmedAt) {
+        syncOpts.clearTaiteConfirmedEventIds = [id];
+      }
+    }
+
     const expandedDates = (endDate && endDate > date) ? this.expandDateRange(date, endDate, 14) : [date];
     const hasDayLabel = /day\s*\d|日目/i.test(title);
 
@@ -3532,6 +4038,8 @@ https://tiget.net/events/sample-nov15`;
             venue,
             openTime,
             startTime,
+            ticketDeadline,
+            taiteUnannouncedConfirmedAt,
             status,
             url,
             notes,
@@ -3551,6 +4059,8 @@ https://tiget.net/events/sample-nov15`;
             venue,
             openTime,
             startTime,
+            ticketDeadline,
+            taiteUnannouncedConfirmedAt,
             status,
             url,
             notes,
@@ -3570,6 +4080,8 @@ https://tiget.net/events/sample-nov15`;
         venue,
         openTime,
         startTime,
+        ticketDeadline,
+        taiteUnannouncedConfirmedAt,
         status,
         url,
         notes,
@@ -3584,7 +4096,7 @@ https://tiget.net/events/sample-nov15`;
       }
     }
 
-    this.saveEvents();
+    this.saveEvents('イベント更新', syncOpts);
     this.closeModal('modalEventForm');
     this.render();
   }
