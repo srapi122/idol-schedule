@@ -1,8 +1,8 @@
 {
-  "version": 14,
-  "syncedAt": "2026/12/27 1:06:15",
-  "syncedAtIso": "2026-12-26T16:06:15.751Z",
-  "lastAction": "前日以前の過去イベント自動消去",
+  "version": 15,
+  "syncedAt": "2026/12/27 1:06:16",
+  "syncedAtIso": "2026-12-26T16:06:16.109Z",
+  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
   "totalGroups": 13,
   "totalEvents": 63,
   "groups": [
@@ -1418,7 +1418,7 @@
     },
     {
       "id": "td-nonchimaDebutLive",
-      "title": "♡ のんちま デビューライブ ♡",
+      "title": "♡ のんちま デビュー��イブ ♡",
       "date": "2027-01-09",
       "venue": "新宿motion",
       "openTime": "16:00",
