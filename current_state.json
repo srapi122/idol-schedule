@@ -1,7 +1,7 @@
 {
-  "version": 16,
-  "syncedAt": "2026/12/27 20:34:38",
-  "syncedAtIso": "2026-12-27T11:34:38.469Z",
+  "version": 17,
+  "syncedAt": "2026/12/27 20:34:57",
+  "syncedAtIso": "2026-12-27T11:34:57.757Z",
   "lastAction": "タイテ補完 2026-12-27: 1/10 京都ROKA Day/Night グットクルー、IDOL DrinkBar アオハルブレイブ、天音このは生誕祭/月城れあ生誕祭 KATACOTO*BANK",
   "totalGroups": 13,
   "totalEvents": 63,
@@ -499,7 +499,7 @@
     },
     {
       "id": "td-aikaiwai_1228",
-      "title": "���イアイ界隈〜 Road to LIQUID!!! 〜年末SP",
+      "title": "エイアイ界隈〜 Road to LIQUID!!! 〜年末SP",
       "date": "2026-12-28",
       "venue": "渋谷WOMB LIVE",
       "openTime": "12:00",
