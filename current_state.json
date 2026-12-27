@@ -1,8 +1,8 @@
 {
-  "version": 15,
-  "syncedAt": "2026/12/27 1:06:16",
-  "syncedAtIso": "2026-12-26T16:06:16.109Z",
-  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
+  "version": 16,
+  "syncedAt": "2026/12/27 20:34:38",
+  "syncedAtIso": "2026-12-27T11:34:38.469Z",
+  "lastAction": "タイテ補完 2026-12-27: 1/10 京都ROKA Day/Night グットクルー、IDOL DrinkBar アオハルブレイブ、天音このは生誕祭/月城れあ生誕祭 KATACOTO*BANK",
   "totalGroups": 13,
   "totalEvents": 63,
   "groups": [
@@ -499,7 +499,7 @@
     },
     {
       "id": "td-aikaiwai_1228",
-      "title": "エイアイ界隈〜 Road to LIQUID!!! 〜年末SP",
+      "title": "���イアイ界隈〜 Road to LIQUID!!! 〜年末SP",
       "date": "2026-12-28",
       "venue": "渋谷WOMB LIVE",
       "openTime": "12:00",
@@ -1519,10 +1519,10 @@
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:25",
+          "liveEnd": "14:50",
+          "tokutenStart": "15:00",
+          "tokutenEnd": "16:00"
         }
       ],
       "ticketDeadline": "",
@@ -1555,10 +1555,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "11:30",
+          "liveEnd": "11:50",
+          "tokutenStart": "11:55",
+          "tokutenEnd": "12:55"
         }
       ],
       "ticketDeadline": "",
@@ -1584,10 +1584,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:15",
+          "liveEnd": "15:55",
+          "tokutenStart": "16:00",
+          "tokutenEnd": "17:00"
         }
       ],
       "ticketDeadline": "",
@@ -1619,10 +1619,10 @@
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:45",
+          "liveEnd": "20:10",
+          "tokutenStart": "20:45",
+          "tokutenEnd": "21:45"
         }
       ],
       "ticketDeadline": "",
@@ -1699,10 +1699,10 @@
       "schedules": [
         {
           "groupId": "grp-1792288011098",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:45",
+          "liveEnd": "20:25",
+          "tokutenStart": "20:30",
+          "tokutenEnd": "21:30"
         }
       ],
       "ticketDeadline": "",
