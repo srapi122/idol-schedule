@@ -1,10 +1,10 @@
 {
-  "version": 19,
-  "syncedAt": "2026/12/28 23:39:38",
-  "syncedAtIso": "2026-12-28T14:39:38.250Z",
-  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
+  "version": 20,
+  "syncedAt": "2026/12/28 23:40:54",
+  "syncedAtIso": "2026-12-28T14:40:54.298Z",
+  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
   "totalGroups": 13,
-  "totalEvents": 56,
+  "totalEvents": 80,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -234,6 +234,101 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
+      "id": "lp-ueno1228",
+      "title": "アイテムはてるてるのみ単独公演〜過去衣装編〜",
+      "date": "2026-12-28",
+      "venue": "SPACE UENO",
+      "openTime": "",
+      "startTime": "19:55",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/ueno1228",
+      "site": "LivePocket",
+      "performers": [
+        "アイテムはてるてるのみ  ▼OPEN",
+        "START：19:55",
+        "20:10  ▼",
+        "アイテムはてるてるのみ"
+      ],
+      "notes": "LivePocket連携 (アイテムはてるてるのみ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-550262",
+      "title": "2会場サーキット【 IDOL CONTENT EXPO～年末大感謝！秋葉原サーキット夢千祭SP!!!～ 】",
+      "date": "2026-12-29",
+      "venue": "TwinBox AKIHABARA＆TwinBox GARAGE ★総合受付：TwinBox GAR",
+      "openTime": "09:45",
+      "startTime": "10:10",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://tiget.net/events/550262",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "UPローチ",
+        "アリス革命",
+        "IMUA",
+        "eN",
+        "大宮I☆DOLL",
+        "KATACOTO＊BANK",
+        "KATA☆CHU",
+        "COLOR of COLOR",
+        "空想と妄想とキミの恋した世界",
+        "Claire♡Dolls",
+        "Sistersあにま",
+        "終末のアンセム",
+        "SHINKA↑",
+        "SEKAMONO",
+        "TEARS-ティアーズ-",
+        "Tool to",
+        "ドキドキハキミノセイ",
+        "にとくり。",
+        "HyperMelty",
+        "ひとつキラリ",
+        "BLUE REGRET。",
+        "BOCCHI。",
+        "Miluμ!",
+        "ルートプリュフォール",
+        "LEVEL7(五十音順)",
+        "及び公演の撮影",
+        "録音",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TIGET連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "tiget-546309",
       "title": "12/29【DAY1】IDOL Treasure bottle LIVE 京王プラザホテル 年末特大スペシャル",
       "date": "2026-12-29",
@@ -369,6 +464,34 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
+      "id": "lp-shibuya_1230",
+      "title": "てるてる楽曲総選挙2026-アイテムはてるてるのみ単独公演-",
+      "date": "2026-12-30",
+      "venue": "SHIBUYA VIDENT",
+      "openTime": "10:20",
+      "startTime": "10:30",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/shibuya_1230",
+      "site": "LivePocket",
+      "performers": [
+        "アイテムはてるてるのみ     ▶備考：",
+        "モッシュ",
+        "アイテムはてるてるのみ"
+      ],
+      "notes": "LivePocket連携 (アイテムはてるてるのみ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-cbZK7cr8abSj85",
       "title": "年忘れ",
       "date": "2026-12-30",
@@ -431,31 +554,35 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
-      "id": "td-tiarastudio_endofyearparty2026",
-      "title": "Tiara Studio 大忘年会2026",
+      "id": "td-idolegion156",
+      "title": "『NEO IDOLEGION FREELIVE Vol.156』年末スペシャルSP",
       "date": "2026-12-30",
-      "venue": "表参道GROUND",
-      "openTime": "17:30",
-      "startTime": "18:00",
+      "venue": "DHNoA",
+      "openTime": "15:30",
+      "startTime": "15:40",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
       "status": "considering",
-      "url": "https://ticketdive.com/event/tiarastudio_endofyearparty2026",
+      "url": "https://ticketdive.com/event/idolegion156",
       "site": "TicketDive",
       "performers": [
-        "ネクスタリア",
-        "ウザ好き！"
+        "antares",
+        "おやすみセカイ",
+        "神崎零",
+        "THAT",
+        "7M6fm51lpx89SBGLh1Dp",
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により"
       ],
-      "notes": "TicketDive連携 (ネクスタリア)",
+      "notes": "TicketDive連携 (おやすみセカイ)",
       "schedules": [
         {
-          "groupId": "grp-1792289727807",
-          "liveStart": "19:15",
-          "liveEnd": "19:45",
-          "tokutenStart": "20:00",
-          "tokutenEnd": "21:30"
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
         }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
+      ]
     },
     {
       "id": "td-agefes1230",
@@ -486,9 +613,11 @@
         "先着販売の代金の支払いが完了した時点もしくは抽選の結果当選し",
         "動作保証環境の端末をご持参いただき",
         "ログイン後   申込履歴   に「引換番号」が表示されます。引換番号を元に",
-        "ロ��イン後   申込履歴   に「引換番号」が表示されます。引換番号を元に"
+        "ロ��イン後   申込履歴   に「引換番号」が表示されます。引換番号を元に",
+        "アオノシグナル",
+        "HEROINES SCHOOL"
       ],
-      "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
+      "notes": "TicketDive連携 (SUPER JYAPON, アオノシグナル, アイテムはてるてるのみ)",
       "schedules": [
         {
           "groupId": "grp-1792289674377",
@@ -510,6 +639,33 @@
           "liveEnd": "19:45",
           "tokutenStart": "20:45",
           "tokutenEnd": "21:45"
+        }
+      ],
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "td-tiarastudio_endofyearparty2026",
+      "title": "Tiara Studio 大忘年会2026",
+      "date": "2026-12-30",
+      "venue": "表参道GROUND",
+      "openTime": "17:30",
+      "startTime": "18:00",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/tiarastudio_endofyearparty2026",
+      "site": "TicketDive",
+      "performers": [
+        "ネクスタリア",
+        "ウザ好き！"
+      ],
+      "notes": "TicketDive連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "19:15",
+          "liveEnd": "19:45",
+          "tokutenStart": "20:00",
+          "tokutenEnd": "21:30"
         }
       ],
       "ticketDeadline": "",
@@ -571,6 +727,32 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
+      "id": "td-nextaria_newyearscard_2027",
+      "title": "ネクスタリア 2027年 年賀状販売",
+      "date": "2027-01-01",
+      "venue": "オンライン開催",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/nextaria_newyearscard_2027",
+      "site": "TicketDive",
+      "performers": [
+        "ネクスタリア"
+      ],
+      "notes": "TicketDive連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-t1T4w16PgMXUD7TTPuuF",
       "title": "アオノシグナル -新年SP- 着物撮影会in鎌倉",
       "date": "2027-01-02",
@@ -595,6 +777,42 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "lp-shibuya-0103",
+      "title": "すこフェス2027年 謹賀新年",
+      "date": "2027-01-03",
+      "venue": "渋谷近未来会館",
+      "openTime": "16:00",
+      "startTime": "16:20",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/shibuya-0103",
+      "site": "LivePocket",
+      "performers": [
+        "ネコプラpixx.",
+        "Falench.",
+        "SUPER JYAPON",
+        "月とソーダ"
+      ],
+      "notes": "LivePocket連携 (Falench., SUPER JYAPON)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-a1RaTYLnKGSgtLkHjwvm",
@@ -653,6 +871,32 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "tiget-550360",
+      "title": "ネクスタリアクリスマスオンラインチェキ",
+      "date": "2027-01-04",
+      "venue": "オンライン ■販売期間販売期間:12月26日",
+      "openTime": "18:00",
+      "startTime": "19:00",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://tiget.net/events/550360",
+      "site": "TIGET",
+      "performers": [
+        "ネクスタリア"
+      ],
+      "notes": "TIGET連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-EtoileNEWYEAR2027",
@@ -804,6 +1048,32 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
+      "id": "lp-houkago0107",
+      "title": "アオハルブレイブ1月単独公演『アオブレ放課後公演1月』",
+      "date": "2027-01-07",
+      "venue": "神田CLUB F#",
+      "openTime": "19:55",
+      "startTime": "20:10",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/houkago0107",
+      "site": "LivePocket",
+      "performers": [
+        "アオハルブレイブ"
+      ],
+      "notes": "LivePocket連携 (アオハルブレイブ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289697131",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "lp-gekirev_23",
       "title": "ゲキモリ！〜REVIVAL〜 vol.23【前売券1/8（金）20:00迄販売予定】",
       "date": "2027-01-08",
@@ -825,7 +1095,11 @@
         "TJP",
         "NØVEL",
         "キミとバグノイズ",
-        "zamurai.tokyo"
+        "zamurai.tokyo",
+        "Sepiacode",
+        "ノベルノア",
+        "瞬きのネビュラ",
+        "ゆにきゅーと"
       ],
       "notes": "LivePocket連携 (おやすみセカイ)",
       "schedules": [
@@ -1049,9 +1323,10 @@
         "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
         "KATACOTO*BANK",
         "思い出とプレゼント",
-        "シークレットシャ���ワール"
+        "シークレットシャ���ワール",
+        "会��名で検索"
       ],
-      "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, KATACOTO*BANK)",
+      "notes": "TicketDive連携 (アオノシグナル, SUPER JYAPON, Falench., KATACOTO*BANK)",
       "schedules": [
         {
           "groupId": "grp-1792289423712",
@@ -1118,6 +1393,51 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
+      "id": "td-plasai_0109",
+      "title": "『プラ祭Osaka〜超新春SP!!〜』",
+      "date": "2027-01-09",
+      "venue": "心斎橋SUNHALL",
+      "openTime": "11:00",
+      "startTime": "11:20",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/plasai_0109",
+      "site": "TicketDive",
+      "performers": [
+        "アイディライト",
+        "anemoreel",
+        "alpha⁂Lux.",
+        "キューハチパーセント！",
+        "グットクルー",
+        "CRYZ",
+        "サクヤコノハナ",
+        "シンセカイヒーロー",
+        "スイモアマイモン！",
+        "チアフル☆メルティー",
+        "ちょこみんと",
+        "なにわぱれっと",
+        "にぃよん！",
+        "ひろいんあっぷでーと",
+        "PURE ME",
+        "+Alpha",
+        "ボクセカ",
+        "まいどあり！",
+        "Asters Seed練習生",
+        "(五十音順)"
+      ],
+      "notes": "TicketDive連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-nonchimaDebutLive",
       "title": "♡ のんちま デビュー��イブ ♡",
       "date": "2027-01-09",
@@ -1177,7 +1497,8 @@
         "飲食物購入で座っての観覧可能です。)",
         "*順不同",
         "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
-        "アオノシグナル"
+        "アオノシグナル",
+        "取り置��"
       ],
       "notes": "TIGET連携 (アオノシグナル)",
       "schedules": [
@@ -1264,6 +1585,34 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "lp-ring0110",
+      "title": "ライブジム 第87弾",
+      "date": "2027-01-10",
+      "venue": "渋谷RING",
+      "openTime": "12:30",
+      "startTime": "12:45",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/ring0110",
+      "site": "LivePocket",
+      "performers": [
+        "ラビットビット",
+        "Poppin",
+        "Falench."
+      ],
+      "notes": "LivePocket連携 (Falench.)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-konoha_happybirthday0110",
@@ -1436,6 +1785,76 @@
       "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
+      "id": "td-DREAMIDOL_2027_0111",
+      "title": "DREAMIDOL in梅田BANGBOO",
+      "date": "2027-01-11",
+      "venue": "梅田BANGBOO",
+      "openTime": "09:00",
+      "startTime": "09:30",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/DREAMIDOL_2027_0111",
+      "site": "TicketDive",
+      "performers": [
+        "+Alpha",
+        "ChanceMovement",
+        "fille mimi",
+        "alpha⁂Lux",
+        "link start",
+        "プラチナリボン",
+        "にぃよん！",
+        "超★NOVA24",
+        "v3TzCjBmEjVBq7VVFqJ8",
+        "Fille mimi",
+        "LINK START",
+        "超★NOVA24’",
+        "なにわぱれっと",
+        "リリシック学園",
+        "宇宙∞プラネクシア",
+        "ちょこみんと",
+        "anemoreel",
+        "スイモアマイモン！",
+        "caprice",
+        "うぃるめり！",
+        "わんみゅーず！",
+        "SUGAR SPARK",
+        "Morpho",
+        "Poifull",
+        "まいどあり!",
+        "キラピュアップ",
+        "キューハチパーセント!",
+        "ハピネスクラッカー!",
+        "あおぞらをキミに",
+        "NEO BREAK",
+        "Qu♡Aly",
+        "NaNiYoRi",
+        "da-gashi☆",
+        "グットクルー",
+        "マシュマロドロップ",
+        "脳内パステル",
+        "おちゃメンタル☆パーティー",
+        "W.ダブルヴィー",
+        "チアフル☆メルティー",
+        "AsteRythm",
+        "#BEMYLOVE",
+        "Cute Robin",
+        "イロハサクラ",
+        "青春シロップ",
+        "BUGTTE！"
+      ],
+      "notes": "TicketDive連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "tiget-545617",
       "title": "アイドル道場-DAY3-",
       "date": "2027-01-11",
@@ -1530,6 +1949,93 @@
       "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
+      "id": "td-M1gIVwkUbeTuny",
+      "title": "ライブジム 第88弾",
+      "date": "2027-01-11",
+      "venue": "渋谷RING",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/M1gIVwkUbeTuny",
+      "site": "TicketDive",
+      "performers": [
+        "chocolat d",
+        "ORY研究生",
+        "Bibbidi Chu",
+        "ハレとハレ！",
+        "SAI²Rium",
+        "君と青",
+        "セツナソウ",
+        "ひなてん！",
+        "BANKURUWASE!!",
+        "思い出とプレゼント",
+        "ゆるっと革命団",
+        "ラプラス",
+        "純真アムレット",
+        "Ange Mellow",
+        "JumpingKiss",
+        "SUGAR☆VEGA. com",
+        "&CUTE",
+        "アイドルは下剋上",
+        "MORE*",
+        "わんだふるぱれーど！",
+        "UN:ROQK",
+        "月とソーダ",
+        "PiRiRi",
+        "SUPER JYAPON",
+        "Falench.",
+        "アイテムはてるてるのみ",
+        "ネコプラpixx.",
+        "vVibe!",
+        "@youuuuu!!!",
+        "KATA☆CHU",
+        "KATACOTO＊BANK",
+        "終幕劇場",
+        "vaAUtLVNsAas1pUOwXjp",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TicketDive連携 (KATACOTO*BANK, Falench., アイテムはてるてるのみ, SUPER JYAPON, ゆるっと革命団)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289674377",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        },
+        {
+          "groupId": "grp-1792289752960",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-masaki2027",
       "title": "びっくえんじぇる白雪真咲プロデュース生誕祭",
       "date": "2027-01-12",
@@ -1589,6 +2095,58 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "td-kanfes_0112",
+      "title": "『冠Fes-カンフェス-新春SP！』",
+      "date": "2027-01-12",
+      "venue": "duo MUSIC EXCHANGE",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/kanfes_0112",
+      "site": "TicketDive",
+      "performers": [
+        "P1QUE",
+        "まねきケチャ",
+        "点染テンセイ少女。",
+        "ギガLOVEアップビート",
+        "UNBS(アンビス)",
+        "ルージュブック",
+        "ネクスタリア",
+        "ブルーなままで",
+        "なんキニ！",
+        "HoneyDevil",
+        "プライマリタイズ",
+        "LAST PiECE",
+        "Varia Noise.",
+        "IMUA",
+        "♮リアスクライブ",
+        "踊れ！神風",
+        "ミライズ",
+        "PinkySpice",
+        "MEOWMEW",
+        "LIE LILIE",
+        "FLORERISA",
+        "KissBee",
+        "mementoa",
+        "オカシリゾート",
+        "COLOR of COLOR",
+        "span cla",
+        "Name__QVRvS"
+      ],
+      "notes": "TicketDive連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-KP_0113",
@@ -2106,6 +2664,63 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
+      "id": "td-idol_infinity_kyoto_sp",
+      "title": "IDOL ∞ INFINITY KYOTO SP",
+      "date": "2027-01-17",
+      "venue": "KBSホール",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/idol_infinity_kyoto_sp",
+      "site": "TicketDive",
+      "performers": [
+        "Sophia la Mode",
+        "感情線は時をこえて",
+        "LOVE CHANT",
+        "脳内パステル",
+        "Axelight",
+        "OS☆U",
+        "tune time capsule",
+        "EcruRare",
+        "すーぱーぷーばぁー!!",
+        "フルコース",
+        "W.ダブルヴィー",
+        "マジカル",
+        "パンチライン",
+        "グットクルー",
+        "LIT MOON",
+        "Kolokol",
+        "ドラマチックレコード",
+        "カラフルスクリーム",
+        "高嶺のなでしこ",
+        "きのホ。",
+        "サクヤコノハナ",
+        "LilyS",
+        "ash",
+        "すべての瞬間は君だった。",
+        "すべての瞬間は君だった。        div class=",
+        "変更",
+        "タイムテーブル（出演時間",
+        "出演順",
+        "出演ステージ）の変更",
+        "開場",
+        "開演時間の変更",
+        "公演の途中終了の場合も"
+      ],
+      "notes": "TicketDive連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "td-ex0117",
       "title": "エクスクラメーション!!!",
       "date": "2027-01-17",
@@ -2219,6 +2834,151 @@
       "taiteUnannouncedConfirmedAt": ""
     },
     {
+      "id": "lp-note0120",
+      "title": "青春ノートVol.6（アオハルブレイブ定期公演）",
+      "date": "2027-01-20",
+      "venue": "神田CLUB F#",
+      "openTime": "19:55",
+      "startTime": "20:10",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/note0120",
+      "site": "LivePocket",
+      "performers": [
+        "アオハルブレイブ"
+      ],
+      "notes": "LivePocket連携 (アオハルブレイブ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289697131",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-270120_buzzbuzz",
+      "title": "バズバズリサイタル",
+      "date": "2027-01-20",
+      "venue": "duo MUSIC EXCHANGE",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/270120_buzzbuzz",
+      "site": "TicketDive",
+      "performers": [
+        "まねきケチャ",
+        "ideal peco",
+        "ハニースパイスRe.",
+        "なんキニ！",
+        "DREAMING MONSTER",
+        "ルージュブック",
+        "COLOR of COLOR",
+        "HIGH SPIRITS",
+        "オカシリゾート",
+        "しろもん",
+        "Name__QVRvS",
+        "Falench."
+      ],
+      "notes": "TicketDive連携 (Falench.)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289326921",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-0121_SSF_ZPS",
+      "title": "ShiShi Fes vol.2",
+      "date": "2027-01-21",
+      "venue": "Zepp Shinjuku",
+      "openTime": "14:15",
+      "startTime": "15:00",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/0121_SSF_ZPS",
+      "site": "TicketDive",
+      "performers": [
+        "α＋",
+        "可憐なアイボリー",
+        "Kawaii Collection",
+        "瞬間シネマ",
+        "高嶺のなでしこ",
+        "ドラマチックレコード",
+        "NANIMONO",
+        "びっくえんじぇる",
+        "フューチャーサイダー",
+        "フルコース",
+        "ポンコツコンポ",
+        "Ma’Scar’Piece",
+        "マジカル",
+        "パンチライン",
+        "夜光性アミューズ",
+        "Onephony",
+        "α+"
+      ],
+      "notes": "TicketDive連携 (びっくえんじぇる)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289806064",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-549085",
+      "title": "NOVAA FEST in HEROGATE",
+      "date": "2027-01-22",
+      "venue": "代々木公園 特設ステージ",
+      "openTime": "10:00",
+      "startTime": "10:20",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://tiget.net/events/549085",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "君と見るそら",
+        "ネクスタリア"
+      ],
+      "notes": "TIGET連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "tiget-547728",
       "title": "オトハレFes！湊町Jack Special",
       "date": "2027-01-23",
@@ -2262,6 +3022,139 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "td-thg_012324",
+      "title": "1/23,24(土日) TOKYO HYPE GIRLS!!",
+      "date": "2027-01-23",
+      "venue": "新宿住友ホール/ Music Restaurant APEXIA 含む他複数会場",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/thg_012324",
+      "site": "TicketDive",
+      "performers": [
+        "Appare!",
+        "INUWASI",
+        "UtaGe!",
+        "衛星とカラテア",
+        "THE ORCHESTRA TOKYO",
+        "JamsCollection",
+        "なみだ色の消しごむ",
+        "ハルニシオン",
+        "FES☆TIVE",
+        "Onephony",
+        "AOAO",
+        "THE ENCORE",
+        "かすみ草とステラ",
+        "カラフルスクリーム",
+        "Task have Fun",
+        "chuLa",
+        "NANIMONO",
+        "Peel the Apple",
+        "HIBANA",
+        "ファーストプレイリスト",
+        "myojou",
+        "RAViDAVi",
+        "Ringwanderung",
+        "こみっきゅおん！",
+        "パラディーク",
+        "MyDearDalrin",
+        "span class=",
+        "comiq-on",
+        "MSo30capc7l5h0lpDRty",
+        "WuVADNvGvvWcFfDpNAwk",
+        "dEKCx4isVhMHwR8iZTip",
+        "ai*ai",
+        "AISTEAL",
+        "アイドルカレッジ",
+        "Aivery",
+        "iRiNE",
+        "アオノシグナル",
+        "アキシブproject",
+        "アップアップガールズ（仮）",
+        "アップアップガールズ（2）",
+        "&CUTE",
+        "ウメコマチ",
+        "KAMAITACI",
+        "君と見るそら",
+        "きゅ〜くる",
+        "CoTei",
+        "コングラッチェ！",
+        "SAI²Rium",
+        "Cherie!",
+        "Shibu3 project",
+        "シャルロット",
+        "17秒前の瞬きに光を",
+        "Jewel☆Garden",
+        "しろもん",
+        "STARRY×NIGHT↗",
+        "STAiNY",
+        "SEKAIE☆",
+        "SAISON",
+        "selfish",
+        "太陽と踊れ月夜に唄え",
+        "W.ダブルヴィー",
+        "CHEERiUM",
+        "強がりセンセーション",
+        "diig",
+        "手羽先センセーション",
+        "テラテラ",
+        "Tohkei",
+        "『TryVII』",
+        "なう♡すとれーじ",
+        "虹色の飛行少女",
+        "NEVER END ROLL",
+        "NEFRALISE",
+        "HIGH SPIRITS",
+        "花いろは",
+        "Honey Devil",
+        "Bunny La Crew",
+        "パラレルサイダー",
+        "ハルカエコー",
+        "ハレとハレ！",
+        "HelloYouth",
+        "PIAGRIM",
+        "P1QUE",
+        "フィルフェリーチェ",
+        "FULIT BOX",
+        "HzMe",
+        "ポンコツコンポ",
+        "マイノリティアラート",
+        "MAGICAL SPEC",
+        "マジカル",
+        "パンチライン",
+        "まねきケチャ",
+        "Malcolm Mask McLaren",
+        "ミルフィオーレ",
+        "メイビーME",
+        "metarium",
+        "Melty BeaR",
+        "宵越しのアンサンブル",
+        "ラナキュラ",
+        "愛乙女★DOLL",
+        "RePLAY",
+        ".LiNIXLiNE.",
+        "RiNCENT♯",
+        "ルージュブック",
+        "Luce Twinkle Wink☆",
+        "ルルネージュ",
+        "log you",
+        "ワガママなラストノート",
+        "日程に関しては後日解禁となります。"
+      ],
+      "notes": "TicketDive連携 (アオノシグナル)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289423712",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-kyunpani-RtMT3",
@@ -2540,7 +3433,33 @@
         "ラフティア",
         "Rea Lis",
         "ルートプリュフォール",
-        "LUNARISE"
+        "LUNARISE",
+        "QdFJuiPaVQPZNdfzJpSj",
+        "TLi5DZ87nx1fVgQhfJLy",
+        "兎アイズ",
+        "IMUA",
+        "蓋然性オルトイズム",
+        "キミと青春をもっと",
+        "Claire♡Dolls",
+        "Sistersあにま",
+        "新世界ギルドール",
+        "TEARS-ティアーズ-",
+        "東京トリロジー",
+        "にとくり。",
+        "ばたんキュン",
+        "ひとつキラリ",
+        "PUREMORPH",
+        "ブルベア",
+        "文翠麗",
+        "BABY BLOOM",
+        "ミヤコワスレ",
+        "めろばぐ",
+        "もふる×クロス",
+        "Re:ARIA",
+        "Reverse Tokyo",
+        "リルアムール",
+        "縷々",
+        "笑う門には福来たる"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, ネクスタリア, びっくえんじぇる, アイテムはてるてるのみ)",
       "schedules": [
@@ -2639,6 +3558,68 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "td-twintailfes2027",
+      "title": "ツインテールフェス2027",
+      "date": "2027-02-02",
+      "venue": "会場未定",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/twintailfes2027",
+      "site": "TicketDive",
+      "performers": [
+        "まねきケチャ",
+        "わんふぁす！",
+        "トウトイナ。",
+        "ベンジャス！",
+        "FES☆TIVE",
+        "NANIMONO",
+        "アキシブproject",
+        "Peel the Apple",
+        "可憐なアイボリー",
+        "#よーよーよー",
+        "Aivery",
+        "AZATOY",
+        "手羽先センセーション",
+        "点染テンセイ少女。",
+        "Toi Toi Toi",
+        "二丁目の魁カミングアウト",
+        "NEVER END ROLL",
+        "hakanai",
+        "花いろは",
+        "MixVeil",
+        "RiNCENT♯",
+        "log you",
+        "ideal peco",
+        "アイドルカレッジ",
+        "アルテミスの翼",
+        "UNBS(アンビス)",
+        "STAiNY",
+        "SAISON",
+        "虹色の飛行少女",
+        "ハニースパイスRe.",
+        "フューチャーサイダー",
+        "HzMe",
+        "myojou",
+        "Luce Twinkle Wink☆",
+        "span class=",
+        "Name__QVRvS",
+        "KATACOTO*BANK"
+      ],
+      "notes": "TicketDive連携 (KATACOTO*BANK)",
+      "schedules": [
+        {
+          "groupId": "grp-1792288011098",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-tgg_0206",
@@ -2741,6 +3722,175 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "lp-7cmaq",
+      "title": "おやすみセカイ1周年ワンマンライブ〜This Moment Shines Brighter Than Ever〜",
+      "date": "2027-02-11",
+      "venue": "原宿RUIDO",
+      "openTime": "10:40",
+      "startTime": "11:00",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://livepocket.jp/e/7cmaq",
+      "site": "LivePocket",
+      "performers": [
+        "おやすみセカイ"
+      ],
+      "notes": "LivePocket連携 (おやすみセカイ)",
+      "schedules": [
+        {
+          "groupId": "grp-1797791013325",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-chulamatyuri_0212",
+      "title": "ちゅらまちゅりサーキット",
+      "date": "2027-02-12",
+      "venue": "WWW X / WWW他",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/chulamatyuri_0212",
+      "site": "TicketDive",
+      "performers": [
+        "chuLa",
+        "AOAO",
+        "AKANECLUB.",
+        "ウメコマチ",
+        "テンシンランマン",
+        "ドレスコード",
+        "FES☆TIVE",
+        "マリークラウン",
+        "ラストシーン",
+        "アキシブproject",
+        "衛星とカラテア",
+        "君に",
+        "胸キュン。",
+        "THE ENCORE",
+        "STAiNY",
+        "SEKAIE☆",
+        "Tohkei",
+        "Pastel Closet",
+        "パラディーク",
+        "VVSiS",
+        "ファーストプレイリスト",
+        "フューチャーサイダー",
+        "フルコース",
+        "Mirror",
+        "#Mooove!",
+        "♯RiNCENT♯",
+        "As a Cutie Pomeranian",
+        "amini",
+        "かすみ草とステラ",
+        "KAMAITACI",
+        "COLOR of COLOR",
+        "CURE",
+        "span class=",
+        "moooove",
+        "dEKCx4isVhMHwR8iZTip",
+        "blueberry-girls",
+        "suteneko-cats",
+        "アイテムはてるてるのみ"
+      ],
+      "notes": "TicketDive連携 (アイテムはてるてるのみ)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-549394",
+      "title": "ドヤFES 2027 winter (Day1)",
+      "date": "2027-02-20",
+      "venue": "Yogibo META VALLEY",
+      "openTime": "10:30",
+      "startTime": "11:00",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://tiget.net/events/549394",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "日調整中",
+        "グットクルー"
+      ],
+      "notes": "TIGET連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "tiget-549394-2027-02-21",
+      "title": "ドヤFES 2027 winter (Day2)",
+      "date": "2027-02-21",
+      "venue": "Yogibo META VALLEY",
+      "openTime": "10:30",
+      "startTime": "11:00",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://tiget.net/events/549394",
+      "site": "TIGET",
+      "performers": [
+        "TIGET",
+        "チゲット",
+        "予約",
+        "取り置き",
+        "販売",
+        "購入",
+        "プラットフォーム",
+        "grabss",
+        "グラブス",
+        "イベント",
+        "ライブ",
+        "予約フォーム",
+        "予約受付フォーム",
+        "日調整中",
+        "グットクルー"
+      ],
+      "notes": "TIGET連携 (グットクルー)",
+      "schedules": [
+        {
+          "groupId": "grp-1796882175546",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-tgg__0223",
