@@ -1,8 +1,8 @@
 {
-  "version": 17,
-  "syncedAt": "2026/12/27 20:34:57",
-  "syncedAtIso": "2026-12-27T11:34:57.757Z",
-  "lastAction": "タイテ補完 2026-12-27: 1/10 京都ROKA Day/Night グットクルー、IDOL DrinkBar アオハルブレイブ、天音このは生誕祭/月城れあ生誕祭 KATACOTO*BANK",
+  "version": 18,
+  "syncedAt": "2026/12/28 20:29:12",
+  "syncedAtIso": "2026-12-28T11:29:12.949Z",
+  "lastAction": "タイテ補完 2026-12-28: 12/30 年忘れ SUPER JYAPON、AGE FES SUPER JYAPON/アオノシグナル/アイテムはてるてるのみ",
   "totalGroups": 13,
   "totalEvents": 63,
   "groups": [
@@ -700,10 +700,10 @@
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "12:40",
+          "liveEnd": "13:05",
+          "tokutenStart": "13:30",
+          "tokutenEnd": "14:30"
         }
       ],
       "ticketDeadline": "",
@@ -798,17 +798,24 @@
       "schedules": [
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:25",
+          "liveEnd": "19:45",
+          "tokutenStart": "20:45",
+          "tokutenEnd": "21:45"
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:55",
+          "liveEnd": "17:10",
+          "tokutenStart": "17:20",
+          "tokutenEnd": "18:20"
+        },
+        {
+          "groupId": "grp-1792289423712",
+          "liveStart": "18:45",
+          "liveEnd": "19:05",
+          "tokutenStart": "19:40",
+          "tokutenEnd": "20:40"
         }
       ],
       "ticketDeadline": "",
@@ -1137,7 +1144,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
+      "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
       "id": "td-kpKtbGomxbQZTiHps8Qp",
@@ -1444,7 +1451,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
+      "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
       "id": "tiget-545614",
@@ -1489,7 +1496,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
+      "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
       "id": "td-hnm0110rkday",
@@ -1732,7 +1739,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
+      "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
       "id": "tiget-545617",
@@ -1775,7 +1782,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
+      "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
       "id": "lp-girls_delight429",
@@ -1826,7 +1833,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
+      "taiteUnannouncedConfirmedAt": "2026-12-28"
     },
     {
       "id": "td-masaki2027",
