@@ -1,10 +1,10 @@
 {
-  "version": 18,
-  "syncedAt": "2026/12/28 20:29:12",
-  "syncedAtIso": "2026-12-28T11:29:12.949Z",
-  "lastAction": "タイテ補完 2026-12-28: 12/30 年忘れ SUPER JYAPON、AGE FES SUPER JYAPON/アオノシグナル/アイテムはてるてるのみ",
+  "version": 19,
+  "syncedAt": "2026/12/28 23:39:38",
+  "syncedAtIso": "2026-12-28T14:39:38.250Z",
+  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
   "totalGroups": 13,
-  "totalEvents": 63,
+  "totalEvents": 56,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -112,312 +112,6 @@
     }
   ],
   "events": [
-    {
-      "id": "paylove-1821",
-      "title": "IDOL CONVENTION vol.6",
-      "date": "2026-12-27",
-      "venue": "YOKOHAMA COAST garage +",
-      "openTime": "12:00",
-      "startTime": "02:00",
-      "status": "considering",
-      "url": "https://paylove.org/events/9662E6",
-      "site": "PayLove",
-      "performers": [
-        "SHINKA↑",
-        "ルルエクレール",
-        "NO FRAME",
-        "DEBu",
-        "Sparkly Mints",
-        "プリュイの方程式",
-        "Crazy Fantasy",
-        "UniTia",
-        "Poupée²",
-        "ぱふちゃーじ！",
-        "LapixMew",
-        "first crush",
-        "Sinners Parade",
-        "スキにNaRaReYo",
-        "Lily",
-        "DOKUDOKU",
-        "幻奏リフレクション",
-        "Jumping Kiss",
-        "CHEERFUL",
-        "HEROINE CIRCUS",
-        "Charmpal Link",
-        "わたあめびーすたーず",
-        "アイドルキャリア",
-        "シュピネス",
-        "embellir",
-        "るみのん°",
-        "アオハルブレイブ",
-        "白色の1ページ",
-        "TIGHT",
-        "Re♡【りらいく】",
-        "dear kiss",
-        "ラストレイ",
-        "BrainBeat",
-        "rewrite",
-        "Maison*lily",
-        "dream pochette",
-        "『アイコノクラズム』",
-        "びびっとキュート"
-      ],
-      "notes": "PayLove連携 (アオハルブレイブ)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289697131",
-          "liveStart": "20:05",
-          "liveEnd": "20:30",
-          "tokutenStart": "20:30",
-          "tokutenEnd": "21:30"
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "tiget-548968",
-      "title": "「FUTURE: SUPER LIVE」氷のオルゴール☆モーニングパーク編",
-      "date": "2026-12-27",
-      "venue": "大塚FUTURE: ----------------------------------------",
-      "openTime": "08:45",
-      "startTime": "09:00",
-      "status": "considering",
-      "url": "https://tiget.net/events/548968",
-      "site": "TIGET",
-      "performers": [
-        "ファンタジア〜 chocolat d",
-        "純情のアフィリア",
-        "Next☆Rico",
-        "Hey!Say!♡Reviver",
-        "チキータ",
-        "スターリットストーリー",
-        "NORMIL",
-        "AOSTARIA",
-        "Re:INCARNATION",
-        "HEAVENLY",
-        "このアイドルはフィクションです。",
-        "KATACOTO＊BANK",
-        "KATA☆CHU",
-        "SHINKA↑",
-        "虹色幻想曲〜プリズム",
-        "ファンタジア〜",
-        "chocolat d",
-        "NORMiL",
-        "KATACOTO*BANK",
-        "ファ���タジア〜 chocolat d"
-      ],
-      "notes": "TIGET連携 (KATACOTO*BANK)",
-      "schedules": [
-        {
-          "groupId": "grp-1792288011098",
-          "liveStart": "18:40",
-          "liveEnd": "18:55",
-          "tokutenStart": "19:05",
-          "tokutenEnd": "19:55"
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "lp-ikwmf",
-      "title": "グラヴィティ大忘年会2026",
-      "date": "2026-12-27",
-      "venue": "マップ・アクセス方法はこちら",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://livepocket.jp/e/ikwmf",
-      "site": "LivePocket",
-      "performers": [
-        "ゆるっと革命団",
-        "ラプラス",
-        "純真アムレット",
-        "RURU:MERRY"
-      ],
-      "notes": "LivePocket連携 (ゆるっと革命団)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289752960",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "td-runa_birthday_1227",
-      "title": "山本琉愛生誕祭",
-      "date": "2026-12-27",
-      "venue": "下北沢シャングリラ",
-      "openTime": "13:00",
-      "startTime": "13:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/runa_birthday_1227",
-      "site": "TicketDive",
-      "performers": [
-        "ネクスタリア"
-      ],
-      "notes": "TicketDive連携 (ネクスタリア)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "td-bonenkai2026",
-      "title": "きゅんぱに！忘年会",
-      "date": "2026-12-27",
-      "venue": "池袋某所",
-      "openTime": "18:20",
-      "startTime": "18:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/bonenkai2026",
-      "site": "TicketDive",
-      "performers": [
-        "愛音のん（きゅんぱに！）",
-        "赤城ひめか（きゅんぱに！）",
-        "泡音むぎ（きゅんぱに！）",
-        "兎月ろあ（きゅんぱに！）",
-        "小鈴いぬ（きゅんぱに！）",
-        "デビットカード",
-        "きゅんぱに！"
-      ],
-      "notes": "TicketDive連携 (きゅんぱに！)",
-      "schedules": [
-        {
-          "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "lp-iprime_15",
-      "title": "『IDOL PRIME powered by gekimori vol.15』【前売券12/27（日）20:00迄販売予定】",
-      "date": "2026-12-27",
-      "venue": "日暮里ネコシアター",
-      "openTime": "",
-      "startTime": "",
-      "status": "considering",
-      "url": "https://livepocket.jp/e/iprime_15",
-      "site": "LivePocket",
-      "performers": [
-        "アズラ＝メレク",
-        "ADMIRAL×BANQUET",
-        "antares",
-        "生まれつきヒロイン",
-        "音羽柚凪",
-        "おやすみセカイ",
-        "キミリセット",
-        "SHiroFraiN",
-        "新世界ギルドール",
-        "SukiZuna",
-        "青春のフロンティア",
-        "Sepiacode",
-        "TwinQ",
-        "ﾃﾞｨﾃﾞｨｽｺｯｺ!!【DDS!!】",
-        "天使に恋してっ♡",
-        "にちようびのきしかいせい",
-        "ノベルノア",
-        "ビーバイユー",
-        "ぴぅきゅーん",
-        "ビビラビ",
-        "向日葵プリンセス",
-        "まかろんぱぁてぃ",
-        "まだ",
-        "何色でもない。",
-        "瞬きのネビュラ",
-        "MofruRock",
-        "ゆにきゅーと",
-        "代々木女子音楽院",
-        "リボンクロック",
-        "にゃんすきっ♡？",
-        "ゎんみゅー♡？",
-        "ばっきゅん！",
-        "SUPER REPLiCA",
-        "zamurai.tokyo"
-      ],
-      "notes": "LivePocket連携 (おやすみセカイ)",
-      "schedules": [
-        {
-          "groupId": "grp-1797791013325",
-          "liveStart": "10:20",
-          "liveEnd": "10:40",
-          "tokutenStart": "10:50",
-          "tokutenEnd": "11:50"
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "td-Nt4LyrcNC6yAoe",
-      "title": "すこフェス 2026 サンキュー！",
-      "date": "2026-12-27",
-      "venue": "池袋リヴォイス",
-      "openTime": "",
-      "startTime": "",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/Nt4LyrcNC6yAoe",
-      "site": "TicketDive",
-      "performers": [
-        "SUPER JYAPON",
-        "ネコプラpixx.",
-        "アイテムはてるてるのみ",
-        "Falench.",
-        "KACHIDOKI",
-        "THE EUPHORIA",
-        "@youuuuu!!!",
-        "センチメンタル喫茶",
-        "空想ロマンス",
-        "iROTORiDOLLY",
-        "ばたんキュン",
-        "FLORERISA",
-        "Poppin"
-      ],
-      "notes": "TicketDive連携 (Falench., アイテムはてるてるのみ, SUPER JYAPON)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289628663",
-          "liveStart": "15:45",
-          "liveEnd": "16:05",
-          "tokutenStart": "16:10",
-          "tokutenEnd": "17:10"
-        },
-        {
-          "groupId": "grp-1792289674377",
-          "liveStart": "16:05",
-          "liveEnd": "16:25",
-          "tokutenStart": "16:30",
-          "tokutenEnd": "17:30"
-        },
-        {
-          "groupId": "grp-1792289326921",
-          "liveStart": "18:55",
-          "liveEnd": "19:15",
-          "tokutenStart": "19:20",
-          "tokutenEnd": "20:20"
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
     {
       "id": "td-plasai_1228DAY3",
       "title": "『プラ祭超��末SP!!~最終日~』",
@@ -797,13 +491,6 @@
       "notes": "TicketDive連携 (アイテムはてるてるのみ, SUPER JYAPON)",
       "schedules": [
         {
-          "groupId": "grp-1792289628663",
-          "liveStart": "19:25",
-          "liveEnd": "19:45",
-          "tokutenStart": "20:45",
-          "tokutenEnd": "21:45"
-        },
-        {
           "groupId": "grp-1792289674377",
           "liveStart": "16:55",
           "liveEnd": "17:10",
@@ -816,6 +503,13 @@
           "liveEnd": "19:05",
           "tokutenStart": "19:40",
           "tokutenEnd": "20:40"
+        },
+        {
+          "groupId": "grp-1792289628663",
+          "liveStart": "19:25",
+          "liveEnd": "19:45",
+          "tokutenStart": "20:45",
+          "tokutenEnd": "21:45"
         }
       ],
       "ticketDeadline": "",
