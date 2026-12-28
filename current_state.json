@@ -1,10 +1,10 @@
 {
-  "version": 20,
-  "syncedAt": "2026/12/28 23:40:54",
-  "syncedAtIso": "2026-12-28T14:40:54.298Z",
-  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
+  "version": 21,
+  "syncedAt": "2026/12/28 23:42:45",
+  "syncedAtIso": "2026-12-28T14:42:45.591Z",
+  "lastAction": "イベント削除: ネクスタリア 2027年 年賀状販売",
   "totalGroups": 13,
-  "totalEvents": 80,
+  "totalEvents": 79,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -725,32 +725,6 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "td-nextaria_newyearscard_2027",
-      "title": "ネクスタリア 2027年 年賀状販売",
-      "date": "2027-01-01",
-      "venue": "オンライン開催",
-      "openTime": "",
-      "startTime": "",
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/nextaria_newyearscard_2027",
-      "site": "TicketDive",
-      "performers": [
-        "ネクスタリア"
-      ],
-      "notes": "TicketDive連携 (ネクスタリア)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
     },
     {
       "id": "td-t1T4w16PgMXUD7TTPuuF",
@@ -3174,7 +3148,7 @@
         "小鈴いぬ（きゅんぱに！）",
         "きゅんぱに！"
       ],
-      "notes": "TicketDive連携 (きゅんぱに！)",
+      "notes": "TicketDive��携 (きゅんぱに！)",
       "schedules": [
         {
           "groupId": "grp-1792826937667",
@@ -3459,7 +3433,8 @@
         "Reverse Tokyo",
         "リルアムール",
         "縷々",
-        "笑う門には福来たる"
+        "笑う門には福来たる",
+        "���味しい水玉"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, ネクスタリア, びっくえんじぇる, アイテムはてるてるのみ)",
       "schedules": [
