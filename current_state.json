@@ -1,8 +1,8 @@
 {
-  "version": 21,
-  "syncedAt": "2026/12/28 23:42:45",
-  "syncedAtIso": "2026-12-28T14:42:45.591Z",
-  "lastAction": "イベント削除: ネクスタリア 2027年 年賀状販売",
+  "version": 22,
+  "syncedAt": "2026/12/29 20:30:05",
+  "syncedAtIso": "2026-12-29T11:30:05.222Z",
+  "lastAction": "タイテ補完 2026-12-29: 3枠+未公表4件",
   "totalGroups": 13,
   "totalEvents": 79,
   "groups": [
@@ -577,10 +577,10 @@
       "schedules": [
         {
           "groupId": "grp-1797791013325",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:55",
+          "liveEnd": "17:10",
+          "tokutenStart": "17:15",
+          "tokutenEnd": "18:05"
         }
       ]
     },
@@ -1040,10 +1040,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "20:10",
+          "liveEnd": "20:50",
+          "tokutenStart": "20:50",
+          "tokutenEnd": "22:00"
         }
       ]
     },
@@ -1374,7 +1374,7 @@
       "openTime": "11:00",
       "startTime": "11:20",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
+      "taiteUnannouncedConfirmedAt": "2026-12-29",
       "status": "considering",
       "url": "https://ticketdive.com/event/plasai_0109",
       "site": "TicketDive",
@@ -1568,7 +1568,7 @@
       "openTime": "12:30",
       "startTime": "12:45",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
+      "taiteUnannouncedConfirmedAt": "2026-12-29",
       "status": "considering",
       "url": "https://livepocket.jp/e/ring0110",
       "site": "LivePocket",
@@ -1766,7 +1766,7 @@
       "openTime": "09:00",
       "startTime": "09:30",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
+      "taiteUnannouncedConfirmedAt": "2026-12-29",
       "status": "considering",
       "url": "https://ticketdive.com/event/DREAMIDOL_2027_0111",
       "site": "TicketDive",
@@ -1930,7 +1930,7 @@
       "openTime": "",
       "startTime": "",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
+      "taiteUnannouncedConfirmedAt": "2026-12-29",
       "status": "considering",
       "url": "https://ticketdive.com/event/M1gIVwkUbeTuny",
       "site": "TicketDive",
@@ -2061,10 +2061,10 @@
       "schedules": [
         {
           "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:50",
+          "liveEnd": "19:15",
+          "tokutenStart": "19:20",
+          "tokutenEnd": "20:20"
         }
       ],
       "ticketDeadline": "",
