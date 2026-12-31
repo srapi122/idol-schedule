@@ -1,8 +1,8 @@
 {
-  "version": 22,
-  "syncedAt": "2026/12/29 20:30:05",
-  "syncedAtIso": "2026-12-29T11:30:05.222Z",
-  "lastAction": "タイテ補完 2026-12-29: 3枠+未公表4件",
+  "version": 23,
+  "syncedAt": "2026/12/31 20:35:21",
+  "syncedAtIso": "2026-12-31T11:35:21.570Z",
+  "lastAction": "タイテ補完 2026-12-31: 5枠+未公表4件",
   "totalGroups": 13,
   "totalEvents": 79,
   "groups": [
@@ -774,10 +774,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:20",
+          "liveEnd": "17:40",
+          "tokutenStart": "17:40",
+          "tokutenEnd": "18:40"
         },
         {
           "groupId": "grp-1792289674377",
@@ -1079,10 +1079,10 @@
       "schedules": [
         {
           "groupId": "grp-1797791013325",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:30",
+          "liveEnd": "17:50",
+          "tokutenStart": "18:00",
+          "tokutenEnd": "19:00"
         }
       ],
       "ticketDeadline": "",
@@ -1136,10 +1136,10 @@
       "schedules": [
         {
           "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:55",
+          "liveEnd": "19:20",
+          "tokutenStart": "20:00",
+          "tokutenEnd": "21:30"
         }
       ],
       "ticketDeadline": "",
@@ -1568,7 +1568,7 @@
       "openTime": "12:30",
       "startTime": "12:45",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-29",
+      "taiteUnannouncedConfirmedAt": "2026-12-31",
       "status": "considering",
       "url": "https://livepocket.jp/e/ring0110",
       "site": "LivePocket",
@@ -1756,7 +1756,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-28"
+      "taiteUnannouncedConfirmedAt": "2026-12-31"
     },
     {
       "id": "td-DREAMIDOL_2027_0111",
@@ -1766,7 +1766,7 @@
       "openTime": "09:00",
       "startTime": "09:30",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-29",
+      "taiteUnannouncedConfirmedAt": "2026-12-31",
       "status": "considering",
       "url": "https://ticketdive.com/event/DREAMIDOL_2027_0111",
       "site": "TicketDive",
@@ -1913,10 +1913,10 @@
       "schedules": [
         {
           "groupId": "grp-1796882175546",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "17:50",
+          "liveEnd": "18:15",
+          "tokutenStart": "18:30",
+          "tokutenEnd": "19:45"
         }
       ],
       "ticketDeadline": "",
@@ -1930,7 +1930,7 @@
       "openTime": "",
       "startTime": "",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-29",
+      "taiteUnannouncedConfirmedAt": "2026-12-31",
       "status": "considering",
       "url": "https://ticketdive.com/event/M1gIVwkUbeTuny",
       "site": "TicketDive",
@@ -2115,10 +2115,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:30",
+          "liveEnd": "14:50",
+          "tokutenStart": "15:05",
+          "tokutenEnd": "16:05"
         }
       ]
     },
