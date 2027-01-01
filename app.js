@@ -1603,9 +1603,23 @@ https://tiget.net/events/sample-nov15`;
 
     let performersCleaned = false;
     activeEvents.forEach(ev => {
+      if (typeof ev.title === 'string') {
+        const decodedTitle = this.decodeHtmlEntities(ev.title);
+        if (decodedTitle !== ev.title) {
+          ev.title = decodedTitle;
+          performersCleaned = true;
+        }
+      }
+      if (typeof ev.venue === 'string') {
+        const decodedVenue = this.decodeHtmlEntities(ev.venue);
+        if (decodedVenue !== ev.venue) {
+          ev.venue = decodedVenue;
+          performersCleaned = true;
+        }
+      }
       if (Array.isArray(ev.performers) && ev.performers.length > 0) {
         const cleaned = this.cleanPerformersList(ev.performers);
-        if (cleaned.length !== ev.performers.length) {
+        if (cleaned.length !== ev.performers.length || cleaned.some((p, i) => p !== ev.performers[i])) {
           ev.performers = cleaned;
           performersCleaned = true;
         }
@@ -1669,8 +1683,17 @@ https://tiget.net/events/sample-nov15`;
       } else if (Array.isArray(existing.performers) && existing.performers.length > 0) {
         existing.performers = this.cleanPerformersList(existing.performers);
       }
-      if (ev.venue && (!existing.venue || existing.venue === '都内ライブハウス')) {
-        existing.venue = ev.venue;
+      if (ev.title) {
+        const cleanTitle = this.decodeHtmlEntities(ev.title).trim();
+        if (cleanTitle && !cleanTitle.includes('\uFFFD') && (!existing.title || existing.title.includes('\uFFFD') || /&(?:quot|amp|lt|gt|apos|nbsp|#\d+|#x[0-9a-f]+);/i.test(existing.title))) {
+          existing.title = cleanTitle;
+        }
+      }
+      if (ev.venue) {
+        const cleanVenue = this.decodeHtmlEntities(ev.venue).trim();
+        if (cleanVenue && cleanVenue !== '都内ライブハウス' && !cleanVenue.includes('\uFFFD') && (!existing.venue || existing.venue === '都内ライブハウス' || existing.venue.includes('\uFFFD') || /&(?:quot|amp|lt|gt|apos|nbsp|#\d+|#x[0-9a-f]+);/i.test(existing.venue))) {
+          existing.venue = cleanVenue;
+        }
       }
       if (ev.openTime && !existing.openTime) {
         existing.openTime = ev.openTime;
@@ -1784,6 +1807,44 @@ https://tiget.net/events/sample-nov15`;
   // ==========================================
   getGroup(groupId) {
     return this.groups.find(g => g.id === groupId);
+  }
+
+  decodeHtmlEntities(str) {
+    if (typeof str !== 'string' || !str) return '';
+    const named = {
+      '&nbsp;': ' ',
+      '&quot;': '"',
+      '&apos;': "'",
+      '&#39;': "'",
+      '&#x27;': "'",
+      '&lt;': '<',
+      '&gt;': '>',
+      '&amp;': '&'
+    };
+    let cur = str;
+    for (let pass = 0; pass < 2; pass++) {
+      const next = cur
+        .replace(/&#(\d+);/g, (m, dec) => {
+          const code = Number(dec);
+          try {
+            return Number.isFinite(code) && code >= 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : m;
+          } catch (e) {
+            return m;
+          }
+        })
+        .replace(/&#x([0-9a-f]+);/gi, (m, hex) => {
+          const code = parseInt(hex, 16);
+          try {
+            return Number.isFinite(code) && code >= 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : m;
+          } catch (e) {
+            return m;
+          }
+        })
+        .replace(/&(?:nbsp|quot|apos|lt|gt|amp|#39|#x27);/gi, (m) => named[m.toLowerCase()] || m);
+      if (next === cur) break;
+      cur = next;
+    }
+    return cur;
   }
 
   escapeHtmlAttr(str) {
@@ -2070,6 +2131,7 @@ https://tiget.net/events/sample-nov15`;
     if (typeof text !== 'string') return true;
     const s = text.trim();
     if (s.length < 2 || s.length >= 45) return true;
+    if (/\uFFFD/.test(s)) return true;
     if (/^\d+$/.test(s)) return true;
     if (/^\d{1,2}\s*\([月火水木金土日]\)/.test(s)) return true;
     if (/\d{1,2}:\d{2}\s*[〜~-]/.test(s)) return true;
@@ -2087,7 +2149,7 @@ https://tiget.net/events/sample-nov15`;
     const seen = new Set();
     for (const item of list) {
       if (typeof item !== 'string') continue;
-      const trimmed = item.trim();
+      const trimmed = this.decodeHtmlEntities(item).trim();
       if (this.isPerformerNoise(trimmed)) continue;
       if (!seen.has(trimmed)) {
         seen.add(trimmed);
