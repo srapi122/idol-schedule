@@ -62,7 +62,60 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-// Helper: HTTP GET request with redirect following
+// Helper: Decode HTML entities (handles named, decimal, hex, and double-encoded entities)
+function decodeHtmlEntities(str) {
+  if (typeof str !== 'string' || !str) return '';
+  const named = {
+    '&nbsp;': ' ',
+    '&quot;': '"',
+    '&apos;': "'",
+    '&#39;': "'",
+    '&#x27;': "'",
+    '&lt;': '<',
+    '&gt;': '>',
+    '&amp;': '&'
+  };
+  let cur = str;
+  for (let pass = 0; pass < 2; pass++) {
+    const next = cur
+      .replace(/&#(\d+);/g, (m, dec) => {
+        const code = Number(dec);
+        try {
+          return Number.isFinite(code) && code >= 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : m;
+        } catch (e) {
+          return m;
+        }
+      })
+      .replace(/&#x([0-9a-f]+);/gi, (m, hex) => {
+        const code = parseInt(hex, 16);
+        try {
+          return Number.isFinite(code) && code >= 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : m;
+        } catch (e) {
+          return m;
+        }
+      })
+      .replace(/&(?:nbsp|quot|apos|lt|gt|amp|#39|#x27);/gi, (m) => named[m.toLowerCase()] || m);
+    if (next === cur) break;
+    cur = next;
+  }
+  return cur;
+}
+
+// Helper: Safely read HTTP request body as UTF-8 without splitting multi-byte characters across chunks
+function readRequestBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    req.on('data', chunk => {
+      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    });
+    req.on('end', () => {
+      resolve(Buffer.concat(chunks).toString('utf8'));
+    });
+    req.on('error', reject);
+  });
+}
+
+// Helper: HTTP GET request with redirect following (Buffer.concat prevents UTF-8 multi-byte mojibake)
 function fetchUrl(targetUrl, maxRedirects = 3) {
   return new Promise((resolve, reject) => {
     if (maxRedirects <= 0) {
@@ -94,9 +147,12 @@ function fetchUrl(targetUrl, maxRedirects = 3) {
         return resolve(fetchUrl(redirectUrl, maxRedirects - 1));
       }
 
-      let data = '';
-      res.on('data', chunk => { data += chunk; });
+      const chunks = [];
+      res.on('data', chunk => {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      });
       res.on('end', () => {
+        const data = Buffer.concat(chunks).toString('utf8');
         resolve({ statusCode: res.statusCode, body: data, headers: res.headers });
       });
     });
@@ -231,6 +287,7 @@ function isPerformerNoise(text) {
   if (typeof text !== 'string') return true;
   const s = text.trim();
   if (s.length < 2 || s.length >= 45) return true;
+  if (/\uFFFD/.test(s)) return true;
   if (/^\d+$/.test(s)) return true;
   if (/^\d{1,2}\s*\([月火水木金土日]\)/.test(s)) return true;
   if (/\d{1,2}:\d{2}\s*[〜~-]/.test(s)) return true;
@@ -244,11 +301,7 @@ function isPerformerNoise(text) {
 
 function extractAllPerformers(html) {
   const list = new Set();
-  const decodeEnt = (s) => (s || '')
-    .replace(/&amp;/g, '&')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&nbsp;/g, ' ');
+  const decodeEnt = decodeHtmlEntities;
   const trimTailMeta = (s) => s
     .replace(/(?:※順不同|会[\s　]*場[\s　]*[：:]|会場名で検索|主[\s　]*催[\s　]*[：:]|料[\s　]*金[\s　]*[：:]|チケット(?:情報)?[\s　]*[：:]|販売期間|受付期間|開催日時|公演日時|注意事項|お問い?合わせ|整理番号|【(?:チケット|料金|入場|注意|会場|時間|券種|販売)).*$/i, '');
 
@@ -629,7 +682,7 @@ function parseTicketHtml(html, ticketUrl) {
   // Check og:description / description (attribute-order independent)
   const rawOgDesc = getMetaContent(html, 'property', 'og:description') || getMetaContent(html, 'name', 'description');
   if (rawOgDesc) {
-    const desc = rawOgDesc.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'");
+    const desc = decodeHtmlEntities(rawOgDesc);
     const tdDateSection = desc.match(/(?:【日付】|【日程】|【開催日】|日付[：:]|日程[：:]|開催日[：:])\s*([^【\n\r<]{4,60})/);
     if (tdDateSection) {
       ogDescDates = extractDatesFromDateSegment(tdDateSection[1]);
@@ -711,12 +764,14 @@ function parseTicketHtml(html, ticketUrl) {
   // Robust performers extraction
   const performers = extractAllPerformers(html);
   const ticketDeadline = extractTicketDeadline(html, date);
+  const cleanTitle = decodeHtmlEntities(title || '').trim();
+  const cleanVenue = decodeHtmlEntities(venue || '').trim();
 
   return {
-    title: title || 'チケットサイト連携ライブ',
+    title: cleanTitle || 'チケットサイト連携ライブ',
     date,
     dates,
-    venue: venue || '都内ライブハウス',
+    venue: cleanVenue || '都内ライブハウス',
     openTime: openTime || '',
     startTime: startTime || '',
     ticketDeadline: ticketDeadline || '',
@@ -1031,8 +1086,8 @@ async function searchPayLove(keyword) {
     const today = getTodayJST();
 
     for (const item of json.data) {
-      const title = item.title || item.name || '';
-      const rawPerformers = item.performers || '';
+      const title = decodeHtmlEntities(item.title || item.name || '').trim();
+      const rawPerformers = decodeHtmlEntities(item.performers || '');
       const textToSearch = `${title} ${rawPerformers}`.toLowerCase();
 
       if (textToSearch.includes(cleanKeyword)) {
@@ -1075,7 +1130,7 @@ async function searchPayLove(keyword) {
           site: 'PayLove',
           title: title,
           date: isoDate || today,
-          venue: item.venue || 'ライブ会場',
+          venue: decodeHtmlEntities(item.venue || 'ライブ会場').trim(),
           url: eventUrl,
           matchedGroup: keyword.trim(),
           performers: performers,
@@ -1215,7 +1270,7 @@ function cleanPerformersArray(list) {
   const seen = new Set();
   for (const item of list) {
     if (typeof item !== 'string') continue;
-    const trimmed = item.trim();
+    const trimmed = decodeHtmlEntities(item).trim();
     if (isPerformerNoise(trimmed)) continue;
     if (!seen.has(trimmed)) {
       seen.add(trimmed);
@@ -1364,12 +1419,27 @@ function mergeServerEvents(existingEvents, incomingEvents, options = {}) {
         mergedTaiteConfirmed = pickLaterIsoDate(exConfirmed, incConfirmed);
       }
 
+      const exTitle = decodeHtmlEntities(exEv.title || '');
+      const incTitle = decodeHtmlEntities(incEv.title || '');
+      let mergedTitle = incTitle || exTitle;
+      if (incTitle.includes('\uFFFD') && exTitle && !exTitle.includes('\uFFFD')) {
+        mergedTitle = exTitle;
+      }
+
+      const exVenue = decodeHtmlEntities(exEv.venue || '');
+      const incVenue = decodeHtmlEntities(incEv.venue || '');
+      let mergedVenue = (incVenue && incVenue !== '都内ライブハウス') ? incVenue : (exVenue || incVenue || '');
+      if (incVenue.includes('\uFFFD') && exVenue && !exVenue.includes('\uFFFD')) {
+        mergedVenue = exVenue;
+      }
+
       merged.push({
         ...exEv,
         ...incEv,
+        title: mergedTitle,
         openTime: hasNonEmptyTime(incEv.openTime) ? incEv.openTime.trim() : (hasNonEmptyTime(exEv.openTime) ? exEv.openTime.trim() : ''),
         startTime: hasNonEmptyTime(incEv.startTime) ? incEv.startTime.trim() : (hasNonEmptyTime(exEv.startTime) ? exEv.startTime.trim() : ''),
-        venue: (incEv.venue && incEv.venue !== '都内ライブハウス') ? incEv.venue : (exEv.venue || incEv.venue || ''),
+        venue: mergedVenue,
         notes: incHasCustomNote ? incEv.notes : (exHasCustomNote ? exEv.notes : (incEv.notes || exEv.notes || '')),
         ticketDeadline: mergedDeadline,
         taiteUnannouncedConfirmedAt: mergedTaiteConfirmed,
@@ -1379,6 +1449,8 @@ function mergeServerEvents(existingEvents, incomingEvents, options = {}) {
     } else {
       merged.push({
         ...incEv,
+        title: decodeHtmlEntities(incEv.title || ''),
+        venue: decodeHtmlEntities(incEv.venue || ''),
         performers: Array.isArray(incEv.performers) ? cleanPerformersArray(incEv.performers) : (incEv.performers || [])
       });
     }
@@ -1534,9 +1606,12 @@ function githubApiRequest(apiPath, method, body = null) {
     if (body) options.headers['Content-Type'] = 'application/json';
 
     const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
+      const chunks = [];
+      res.on('data', chunk => {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      });
       res.on('end', () => {
+        const data = Buffer.concat(chunks).toString('utf8');
         let parsed;
         try { parsed = JSON.parse(data); } catch (e) { parsed = data; }
         if (res.statusCode >= 200 && res.statusCode < 300) {
@@ -1656,102 +1731,96 @@ const server = http.createServer(async (req, res) => {
 
   // API 1: Crawl Twitter -> Ticket Sites
   if (pathname === '/api/crawl' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', async () => {
-      try {
-        let payload = {};
-        if (body && body.trim()) {
-          try {
-            payload = JSON.parse(body);
-          } catch (pe) {
-            console.error('JSON parse error on body:', body);
-            payload = {};
-          }
+    try {
+      const body = await readRequestBody(req);
+      let payload = {};
+      if (body && body.trim()) {
+        try {
+          payload = JSON.parse(body);
+        } catch (pe) {
+          console.error('JSON parse error on body:', body);
+          payload = {};
         }
-        const groups = payload.groups || [];
-        const result = await crawlGroupNotices(groups);
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ success: true, ...result }));
-      } catch (err) {
-        console.error('Crawl API Error:', err);
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ success: false, error: err.message, stack: err.stack }));
       }
-    });
+      const groups = payload.groups || [];
+      const result = await crawlGroupNotices(groups);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: true, ...result }));
+    } catch (err) {
+      console.error('Crawl API Error:', err);
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: err.message, stack: err.stack }));
+    }
     return;
   }
 
   // API 2: Scrape single ticket URL directly
   if (pathname === '/api/scrape-ticket' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', async () => {
-      try {
-        const payload = JSON.parse(body || '{}');
-        const targetUrl = payload.url;
-        if (!targetUrl) throw new Error('URL is required');
+    try {
+      const body = await readRequestBody(req);
+      const payload = JSON.parse(body || '{}');
+      const targetUrl = payload.url;
+      if (!targetUrl) throw new Error('URL is required');
 
-        // Special handling for PayLove URLs
-        if (targetUrl.includes('paylove.org')) {
-          try {
-            const hashMatch = targetUrl.match(/events\/([A-Za-z0-9]+)/);
-            const targetHash = hashMatch ? hashMatch[1] : '';
-            const plRes = await fetchUrl('https://paylove.org/api/events');
-            const plJson = JSON.parse(plRes.body || '{}');
-            const item = (plJson.data || []).find(it => it.event_hash === targetHash || String(it.id) === targetHash);
-
-            if (item) {
-              let rawDate = item.event_datetime || item.start_date || (item.published_rewards?.[0]?.ticket_start_time) || '';
-              let isoDate = getTodayJST();
-              if (rawDate) {
-                const d = new Date(rawDate);
-                if (!isNaN(d.getTime())) isoDate = d.toISOString().slice(0, 10);
-              }
-              let startTime = '';
-              if (item.published_rewards?.[0]?.ticket_start_time) {
-                const d = new Date(item.published_rewards[0].ticket_start_time);
-                if (!isNaN(d.getTime())) {
-                  startTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-                }
-              }
-
-              const performers = (item.performers || '').split(',').map(s => s.trim()).filter(Boolean);
-
-              const parsed = {
-                title: item.title || item.name || 'PayLoveイベント',
-                date: isoDate,
-                venue: item.venue || 'ライブ会場',
-                openTime: '',
-                startTime: startTime,
-                performers,
-                url: targetUrl
-              };
-              res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
-              res.end(JSON.stringify({ success: true, data: parsed }));
-              return;
-            }
-          } catch (plErr) {
-            console.error('PayLove direct parse error:', plErr.message);
-          }
-        }
-
+      // Special handling for PayLove URLs
+      if (targetUrl.includes('paylove.org')) {
         try {
-          const fetchRes = await fetchUrl(targetUrl);
-          const parsed = parseTicketHtml(fetchRes.body, targetUrl);
-          res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
-          res.end(JSON.stringify({ success: true, data: parsed }));
-        } catch (fetchErr) {
-          // Fallback parsing from URL string itself if blocked
-          const dummy = parseTicketHtml('', targetUrl);
-          res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
-          res.end(JSON.stringify({ success: true, data: dummy, note: 'Direct fetch failed, template extracted' }));
+          const hashMatch = targetUrl.match(/events\/([A-Za-z0-9]+)/);
+          const targetHash = hashMatch ? hashMatch[1] : '';
+          const plRes = await fetchUrl('https://paylove.org/api/events');
+          const plJson = JSON.parse(plRes.body || '{}');
+          const item = (plJson.data || []).find(it => it.event_hash === targetHash || String(it.id) === targetHash);
+
+          if (item) {
+            let rawDate = item.event_datetime || item.start_date || (item.published_rewards?.[0]?.ticket_start_time) || '';
+            let isoDate = getTodayJST();
+            if (rawDate) {
+              const d = new Date(rawDate);
+              if (!isNaN(d.getTime())) isoDate = d.toISOString().slice(0, 10);
+            }
+            let startTime = '';
+            if (item.published_rewards?.[0]?.ticket_start_time) {
+              const d = new Date(item.published_rewards[0].ticket_start_time);
+              if (!isNaN(d.getTime())) {
+                startTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+              }
+            }
+
+            const performers = decodeHtmlEntities(item.performers || '').split(',').map(s => s.trim()).filter(Boolean);
+
+            const parsed = {
+              title: decodeHtmlEntities(item.title || item.name || 'PayLoveイベント').trim(),
+              date: isoDate,
+              venue: decodeHtmlEntities(item.venue || 'ライブ会場').trim(),
+              openTime: '',
+              startTime: startTime,
+              performers,
+              url: targetUrl
+            };
+            res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+            res.end(JSON.stringify({ success: true, data: parsed }));
+            return;
+          }
+        } catch (plErr) {
+          console.error('PayLove direct parse error:', plErr.message);
         }
-      } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ success: false, error: err.message }));
       }
-    });
+
+      try {
+        const fetchRes = await fetchUrl(targetUrl);
+        const parsed = parseTicketHtml(fetchRes.body, targetUrl);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ success: true, data: parsed }));
+      } catch (fetchErr) {
+        // Fallback parsing from URL string itself if blocked
+        const dummy = parseTicketHtml('', targetUrl);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ success: true, data: dummy, note: 'Direct fetch failed, template extracted' }));
+      }
+    } catch (err) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
     return;
   }
 
@@ -1785,76 +1854,77 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
-      stateMutationChain = stateMutationChain.then(async () => {
-        try {
-          const state = JSON.parse(body || '{}');
-          const statePath = path.join(__dirname, 'current_state.json');
-          const existingState = await fetchCurrentState();
+    try {
+      body = await readRequestBody(req);
+    } catch (readErr) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ success: false, error: readErr.message }));
+      return;
+    }
+    stateMutationChain = stateMutationChain.then(async () => {
+      try {
+        const state = JSON.parse(body || '{}');
+        const statePath = path.join(__dirname, 'current_state.json');
+        const existingState = await fetchCurrentState();
 
-          if (isSyncConflict(existingState, state)) {
-            res.writeHead(409, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({
-              success: false,
-              conflict: true,
-              error: 'Conflict: サーバー側に新しい状態があります。最新状態を取得してマージしてください。',
-              currentVersion: Number(existingState.version) || 0,
-              currentSyncedAt: existingState.syncedAt || '',
-              currentSyncedAtIso: existingState.syncedAtIso || '',
-              data: {
-                ...existingState,
-                version: Number(existingState.version) || 0
-              }
-            }));
-            return;
-          }
-
-          const formatted = mergeServerState(existingState, state);
-          const jsonStr = JSON.stringify(formatted, null, 2);
-          fs.writeFileSync(statePath, jsonStr, 'utf8');
-
-          // Asynchronously commit to GitHub repo (serialized/coalesced to avoid SHA conflicts)
-          if (GITHUB_TOKEN) {
-            queueGitHubPush(jsonStr, `Sync: ${formatted.lastAction || 'Device sync'}`).catch(() => {});
-          }
-
-          res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+        if (isSyncConflict(existingState, state)) {
+          res.writeHead(409, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({
-            success: true,
-            message: 'State synced immediately',
-            version: formatted.version,
-            syncedAt: formatted.syncedAt,
-            syncedAtIso: formatted.syncedAtIso,
-            data: formatted
+            success: false,
+            conflict: true,
+            error: 'Conflict: サーバー側に新しい状態があります。最新状態を取得してマージしてください。',
+            currentVersion: Number(existingState.version) || 0,
+            currentSyncedAt: existingState.syncedAt || '',
+            currentSyncedAtIso: existingState.syncedAtIso || '',
+            data: {
+              ...existingState,
+              version: Number(existingState.version) || 0
+            }
           }));
-        } catch (err) {
-          res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ success: false, error: err.message }));
+          return;
         }
-      }).catch(() => {});
-    });
+
+        const formatted = mergeServerState(existingState, state);
+        const jsonStr = JSON.stringify(formatted, null, 2);
+        fs.writeFileSync(statePath, jsonStr, 'utf8');
+
+        // Asynchronously commit to GitHub repo (serialized/coalesced to avoid SHA conflicts)
+        if (GITHUB_TOKEN) {
+          queueGitHubPush(jsonStr, `Sync: ${formatted.lastAction || 'Device sync'}`).catch(() => {});
+        }
+
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({
+          success: true,
+          message: 'State synced immediately',
+          version: formatted.version,
+          syncedAt: formatted.syncedAt,
+          syncedAtIso: formatted.syncedAtIso,
+          data: formatted
+        }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ success: false, error: err.message }));
+      }
+    }).catch(() => {});
     return;
   }
 
   // API 4: Search ticket sites directly by group name or keyword
   if (pathname === '/api/search-tickets' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', async () => {
-      try {
-        const payload = JSON.parse(body || '{}');
-        const query = payload.query || '';
-        if (!query.trim()) throw new Error('検索キーワードを入力してください');
+    try {
+      const body = await readRequestBody(req);
+      const payload = JSON.parse(body || '{}');
+      const query = payload.query || '';
+      if (!query.trim()) throw new Error('検索キーワードを入力してください');
 
-        const events = await searchAllTicketSites(query.trim());
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ success: true, events, count: events.length }));
-      } catch (err) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ success: false, error: err.message }));
-      }
-    });
+      const events = await searchAllTicketSites(query.trim());
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: true, events, count: events.length }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
     return;
   }
 
@@ -1911,6 +1981,8 @@ if (require.main === module) {
   });
 } else {
   module.exports = {
+    decodeHtmlEntities,
+    fetchUrl,
     expandIsoDateRange,
     extractDatesFromDateSegment,
     extractJsonLdEventDates,
