@@ -1,10 +1,10 @@
 {
-  "version": 26,
-  "syncedAt": "2027/1/1 11:09:05",
-  "syncedAtIso": "2027-01-01T02:09:05.386Z",
-  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
+  "version": 27,
+  "syncedAt": "2027/1/1 11:09:19",
+  "syncedAtIso": "2027-01-01T02:09:19.609Z",
+  "lastAction": "イベント削除: ネクスタリア 2027年 年賀状販売",
   "totalGroups": 13,
-  "totalEvents": 73,
+  "totalEvents": 72,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -112,32 +112,6 @@
     }
   ],
   "events": [
-    {
-      "id": "td-nextaria_newyearscard_2027",
-      "title": "ネクスタリア 2027年 年賀状販売",
-      "date": "2027-01-01",
-      "venue": "オンライン開催",
-      "openTime": "",
-      "startTime": "",
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/nextaria_newyearscard_2027",
-      "site": "TicketDive",
-      "performers": [
-        "ネクスタリア"
-      ],
-      "notes": "TicketDive連携 (ネクスタリア)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
-    },
     {
       "id": "td-t1T4w16PgMXUD7TTPuuF",
       "title": "アオノシグナル -新年SP- 着物撮影会in鎌倉",
@@ -1480,7 +1454,8 @@
         "終幕劇場",
         "vaAUtLVNsAas1pUOwXjp",
         "KATACOTO*BANK",
-        "iROTORiDOLLY"
+        "iROTORiDOLLY",
+        "わんだふるぱ��ーど！"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK, Falench., アイテムはてるてるのみ, SUPER JYAPON, ゆるっと革命団)",
       "schedules": [
@@ -3169,7 +3144,7 @@
         "きゅんぱに！",
         "SEKAMONO"
       ],
-      "notes": "TicketDive連携 (きゅんぱに！)",
+      "notes": "TicketDive連携 (き��んぱに！)",
       "schedules": [
         {
           "groupId": "grp-1792826937667",
