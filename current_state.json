@@ -1,10 +1,10 @@
 {
-  "version": 28,
-  "syncedAt": "2027/1/1 11:09:20",
-  "syncedAtIso": "2027-01-01T02:09:20.998Z",
-  "lastAction": "イベント削除: アオノシグナル -新年SP- 着物撮影会in鎌倉",
+  "version": 29,
+  "syncedAt": "2027/1/1 11:10:18",
+  "syncedAtIso": "2027-01-01T02:10:18.235Z",
+  "lastAction": "イベント削除: ネクスタリアクリスマスオンラインチェキ",
   "totalGroups": 13,
-  "totalEvents": 71,
+  "totalEvents": 70,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -231,32 +231,6 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "tiget-550360",
-      "title": "ネクスタリアクリスマスオンラインチェキ",
-      "date": "2027-01-04",
-      "venue": "オンライン ■販売期間販売期間:12月26日",
-      "openTime": "18:00",
-      "startTime": "19:00",
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
-      "status": "considering",
-      "url": "https://tiget.net/events/550360",
-      "site": "TIGET",
-      "performers": [
-        "ネクスタリア"
-      ],
-      "notes": "TIGET連携 (ネクスタリア)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
     },
     {
       "id": "td-EtoileNEWYEAR2027",
