@@ -1,10 +1,10 @@
 {
-  "version": 31,
-  "syncedAt": "2027/1/1 22:51:39",
-  "syncedAtIso": "2027-01-01T13:51:39.820Z",
-  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
+  "version": 32,
+  "syncedAt": "2027/1/1 22:52:19",
+  "syncedAtIso": "2027-01-01T13:52:19.957Z",
+  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
   "totalGroups": 13,
-  "totalEvents": 70,
+  "totalEvents": 73,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -113,6 +113,58 @@
   ],
   "events": [
     {
+      "id": "td-nextaria_newyearscard_2027",
+      "title": "ネクスタリア 2027年 年賀状販売",
+      "date": "2027-01-01",
+      "venue": "オンライン開催",
+      "openTime": "",
+      "startTime": "",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/nextaria_newyearscard_2027",
+      "site": "TicketDive",
+      "performers": [
+        "ネクスタリア"
+      ],
+      "notes": "TicketDive連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
+      "id": "td-t1T4w16PgMXUD7TTPuuF",
+      "title": "アオノシグナル -新年SP- 着物撮影会in鎌倉",
+      "date": "2027-01-02",
+      "venue": "鎌倉",
+      "openTime": "13:00",
+      "startTime": "13:10",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://ticketdive.com/event/t1T4w16PgMXUD7TTPuuF",
+      "site": "TicketDive",
+      "performers": [
+        "アオノシグナル"
+      ],
+      "notes": "TicketDive連携 (アオノシグナル)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289423712",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
+    },
+    {
       "id": "lp-shibuya_0103",
       "title": "アイテムはてるてるのみまん2027年単独公演",
       "date": "2027-01-03",
@@ -176,7 +228,7 @@
     },
     {
       "id": "td-a1RaTYLnKGSgtLkHjwvm",
-      "title": "日向ことり���誕祭2027 クラウドファンディング",
+      "title": "日向ことり生誕祭2027 クラウドファンディング",
       "date": "2027-01-04",
       "venue": "日暮里ネコシアター",
       "openTime": "12:00",
@@ -231,6 +283,32 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
+    },
+    {
+      "id": "tiget-550360",
+      "title": "ネクスタリアクリスマスオンラインチェキ",
+      "date": "2027-01-04",
+      "venue": "オンライン ■販売期間販売期間:12月26日",
+      "openTime": "18:00",
+      "startTime": "19:00",
+      "ticketDeadline": "",
+      "taiteUnannouncedConfirmedAt": "",
+      "status": "considering",
+      "url": "https://tiget.net/events/550360",
+      "site": "TIGET",
+      "performers": [
+        "ネクスタリア"
+      ],
+      "notes": "TIGET連携 (ネクスタリア)",
+      "schedules": [
+        {
+          "groupId": "grp-1792289727807",
+          "liveStart": "",
+          "liveEnd": "",
+          "tokutenStart": "",
+          "tokutenEnd": ""
+        }
+      ]
     },
     {
       "id": "td-EtoileNEWYEAR2027",
@@ -769,7 +847,7 @@
     },
     {
       "id": "td-nonchimaDebutLive",
-      "title": "♡ のんちま デビュー��イブ ♡",
+      "title": "♡ のんちま デビューライブ ♡",
       "date": "2027-01-09",
       "venue": "新宿motion",
       "openTime": "16:00",
@@ -782,7 +860,9 @@
         "LECIEL",
         "にゃんすきっ♡？",
         "おやすみセカイ",
-        "ぴぅきゅーん"
+        "ぴぅきゅーん",
+        "ZIGA",
+        "FiDZ"
       ],
       "notes": "TicketDive連携 (おやすみセカイ)",
       "schedules": [
@@ -3075,7 +3155,7 @@
         "きゅんぱに！",
         "SEKAMONO"
       ],
-      "notes": "TicketDive連携 (き��んぱに！)",
+      "notes": "TicketDive連携 (きゅんぱに！)",
       "schedules": [
         {
           "groupId": "grp-1792826937667",
@@ -3228,7 +3308,7 @@
       "id": "td-tgg_0206",
       "title": "2/6(土) TOKYO GIRLS GIRLS extra!!",
       "date": "2027-02-06",
-      "venue": "APEXIA / バトゥール東京 / WALLY / ナ��ンスパイス / ACE / ARASHI",
+      "venue": "APEXIA / バトゥール東京 / WALLY / ナインスパイス / ACE / ARASHI",
       "openTime": "10:00",
       "startTime": "10:15",
       "status": "considering",
@@ -3442,7 +3522,8 @@
         "予約フォーム",
         "予約受付フォーム",
         "日調整中",
-        "グットクルー"
+        "グットクルー",
+        "日調整中】テンシンランマン"
       ],
       "notes": "TIGET連携 (グットクルー)",
       "schedules": [
@@ -3482,7 +3563,8 @@
         "予約フォーム",
         "予約受付フォーム",
         "日調整中",
-        "グットクルー"
+        "グットクルー",
+        "日調整中】テンシンランマン"
       ],
       "notes": "TIGET連携 (グットクルー)",
       "schedules": [
@@ -3617,7 +3699,7 @@
       "id": "lp-nagoya0228",
       "title": "Falench.4th AnniversaryLIVE『Time Goes on in NAGOYA』",
       "date": "2027-02-28",
-      "venue": "名古屋ライオ���リミテッド",
+      "venue": "名古屋ライオンリミテッド",
       "openTime": "12:00",
       "startTime": "13:50",
       "status": "considering",
