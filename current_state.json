@@ -1,10 +1,10 @@
 {
-  "version": 27,
-  "syncedAt": "2027/1/1 11:09:19",
-  "syncedAtIso": "2027-01-01T02:09:19.609Z",
-  "lastAction": "イベント削除: ネクスタリア 2027年 年賀状販売",
+  "version": 28,
+  "syncedAt": "2027/1/1 11:09:20",
+  "syncedAtIso": "2027-01-01T02:09:20.998Z",
+  "lastAction": "イベント削除: アオノシグナル -新年SP- 着物撮影会in鎌倉",
   "totalGroups": 13,
-  "totalEvents": 72,
+  "totalEvents": 71,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -112,32 +112,6 @@
     }
   ],
   "events": [
-    {
-      "id": "td-t1T4w16PgMXUD7TTPuuF",
-      "title": "アオノシグナル -新年SP- 着物撮影会in鎌倉",
-      "date": "2027-01-02",
-      "venue": "鎌倉",
-      "openTime": "13:00",
-      "startTime": "13:10",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/t1T4w16PgMXUD7TTPuuF",
-      "site": "TicketDive",
-      "performers": [
-        "アオノシグナル"
-      ],
-      "notes": "TicketDive連携 (アオノシグナル)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
-    },
     {
       "id": "lp-shibuya_0103",
       "title": "アイテムはてるてるのみまん2027年単独公演",
