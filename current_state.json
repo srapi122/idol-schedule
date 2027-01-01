@@ -1,10 +1,10 @@
 {
-  "version": 33,
-  "syncedAt": "2027/1/1 22:52:36",
-  "syncedAtIso": "2027-01-01T13:52:36.579Z",
-  "lastAction": "イベント削除: 日向ことり生誕祭2027 クラウドファンディング",
+  "version": 34,
+  "syncedAt": "2027/1/1 22:52:39",
+  "syncedAtIso": "2027-01-01T13:52:39.257Z",
+  "lastAction": "イベント削除: ネクスタリアクリスマスオンラインチェキ",
   "totalGroups": 13,
-  "totalEvents": 72,
+  "totalEvents": 71,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -256,32 +256,6 @@
       ],
       "ticketDeadline": "",
       "taiteUnannouncedConfirmedAt": ""
-    },
-    {
-      "id": "tiget-550360",
-      "title": "ネクスタリアクリスマスオンラインチェキ",
-      "date": "2027-01-04",
-      "venue": "オンライン ■販売期間販売期間:12月26日",
-      "openTime": "18:00",
-      "startTime": "19:00",
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "",
-      "status": "considering",
-      "url": "https://tiget.net/events/550360",
-      "site": "TIGET",
-      "performers": [
-        "ネクスタリア"
-      ],
-      "notes": "TIGET連携 (ネクスタリア)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ]
     },
     {
       "id": "td-EtoileNEWYEAR2027",
