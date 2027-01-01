@@ -1,8 +1,8 @@
 {
-  "version": 30,
-  "syncedAt": "2027/1/1 20:32:56",
-  "syncedAtIso": "2027-01-01T11:32:56.224Z",
-  "lastAction": "タイテ補完 2027-01-01: 3枠+未公表3件",
+  "version": 31,
+  "syncedAt": "2027/1/1 22:51:39",
+  "syncedAtIso": "2027-01-01T13:51:39.820Z",
+  "lastAction": "誤検出イベント・過去イベント・出演者ノイズの自動健全化パージ",
   "totalGroups": 13,
   "totalEvents": 70,
   "groups": [
@@ -527,7 +527,6 @@
         "INSRiA",
         "エイアイカ",
         "おむすびコロコロ",
-        "思い出とプレゼ��ト",
         "蓋然性オルトイズム",
         "KissBee",
         "君と青",
@@ -642,7 +641,6 @@
         "Falench.",
         "SUPER JYAPON",
         "LOVE IT",
-        "&amp;CUTE",
         "eN",
         "TEARS-ティア",
         "a class=",
@@ -656,10 +654,7 @@
         "Meltiadoll",
         "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
         "KATACOTO*BANK",
-        "思い出とプレゼント",
-        "シークレットシャ���ワール",
-        "会��名で検索",
-        "青春のフロンティ��"
+        "思い出とプレゼント"
       ],
       "notes": "TicketDive連携 (アオノシグナル, SUPER JYAPON, Falench., KATACOTO*BANK)",
       "schedules": [
@@ -904,8 +899,7 @@
         "飲食物購入で座っての観覧可能です。)",
         "*順不同",
         "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
-        "アオノシグナル",
-        "取り置��"
+        "アオノシグナル"
       ],
       "notes": "TIGET連携 (アオノシグナル)",
       "schedules": [
@@ -922,7 +916,7 @@
     },
     {
       "id": "td-hnm0110rkday",
-      "title": "京都ROKA 2nd Anniversary &quot;SUPER NEW SUNDAY 2027-Day-“ supported by 日ノ目企画",
+      "title": "京都ROKA 2nd Anniversary \"SUPER NEW SUNDAY 2027-Day-“ supported by 日ノ目企画",
       "date": "2027-01-10",
       "venue": "ROKA",
       "openTime": "10:10",
@@ -941,8 +935,7 @@
         "スキトオルアオ",
         "tune time capsule",
         "matatabi",
-        "会場側基準に従います",
-        "始発待ちアン��ーグラウンド"
+        "会場側基準に従います"
       ],
       "notes": "TicketDive連携 (グットクルー)",
       "schedules": [
@@ -977,8 +970,7 @@
         "あもるてぃえ",
         "NielloPierrot-ニエロピエロ-",
         "Spiralia",
-        "iCONiQ",
-        "あもるてぃ���"
+        "iCONiQ"
       ],
       "notes": "TicketDive連携 (アオハルブレイブ)",
       "schedules": [
@@ -1052,7 +1044,7 @@
     },
     {
       "id": "td-hnm0110rknight",
-      "title": "京都ROKA 2nd Anniversary &quot;SUPER NEW SUNDAY 2027-Night-“ supported by 日ノ目企画",
+      "title": "京都ROKA 2nd Anniversary \"SUPER NEW SUNDAY 2027-Night-“ supported by 日ノ目企画",
       "date": "2027-01-10",
       "venue": "ROKA",
       "openTime": "16:20",
@@ -1337,7 +1329,6 @@
         "まいどあり！",
         "ЯiM:MiR",
         "Lumi Prima",
-        "(五十音順)��あおぞらをキミに",
         "CURE",
         "の変更",
         "(五十音順)：あおぞらをキミに"
@@ -1402,8 +1393,7 @@
         "終幕劇場",
         "vaAUtLVNsAas1pUOwXjp",
         "KATACOTO*BANK",
-        "iROTORiDOLLY",
-        "わんだふるぱ��ーど！"
+        "iROTORiDOLLY"
       ],
       "notes": "TicketDive連携 (KATACOTO*BANK, Falench., アイテムはてるてるのみ, SUPER JYAPON, ゆるっと革命団)",
       "schedules": [
@@ -1578,7 +1568,7 @@
         "ネコプラpixx.",
         "ハレとハレ！",
         "CURE",
-        "CURE&#x27;T",
+        "CURE'T",
         "JAPANARIZM",
         "すてねこキャッツ",
         "STARNOTE",
@@ -1721,14 +1711,12 @@
         "ANHEL",
         "Dozy+Doze",
         "HOLIDAYS",
-        "Drug&amp;Drop",
         "玉響stor",
         "a class=",
         "Name__QVRvS",
         "CsPqtpMyJK2PjIwgUgz8",
         "SVhUjsu2hT5ThLGTGcuq",
-        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
-        "出演＆特典会時���はメンバーの体調不良やスケジュールの都合等の理由により"
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル, ネクスタリア)",
       "schedules": [
@@ -2103,9 +2091,7 @@
         "Remi Belle",
         "Lunaria",
         "a class=",
-        "Name__QVRvS",
-        "アオハルブレ��ブ",
-        "アオハルブ���イブ"
+        "Name__QVRvS"
       ],
       "notes": "TicketDive連携 (アオハルブレイブ, きゅんぱに！)",
       "schedules": [
@@ -2266,7 +2252,7 @@
     },
     {
       "id": "lp-selene0119",
-      "title": "言いたいこと君にあるんだ〜五大都市ツアーファイナル&amp;7周年LIVE〜",
+      "title": "言いたいこと君にあるんだ〜五大都市ツアーファイナル&7周年LIVE〜",
       "date": "2027-01-19",
       "venue": "白金高輪SELENEb2",
       "openTime": "12:00",
@@ -2470,9 +2456,7 @@
         "変更",
         "傷害等を起こされた場合",
         "当事者間で問題を解決していただきます",
-        "グットクルー",
-        "傷害等���起こされた場合",
-        "傷��等���起こされた場合"
+        "グットクルー"
       ],
       "notes": "TIGET連携 (グットクルー)",
       "schedules": [
@@ -3012,8 +2996,7 @@
         "Reverse Tokyo",
         "リルアムール",
         "縷々",
-        "笑う門には福来たる",
-        "���味しい水玉"
+        "笑う門には福来たる"
       ],
       "notes": "TicketDive連携 (Falench., アオノシグナル, SUPER JYAPON, ネクスタリア, びっくえんじぇる, アイテムはてるてるのみ)",
       "schedules": [
@@ -3419,8 +3402,7 @@
         "dEKCx4isVhMHwR8iZTip",
         "blueberry-girls",
         "suteneko-cats",
-        "アイテムはてるてるのみ",
-        "テン��ンランマン"
+        "アイテムはてるてるのみ"
       ],
       "notes": "TicketDive連携 (アイテムはてるてるのみ)",
       "schedules": [
@@ -3583,8 +3565,7 @@
         "アオノシグナル",
         "sp",
         "Name__QVRvS",
-        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により",
-        "君と見るそ��"
+        "出演＆特典会時間はメンバーの体調不良やスケジュールの都合等の理由により"
       ],
       "notes": "TicketDive連携 (アオノシグナル, ネクスタリア)",
       "schedules": [
