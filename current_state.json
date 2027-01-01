@@ -1,10 +1,10 @@
 {
-  "version": 32,
-  "syncedAt": "2027/1/1 22:52:19",
-  "syncedAtIso": "2027-01-01T13:52:19.957Z",
-  "lastAction": "自動巡回より実在チケット追加・複数推し統合",
+  "version": 33,
+  "syncedAt": "2027/1/1 22:52:36",
+  "syncedAtIso": "2027-01-01T13:52:36.579Z",
+  "lastAction": "イベント削除: 日向ことり生誕祭2027 クラウドファンディング",
   "totalGroups": 13,
-  "totalEvents": 73,
+  "totalEvents": 72,
   "groups": [
     {
       "id": "grp-1792288011098",
@@ -225,33 +225,6 @@
           "tokutenEnd": ""
         }
       ]
-    },
-    {
-      "id": "td-a1RaTYLnKGSgtLkHjwvm",
-      "title": "日向ことり生誕祭2027 クラウドファンディング",
-      "date": "2027-01-04",
-      "venue": "日暮里ネコシアター",
-      "openTime": "12:00",
-      "startTime": "12:30",
-      "status": "considering",
-      "url": "https://ticketdive.com/event/a1RaTYLnKGSgtLkHjwvm",
-      "site": "TicketDive",
-      "performers": [
-        "アオノシグナル",
-        "000達成"
-      ],
-      "notes": "TicketDive連携 (アオノシグナル)",
-      "schedules": [
-        {
-          "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
-        }
-      ],
-      "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": ""
     },
     {
       "id": "td-f15kcPpNoKgL1tZrjW49",
