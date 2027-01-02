@@ -1,8 +1,8 @@
 {
-  "version": 39,
-  "syncedAt": "2027/1/1 23:03:48",
-  "syncedAtIso": "2027-01-01T14:03:48.154Z",
-  "lastAction": "イベント削除: アオノシグナル -新年SP- 着物撮影会in鎌倉",
+  "version": 40,
+  "syncedAt": "2027/1/2 20:32:55",
+  "syncedAtIso": "2027-01-02T11:32:55.517Z",
+  "lastAction": "タイテ補完 2027-01-02",
   "totalGroups": 14,
   "totalEvents": 71,
   "groups": [
@@ -139,10 +139,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289628663",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "13:50",
+          "liveEnd": "14:30",
+          "tokutenStart": "14:35",
+          "tokutenEnd": "15:45"
         }
       ]
     },
@@ -175,10 +175,10 @@
         },
         {
           "groupId": "grp-1792289674377",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:40",
+          "liveEnd": "17:00",
+          "tokutenStart": "17:40",
+          "tokutenEnd": "18:40"
         }
       ]
     },
@@ -764,7 +764,7 @@
       "openTime": "11:00",
       "startTime": "11:20",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2027-01-01",
+      "taiteUnannouncedConfirmedAt": "2027-01-02",
       "status": "considering",
       "url": "https://ticketdive.com/event/plasai_0109",
       "site": "TicketDive",
@@ -831,7 +831,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2027-01-01"
+      "taiteUnannouncedConfirmedAt": "2027-01-02"
     },
     {
       "id": "td-hanamaru_165",
@@ -941,10 +941,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:10",
+          "liveEnd": "18:30",
+          "tokutenStart": "18:40",
+          "tokutenEnd": "19:40"
         }
       ],
       "ticketDeadline": "",
@@ -1029,7 +1029,7 @@
       "openTime": "12:30",
       "startTime": "12:45",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-31",
+      "taiteUnannouncedConfirmedAt": "2027-01-02",
       "status": "considering",
       "url": "https://livepocket.jp/e/ring0110",
       "site": "LivePocket",
@@ -1217,7 +1217,7 @@
         }
       ],
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-31"
+      "taiteUnannouncedConfirmedAt": "2027-01-02"
     },
     {
       "id": "td-DREAMIDOL_2027_0111",
@@ -1227,7 +1227,7 @@
       "openTime": "09:00",
       "startTime": "09:30",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-31",
+      "taiteUnannouncedConfirmedAt": "2027-01-02",
       "status": "considering",
       "url": "https://ticketdive.com/event/DREAMIDOL_2027_0111",
       "site": "TicketDive",
@@ -1323,10 +1323,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "14:00",
+          "liveEnd": "14:20",
+          "tokutenStart": "14:30",
+          "tokutenEnd": "15:40"
         }
       ],
       "ticketDeadline": "",
@@ -1390,7 +1390,7 @@
       "openTime": "",
       "startTime": "",
       "ticketDeadline": "",
-      "taiteUnannouncedConfirmedAt": "2026-12-31",
+      "taiteUnannouncedConfirmedAt": "2027-01-02",
       "status": "considering",
       "url": "https://ticketdive.com/event/M1gIVwkUbeTuny",
       "site": "TicketDive",
@@ -1649,10 +1649,10 @@
       "schedules": [
         {
           "groupId": "grp-1792826937667",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "19:10",
+          "liveEnd": "19:35",
+          "tokutenStart": "20:15",
+          "tokutenEnd": "21:30"
         }
       ],
       "ticketDeadline": "",
@@ -1758,24 +1758,27 @@
       "schedules": [
         {
           "groupId": "grp-1792289326921",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "16:45",
+          "liveEnd": "17:05",
+          "tokutenStart": "17:15",
+          "tokutenEnd": "18:15",
+          "stage": "ARASHI"
         },
         {
           "groupId": "grp-1792289423712",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "10:55",
+          "liveEnd": "11:15",
+          "tokutenStart": "11:25",
+          "tokutenEnd": "12:35",
+          "stage": "APEXIA"
         },
         {
           "groupId": "grp-1792289727807",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "18:15",
+          "liveEnd": "18:35",
+          "tokutenStart": "18:45",
+          "tokutenEnd": "19:55",
+          "stage": "APEXIA"
         }
       ],
       "ticketDeadline": "",
@@ -1919,10 +1922,10 @@
       "schedules": [
         {
           "groupId": "grp-1792289697131",
-          "liveStart": "",
-          "liveEnd": "",
-          "tokutenStart": "",
-          "tokutenEnd": ""
+          "liveStart": "15:25",
+          "liveEnd": "15:45",
+          "tokutenStart": "16:05",
+          "tokutenEnd": "17:05"
         }
       ]
     },
